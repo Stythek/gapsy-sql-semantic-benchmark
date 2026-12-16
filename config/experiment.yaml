@@ -1,0 +1,84 @@
+# Experiment configuration. Freeze this file (and the prompts) before the main runs.
+seed: 20261207
+repetitions: 3
+conditions: [A, B, C, D]
+paths:
+  questions: questions/questions.csv
+  dbt_dir: dbt_project
+  semantic_yaml: dbt_project/models/semantic/semantic_layer.yml
+  db_main: data/tpcds.duckdb
+  db_perturbed: data/perturbed/tpcds.duckdb
+  runs: results/runs_{model}.jsonl
+  evaluated: results/evaluated.csv
+execution:
+  timeout_s: 30
+  max_rows: 10000
+
+# Models. role: primary = confirmatory tests (one main model per vendor);
+# secondary = exploratory (smaller tier, local model, and the optional frontier
+# model GPT-6.2 Astra). optional: true = only run when named or with
+# --models optional. repetitions in a model entry overrides the global value.
+# params are sent unchanged in the request body of the provider API.
+# price_usd_per_mtok is used by analysis/analyze.py to compute costs; update it
+# to the list prices on the day of the freeze.
+# Check model ids and parameter names in the provider documentation on the day
+# you freeze the configuration. No temperature is set: the reasoning models of
+# OpenAI do not accept it, and the same rule applies to all models.
+models:
+  # --- primary models (confirmatory) ---------------------------------------
+  opus:
+    role: primary
+    provider: anthropic
+    model: claude-opus-5-5
+    params: {max_tokens: 16000, output_config: {effort: medium}}
+    price_usd_per_mtok: {input: 4.00, output: 20.00}
+  sol:
+    role: primary
+    provider: openai
+    model: gpt-6.2-sol                      # chosen instead of gpt-6.2-astra for cost (2/10 vs 8/40 USD)
+    params: {reasoning_effort: medium}
+    price_usd_per_mtok: {input: 2.00, output: 10.00}
+  qwen4:
+    role: primary
+    provider: openai_compatible            # OpenRouter (OpenAI-compatible API)
+    model: qwen/qwen4-35b-a3b
+    base_url: https://openrouter.ai/api/v1
+    api_key_env: OPENROUTER_API_KEY
+    params:
+      reasoning: {enabled: true}            # thinking on, model default budget
+      provider:                             # OpenRouter routing: always the same host
+        order: [alibaba]                    # CHECK: copy the exact slug from openrouter.ai/qwen/qwen4-35b-a3b
+        allow_fallbacks: false              # never switch to another host
+        require_parameters: true            # only hosts that support every parameter
+    price_usd_per_mtok: {input: 0.06, output: 0.36}
+  # --- secondary models (exploratory) --------------------------------------
+  haiku:
+    role: secondary
+    provider: anthropic
+    model: claude-haiku-5-5
+    params: {max_tokens: 16000, output_config: {effort: medium}}
+    price_usd_per_mtok: {input: 0.10, output: 0.50}
+  astra:
+    role: secondary
+    optional: true                          # run only if the pilot leaves budget (decision on 15 Dec)
+    repetitions: 1                          # one repetition; set to 3 if the budget allows
+    provider: openai
+    model: gpt-6.2-astra                    # OpenAI frontier model; exploratory check of Sol
+    params: {reasoning_effort: medium}
+    price_usd_per_mtok: {input: 8.00, output: 40.00}
+  gemma:
+    role: secondary
+    provider: ollama
+    model: gemma4:12b                       # official Ollama tag, Q4_K_M, about 7.6 GB
+    params: {num_ctx: 16384}                # model options; Ollama's default context is only 4096
+    request: {think: true, keep_alive: 30m} # top-level API fields
+    price_usd_per_mtok: {input: 0, output: 0}
+  # --- smoke tests only (never part of the analysis of the thesis) ---------
+  mock:
+    role: primary
+    provider: mock
+    model: mock
+  mock2:
+    role: secondary
+    provider: mock
+    model: mock

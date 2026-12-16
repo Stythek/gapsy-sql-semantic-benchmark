@@ -1,0 +1,9 @@
+slb:
+  target: main
+  outputs:
+    main:
+      type: duckdb
+      # SLB_DB_PATH: absolute path of the DuckDB file, e.g. .../data/tpcds.duckdb
+      path: "{{ env_var('SLB_DB_PATH', '../data/tpcds.duckdb') }}"
+      schema: sl          # dbt models and the semantic layer live in schema "sl"
+      threads: 4

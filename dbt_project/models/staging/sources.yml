@@ -1,0 +1,10 @@
+sources:
+  - name: tpcds
+    schema: main
+    tables:
+      - name: store_sales
+      - name: date_dim
+      - name: item
+      - name: customer
+      - name: store
+      - name: promotion
