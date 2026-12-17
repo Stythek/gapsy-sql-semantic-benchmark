@@ -1,0 +1,230 @@
+# Semantic layer for the store sales process
+models:
+    - name: fct_store_sales
+      description: "Store sales at the grain of one item on one sales ticket."
+      semantic_model:
+          enabled: true
+      agg_time_dimension: sold_date
+      columns:
+          - name: sale_id
+            entity:
+                type: primary
+                name: sale
+          - name: ss_item_sk
+            entity:
+                type: foreign
+                name: item
+          - name: ss_customer_sk
+            entity:
+                type: foreign
+                name: customer
+          - name: ss_store_sk
+            entity:
+                type: foreign
+                name: store
+          - name: ss_promo_sk
+            entity:
+                type: foreign
+                name: promotion
+          - name: sold_date
+            granularity: day
+            dimension:
+                type: time
+
+      # Metrics that can be calculated from this fact table
+      metrics:
+          - name: revenue
+            description: "Net amount paid by customers (sum of ss_net_paid)."
+            type: simple
+            label: Revenue
+            agg: sum
+            expr: ss_net_paid
+
+          - name: net_profit
+            description: "Net profit of store sales (sum of ss_net_profit)."
+            type: simple
+            label: Net profit
+            agg: sum
+            expr: ss_net_profit
+
+          - name: units_sold
+            description: "Number of units sold (sum of ss_quantity)."
+            type: simple
+            label: Units sold
+            agg: sum
+            expr: ss_quantity
+
+          - name: transactions
+            description: "Number of distinct sales tickets."
+            type: simple
+            label: Transactions
+            agg: count_distinct
+            expr: ss_ticket_number
+
+          - name: buying_customers
+            description: "Number of distinct customers with at least one purchase."
+            type: simple
+            label: Buying customers
+            agg: count_distinct
+            expr: ss_customer_sk
+
+          - name: gross_sales
+            description: "Gross sales amount."
+            type: simple
+            label: Gross sales
+            agg: sum
+            expr: ss_ext_sales_price
+
+          - name: discount_amount
+            description: "Total discount amount."
+            type: simple
+            label: Discount amount
+            agg: sum
+            expr: ss_ext_discount_amt
+
+          - name: coupon_amount
+            description: "Total coupon amount."
+            type: simple
+            label: Coupon amount
+            agg: sum
+            expr: ss_coupon_amt
+
+    - name: dim_item
+      semantic_model:
+          enabled: true
+      columns:
+          - name: i_item_sk
+            entity:
+                type: primary
+                name: item
+          - name: i_category
+            dimension:
+                type: categorical
+                name: category
+          - name: i_class
+            dimension:
+                type: categorical
+                name: item_class
+          - name: i_brand
+            dimension:
+                type: categorical
+                name: brand
+          - name: i_manufact
+            dimension:
+                type: categorical
+                name: manufacturer
+
+    - name: dim_store
+      semantic_model:
+          enabled: true
+      columns:
+          - name: s_store_sk
+            entity:
+                type: primary
+                name: store
+          - name: s_store_name
+            dimension:
+                type: categorical
+                name: store_name
+          - name: s_county
+            dimension:
+                type: categorical
+                name: county
+          - name: s_state
+            dimension:
+                type: categorical
+                name: state
+
+    - name: dim_customer
+      semantic_model:
+          enabled: true
+      columns:
+          - name: c_customer_sk
+            entity:
+                type: primary
+                name: customer
+          - name: c_birth_country
+            dimension:
+                type: categorical
+                name: birth_country
+          - name: c_preferred_cust_flag
+            dimension:
+                type: categorical
+                name: preferred_customer_flag
+
+    - name: dim_promotion
+      semantic_model:
+          enabled: true
+      columns:
+          - name: p_promo_sk
+            entity:
+                type: primary
+                name: promotion
+          - name: p_channel_tv
+            dimension:
+                type: categorical
+                name: tv_promotion
+          - name: p_channel_email
+            dimension:
+                type: categorical
+                name: email_promotion
+
+# Metrics that are derived / calculated from the data inside the semantic layer
+metrics:
+    - name: average_transaction_value
+      description: "Revenue per sales ticket."
+      type: ratio
+      label: Average transaction value
+      numerator: revenue
+      denominator: transactions
+
+    - name: revenue_per_customer
+      description: "Revenue per buying customer."
+      type: ratio
+      label: Revenue per customer
+      numerator: revenue
+      denominator: buying_customers
+
+    - name: units_per_transaction
+      description: "Units sold per transaction."
+      type: ratio
+      label: Units per transaction
+      numerator: units_sold
+      denominator: transactions
+
+    - name: average_selling_price
+      description: "Average selling price of a unit."
+      type: ratio
+      label: Average selling price
+      numerator: gross_sales
+      denominator: units_sold
+
+    - name: profit_margin
+      description: "Net profit divided by revenue."
+      type: derived
+      label: Profit margin
+      expr: net_profit / revenue
+      input_metrics:
+          - name: net_profit
+          - name: revenue
+
+    - name: revenue_growth_yoy
+      description: "Relative change of revenue compared with the same period one year earlier."
+      type: derived
+      label: Revenue growth year over year
+      expr: (revenue - revenue_prev_year) / revenue_prev_year
+      input_metrics:
+          - name: revenue
+          - name: revenue
+            offset_window: 1 year
+            alias: revenue_prev_year
+
+    - name: revenue_ytd
+      description: "Revenue accumulated from the start of the year."
+      type: cumulative
+      label: Revenue year to date
+      input_metric: revenue
+      grain_to_date: year
+      period_agg: last
+
+
