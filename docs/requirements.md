@@ -22,13 +22,12 @@
 
 | Metric | Type | Definition | TPC-DS column(s) | SQL |
 | --- | --- | --- | --- | --- |
-| `revenue` | simple, sum | amount paid after discounts, before tax | `ss_net_paid` | `SELECT SUM(ss_net_paid) as revenue FROM store_sales;` |
+| `revenue` | simple, sum | amount paid after price reductions and coupons, before tax | `ss_net_paid` | `SELECT SUM(ss_net_paid) as revenue FROM store_sales;` |
 | `net_profit` | simple, sum | profit after cost | `ss_net_profit` | `SELECT SUM(ss_net_profit) as net_profit FROM store_sales;` |
 | `units_sold` | simple, sum | number of units | `ss_quantity` | `SELECT SUM(ss_quantity) as units_sold FROM store_sales;` |
 | `transactions` | simple, count distinct | number of sales receipts | `ss_ticket_number` | `SELECT COUNT(DISTINCT ss_ticket_number) as transactions FROM store_sales;` |
 | `buying_customers` | simple, count distinct | number of different customers | `ss_customer_sk` | `SELECT COUNT(DISTINCT ss_customer_sk) as buying_customers FROM store_sales;` |
-| `gross_sales` | simple, sum | sales amount before discounts | `ss_ext_sales_price` | `SELECT SUM(ss_ext_sales_price) as gross_sales FROM store_sales;` |
-| `discount_amount` | simple, sum | discounts granted | `ss_ext_discount_amt` | `SELECT SUM(ss_ext_discount_amt) as discount_amount FROM store_sales;` |
+| `gross_sales` | simple, sum | sales amount after price reductions, before coupons | `ss_ext_sales_price` | `SELECT SUM(ss_ext_sales_price) as gross_sales FROM store_sales;` |
 | `coupon_amount` | simple, sum | coupons redeemed | `ss_coupon_amt` | `SELECT SUM(ss_coupon_amt) as coupon_amount FROM store_sales;` |
 | `average_transaction_value` | ratio | revenue / transactions | | `SELECT (SUM(ss_net_paid) / COUNT(DISTINCT ss_ticket_number)) AS average_transaction_value FROM store_sales;` |
 | `revenue_per_customer` | ratio | revenue / buying_customers | | `SELECT (SUM(ss_net_paid) / COUNT(DISTINCT ss_customer_sk)) AS revenue_by_customer FROM store_sales;` |
