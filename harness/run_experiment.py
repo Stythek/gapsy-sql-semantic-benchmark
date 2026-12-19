@@ -4,14 +4,15 @@ Usage:
   uv run python -m harness.run_experiment --models mock,mock2      # smoke test
   uv run python -m harness.run_experiment --models opus --limit 10  # pilot, one model
   uv run python -m harness.run_experiment --models primary --workers 4
-  uv run python -m harness.run_experiment --models secondary --workers 4
+  uv run python -m harness.run_experiment --models haiku --workers 4
   uv run python -m harness.run_experiment --models gemma --workers 1   # local model
   uv run python -m harness.run_experiment --models astra --workers 4   # optional model
 
 --models takes aliases from config/experiment.yaml, or the keywords primary,
-secondary, optional and all (all = primary + secondary). Models marked
-"optional: true" in the configuration are only run when named or selected
-with "optional"; the mock models are only run when named.
+primary_small, secondary, optional and all (all = every planned model of the
+three roles). Models marked "optional: true" in the configuration are only
+run when named or selected with "optional"; the mock models are only run when
+named.
 
 A model entry may set its own "repetitions" (for example 1 for an optional
 model); otherwise the global value applies. Raising it later adds only the
@@ -23,7 +24,6 @@ Already completed runs are skipped, so the script can be restarted after an
 interruption, and runs with api_error are retried. The script only collects
 answers (and compiles semantic-layer requests); evaluate.py executes the SQL.
 """
-
 import argparse
 import csv
 import hashlib
@@ -64,18 +64,18 @@ def load_questions(config):
         list[dict]: One dict per row of questions.csv, in file order. All
         values are strings (for example answerable is "1" or "0").
     """
-    with open(
-        ROOT / config["paths"]["questions"], newline="", encoding="utf-8"
-    ) as file:
+    with open(ROOT / config["paths"]["questions"], newline="", encoding="utf-8") as file:
         return list(csv.DictReader(file))
 
 
 def build_prompts(config):
     """Prepare the prompt builders for conditions A, B, and C.
 
-    Builds the context blocks once (schema from the main database, definitions
-    and catalog from the semantic layer) and reads prompts/condition_A.md, _B.md
-    and _C.md.
+    Builds the context blocks once (schema and value notes from the main
+    database, definitions and catalog from the semantic layer) and reads
+    prompts/condition_A.md, _B.md and _C.md. The value notes contain the same
+    values in every condition; A and B name them by table.column, C by the
+    dimension name of the semantic layer.
 
     Args:
         config (dict): Configuration (uses paths.db_main and paths.semantic_yaml).
@@ -94,18 +94,17 @@ def build_prompts(config):
     schema = context.schema_ddl(ROOT / paths["db_main"])
     semantic = context.semantic_context(ROOT / paths["semantic_yaml"])
     catalog, _, _ = context.metricflow_catalog(ROOT / paths["semantic_yaml"])
-    templates = {
-        condition: (ROOT / f"prompts/condition_{condition}.md").read_text(
-            encoding="utf-8"
-        )
-        for condition in "ABC"
-    }
+    values_by_column = context.value_notes(ROOT / paths["db_main"], ROOT / paths["semantic_yaml"], label="column")
+    values_by_dimension = context.value_notes(ROOT / paths["db_main"], ROOT / paths["semantic_yaml"],
+                                              label="dimension")
+    templates = {condition: (ROOT / f"prompts/condition_{condition}.md").read_text(encoding="utf-8")
+                 for condition in "ABC"}
     return {
-        "A": lambda question: templates["A"].format(schema=schema, question=question),
-        "B": lambda question: templates["B"].format(
-            schema=schema, semantic=semantic, question=question
-        ),
-        "C": lambda question: templates["C"].format(catalog=catalog, question=question),
+        "A": lambda question: templates["A"].format(schema=schema, values=values_by_column, question=question),
+        "B": lambda question: templates["B"].format(schema=schema, semantic=semantic, values=values_by_column,
+                                                    question=question),
+        "C": lambda question: templates["C"].format(catalog=catalog, values=values_by_dimension,
+                                                    question=question),
     }
 
 
@@ -129,11 +128,8 @@ def run_sql_condition(condition, question, spec, prompts, mock_answers):
     prompt = prompts[condition](question["question"])
     start = time.time()
     output = llm.call_model(spec, prompt, mock_answers, question["qid"])
-    record = {
-        "prompt_sha": hashlib.sha256(prompt.encode()).hexdigest()[:12],
-        "latency_s": round(time.time() - start, 2),
-        **output,
-    }
+    record = {"prompt_sha": hashlib.sha256(prompt.encode()).hexdigest()[:12],
+              "latency_s": round(time.time() - start, 2), **output}
     record["abstained"] = parse.is_abstention(output["text"])
     # SQL of an abstaining answer is ignored
     record["sql"] = None if record["abstained"] else parse.extract_sql(output["text"])
@@ -162,22 +158,16 @@ def run_sl_condition(question, spec, prompts, mock_answers, config):
     prompt = prompts["C"](question["question"])
     start = time.time()
     output = llm.call_model(spec, prompt, mock_answers, question["qid"])
-    record = {
-        "prompt_sha": hashlib.sha256(prompt.encode()).hexdigest()[:12],
-        "latency_s": round(time.time() - start, 2),
-        **output,
-    }
+    record = {"prompt_sha": hashlib.sha256(prompt.encode()).hexdigest()[:12],
+              "latency_s": round(time.time() - start, 2), **output}
     request = parse.extract_request(output["text"])
     record["request"] = request
     record["abstained"] = parse.is_abstention(output["text"])
     record["sql"], record["compile_error"] = None, None
     if request and not record["abstained"]:
         try:
-            record["sql"] = compile_request(
-                request,
-                ROOT / config["paths"]["dbt_dir"],
-                ROOT / config["paths"]["db_main"],
-            )
+            record["sql"] = compile_request(request, ROOT / config["paths"]["dbt_dir"],
+                                            ROOT / config["paths"]["db_main"])
         except CompileError as exc:
             record["compile_error"] = str(exc)  # counted as "error" by evaluate.py
     return record
@@ -222,24 +212,13 @@ def run_one(condition, question, spec, prompts, mock_answers, config):
     second = run_sql_condition("B", question, spec, prompts, mock_answers)
     second["route"] = "fallback_sql"
     # keep what the semantic-layer attempt returned, for the router analysis
-    second["first_attempt"] = {
-        key: first.get(key)
-        for key in ("text", "request", "compile_error", "abstained", "served_by")
-    }
+    second["first_attempt"] = {key: first.get(key)
+                               for key in ("text", "request", "compile_error", "abstained", "served_by")}
     # tokens and latency of both attempts count for the run
-    second["input_tokens"] = (first["input_tokens"] or 0) + (
-        second["input_tokens"] or 0
-    )
-    second["output_tokens"] = (first["output_tokens"] or 0) + (
-        second["output_tokens"] or 0
-    )
-    if (
-        first.get("reasoning_tokens") is not None
-        or second.get("reasoning_tokens") is not None
-    ):
-        second["reasoning_tokens"] = (first.get("reasoning_tokens") or 0) + (
-            second.get("reasoning_tokens") or 0
-        )
+    second["input_tokens"] = (first["input_tokens"] or 0) + (second["input_tokens"] or 0)
+    second["output_tokens"] = (first["output_tokens"] or 0) + (second["output_tokens"] or 0)
+    if first.get("reasoning_tokens") is not None or second.get("reasoning_tokens") is not None:
+        second["reasoning_tokens"] = (first.get("reasoning_tokens") or 0) + (second.get("reasoning_tokens") or 0)
     second["latency_s"] = round(first["latency_s"] + second["latency_s"], 2)
     return second
 
@@ -249,41 +228,27 @@ def expand_models(argument, config):
 
     Args:
         argument (str): Comma-separated aliases and/or keywords: "primary",
-            "secondary", "optional", "all".
+            "primary_small", "secondary", "optional", "all".
         config (dict): Configuration (uses models with role, provider, optional).
 
     Returns:
         list[str]: Model aliases in the given order, without duplicates.
-        "primary" and "secondary" select the planned (non-optional) models of
-        that role; "all" = all planned models; "optional" = models with
+        "primary", "primary_small" and "secondary" select the planned
+        (non-optional) models of that role; "all" = all planned models; "optional" = models with
         optional: true. Mock models are only included when named.
 
     Raises:
         SystemExit: For an unknown alias or keyword.
     """
-    real_models = {
-        alias: model
-        for alias, model in config["models"].items()
-        if model["provider"] != "mock"
-    }
-    planned_models = {
-        alias: model
-        for alias, model in real_models.items()
-        if not model.get("optional")
-    }
+    real_models = {alias: model for alias, model in config["models"].items() if model["provider"] != "mock"}
+    planned_models = {alias: model for alias, model in real_models.items() if not model.get("optional")}
     aliases = []
     for item in argument.split(","):
         item = item.strip()
-        if item in ("primary", "secondary"):
-            aliases += [
-                alias
-                for alias, model in planned_models.items()
-                if model.get("role") == item
-            ]
+        if item in ("primary", "primary_small", "secondary"):
+            aliases += [alias for alias, model in planned_models.items() if model.get("role") == item]
         elif item == "optional":
-            aliases += [
-                alias for alias, model in real_models.items() if model.get("optional")
-            ]
+            aliases += [alias for alias, model in real_models.items() if model.get("optional")]
         elif item == "all":
             aliases += list(planned_models)
         elif item in config["models"]:
@@ -337,21 +302,11 @@ def main():
         --workers: Number of parallel requests. Defaults to 1.
     """
     parser = argparse.ArgumentParser()
-    parser.add_argument(
-        "--models",
-        required=True,
-        help="comma-separated aliases, or primary / secondary / optional / all",
-    )
+    parser.add_argument("--models", required=True,
+                        help="comma-separated aliases, or primary / primary_small / secondary / optional / all")
     parser.add_argument("--conditions", default=None)
-    parser.add_argument(
-        "--limit", type=int, default=None, help="only the first N questions (pilot)"
-    )
-    parser.add_argument(
-        "--workers",
-        type=int,
-        default=1,
-        help="parallel requests (mind the rate limits)",
-    )
+    parser.add_argument("--limit", type=int, default=None, help="only the first N questions (pilot)")
+    parser.add_argument("--workers", type=int, default=1, help="parallel requests (mind the rate limits)")
     args = parser.parse_args()
     load_dotenv(ROOT / ".env")  # API keys
     config = load_config()
@@ -360,26 +315,15 @@ def main():
     aliases = expand_models(args.models, config)
     prompts = build_prompts(config)
     # answers of the mock model: gold SQL and reference request of every question
-    mock_answers = {
-        question["qid"]: (
-            question["gold_sql"],
-            json.loads(question["sl_request"]) if question["sl_request"] else None,
-        )
-        for question in questions
-    }
+    mock_answers = {question["qid"]: (question["gold_sql"],
+                                      json.loads(question["sl_request"]) if question["sl_request"] else None)
+                    for question in questions}
 
     # all combinations; a model may have its own number of repetitions
-    repetitions = {
-        alias: config["models"][alias].get("repetitions", config["repetitions"])
-        for alias in aliases
-    }
-    jobs = [
-        (question["qid"], condition, alias, repetition)
-        for question in questions
-        for condition in conditions
-        for alias in aliases
-        for repetition in range(1, repetitions[alias] + 1)
-    ]
+    repetitions = {alias: config["models"][alias].get("repetitions", config["repetitions"]) for alias in aliases}
+    jobs = [(question["qid"], condition, alias, repetition)
+            for question in questions for condition in conditions
+            for alias in aliases for repetition in range(1, repetitions[alias] + 1)]
     # a fixed seed gives the same random order on every start
     random.Random(config["seed"]).shuffle(jobs)
     files, done = {}, set()
@@ -410,30 +354,13 @@ def main():
         """
         question_id, condition, alias, repetition = job
         spec = config["models"][alias]
-        record = {
-            "run_id": f"{question_id}|{condition}|{alias}|{repetition}",
-            "qid": question_id,
-            "condition": condition,
-            "model_alias": alias,
-            "role": spec.get("role", ""),
-            "model_requested": spec["model"],
-            "repetition": repetition,
-            "timestamp": datetime.now(timezone.utc).isoformat(timespec="seconds"),
-        }
+        record = {"run_id": f"{question_id}|{condition}|{alias}|{repetition}", "qid": question_id,
+                  "condition": condition, "model_alias": alias, "role": spec.get("role", ""),
+                  "model_requested": spec["model"], "repetition": repetition,
+                  "timestamp": datetime.now(timezone.utc).isoformat(timespec="seconds")}
         try:
-            record.update(
-                run_one(
-                    condition,
-                    questions_by_id[question_id],
-                    spec,
-                    prompts,
-                    mock_answers,
-                    config,
-                )
-            )
-        except (
-            Exception
-        ) as exc:  # network, rate limit, provider error: logged, retried on restart
+            record.update(run_one(condition, questions_by_id[question_id], spec, prompts, mock_answers, config))
+        except Exception as exc:  # network, rate limit, provider error: logged, retried on restart
             record["api_error"] = f"{type(exc).__name__}: {exc}"[:500]
         with lock:  # one thread writes at a time
             files[alias].write(json.dumps(record, default=str) + "\n")
@@ -453,10 +380,8 @@ def main():
         done |= completed_runs(run_file(config, alias))
     missing = sum(1 for job in jobs if "|".join(map(str, job)) not in done)
     if missing:
-        print(
-            f"{missing} of {len(jobs)} planned run(s) still without a successful answer (api_error): "
-            "run the same command again to retry them"
-        )
+        print(f"{missing} of {len(jobs)} planned run(s) still without a successful answer (api_error): "
+              "run the same command again to retry them")
     else:
         print(f"all {len(jobs)} planned runs complete")
 

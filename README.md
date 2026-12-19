@@ -10,6 +10,8 @@ LLM-Based Self-Service Analytics". It compares four conditions on TPC-DS store s
 | C | list of metrics and dimensions | JSON request, compiled to SQL by MetricFlow |
 | D | C first, B as fallback | JSON request or SQL |
 
+All conditions also receive the same value notes: the stored spelling of the text values (for example `GERMANY`, `TN`), so that models do not have to guess it.
+
 Five planned models and one optional model, configured in `config/experiment.yaml`:
 
 | Role | Models | Analysis |
@@ -46,6 +48,7 @@ selects Python 3.13. Do not use `pip install` or a separate `venv`.
 Layout:
 
 ```text
+AGENTS.md                   project context for AI agents
 pyproject.toml, uv.lock     packages and lock file (uv)
 docs/                       script guide and local model requirements
 config/experiment.yaml      models, repetitions, seed, paths (freeze before main runs)

@@ -11,11 +11,15 @@ Return exactly one JSON object in a ```json code block with these fields:
 - "limit": integer or null
 - "start_time", "end_time": ISO dates to restrict the time range, or null
 
-Time periods are returned as the first day of the period. If the question needs
+Time periods are returned as the first day of the period. Write filter values
+exactly as listed under "Values in the data" (comparisons are case-sensitive).
+If the question needs
 a metric or dimension that is not listed, reply only with
 {{"cannot_answer": "<short reason>"}} in a ```json code block.
 
 Available fields:
 {catalog}
+
+{values}
 
 Question: {question}
