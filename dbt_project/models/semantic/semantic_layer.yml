@@ -186,7 +186,7 @@ metrics:
       denominator: transactions
 
     - name: average_selling_price
-      description: "Average selling price of a unit."
+      description: "Average price per unit sold, after price reductions, before coupons."
       type: ratio
       label: Average selling price
       numerator: gross_sales
