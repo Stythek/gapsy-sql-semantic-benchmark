@@ -3,8 +3,11 @@
 Usage: uv run python scripts/profile_data.py data/tpcds.duckdb > results/profiling.txt
 
 Prints the date range of the sales, the sales per year, and for every
-candidate dimension the number of distinct values, the share of NULLs and the
-most frequent values. Use it to decide which dimensions give useful groupings
+candidate dimension the number of distinct values, the share of NULLs (only if
+there are any) and the most frequent values. It then lists names that stand for
+more than one thing (for example an item class that occurs in several
+categories, or a store name used by several stores): a question that groups by
+such a name alone has two readings. Use it to decide which dimensions give useful groupings
 (about 2 to 50 groups), which years to ask about, and which exact spellings
 (for example upper-case country names) the questions and filters must use.
 
@@ -40,6 +43,39 @@ DIMENSIONS = [
     ("date_dim", "d_holiday"),
     ("date_dim", "d_weekend"),
 ]
+# names that may stand for more than one thing: (table, name column, column the name should identify, meaning).
+# If a name occurs with several values of the second column, "per <name>" has two readings: per name (what the
+# semantic layer and a plain "group by name" return) or per name within the second column.
+NAME_CHECKS = [
+    (
+        "item",
+        "i_class",
+        "i_category",
+        "class names that occur in more than one category",
+    ),
+    (
+        "item",
+        "i_brand",
+        "i_category",
+        "brand names that occur in more than one category",
+    ),
+    ("item", "i_brand", "i_brand_id", "brand names with more than one brand ID"),
+    (
+        "item",
+        "i_manufact",
+        "i_manufact_id",
+        "manufacturer names with more than one manufacturer ID",
+    ),
+    (
+        "store",
+        "s_store_name",
+        "s_store_id",
+        "store names used by more than one store (s_store_id; the store table keeps several versions of a store)",
+    ),
+    ("store", "s_county", "s_state", "counties that occur in more than one state"),
+]
+EXAMPLES_SHOWN = 10  # repeated names printed per check
+VALUES_SHOWN = 5  # values of the second column printed per repeated name
 # price columns of store_sales checked at the end (data quality)
 PRICE_COLUMNS = [
     "ss_ext_list_price",
@@ -74,7 +110,7 @@ print("\nSales lines and revenue per year:")
 print(f"   {'year':>4}  {'sales lines':>12}  {'revenue':>16}")
 for year, sales_lines, revenue in connection.execute(
     """select d_year, count(*), round(sum(ss_net_paid), 0) from store_sales
-           join date_dim on ss_sold_date_sk = d_date_sk group by 1 order by 1"""
+            join date_dim on ss_sold_date_sk = d_date_sk group by 1 order by 1"""
 ).fetchall():
     # thousands separators; revenue is a Decimal and is printed as a whole number
     print(f"   {year:>4}  {sales_lines:>12,}  {revenue:>16,.0f}")
@@ -104,6 +140,49 @@ for table, column in DIMENSIONS:
     for value, count in top_values:
         print(f"        - {value!r}: {count:,} sales lines")
 
+print(
+    "\nRepeated names (as they appear in the sales; a grouping by the name alone merges them):"
+)
+for table, name_column, other_column, meaning in NAME_CHECKS:
+    missing = [
+        column
+        for column in (name_column, other_column)
+        if (table, column) not in existing_columns
+    ]
+    if missing:
+        print(
+            f"  {table}.{name_column} across {table}.{other_column}: not checked, "
+            f"{', '.join(missing)} not in this database"
+        )
+        continue
+    foreign_key, primary_key = JOIN_KEYS[table]
+    from_clause = f"from store_sales join {table} on {foreign_key} = {primary_key}"
+    names_in_sales = connection.execute(
+        f"select count(distinct {name_column}) {from_clause}"
+    ).fetchone()[0]
+    # every name that occurs together with more than one value of the second column, most values first
+    repeated = connection.execute(
+        f"""select {name_column}, count(distinct {other_column}) as other_values,
+                list(distinct cast({other_column} as varchar)) as values_list, count(*) as sales_lines
+            {from_clause}
+            where {name_column} is not null and {other_column} is not null
+            group by 1 having count(distinct {other_column}) > 1
+            order by other_values desc, 1"""
+    ).fetchall()
+    print(
+        f"  {table}.{name_column} across {table}.{other_column}: "
+        f"{len(repeated)} of {names_in_sales:,} names repeat ({meaning})"
+    )
+    for name, other_values, values_list, sales_lines in repeated[:EXAMPLES_SHOWN]:
+        shown = ", ".join(sorted(values_list)[:VALUES_SHOWN]) + (
+            ", ..." if other_values > VALUES_SHOWN else ""
+        )
+        print(
+            f"        - {name!r}: {other_values} values ({shown}); {sales_lines:,} sales lines"
+        )
+    if len(repeated) > EXAMPLES_SHOWN:
+        print(f"        ... and {len(repeated) - EXAMPLES_SHOWN} more")
+
 print("\nPrice columns of store_sales (data-quality check):")
 if all(("store_sales", column) in existing_columns for column in PRICE_COLUMNS):
     # share of missing values per column: the generator leaves values empty at random, so sums of
@@ -131,7 +210,7 @@ if all(("store_sales", column) in existing_columns for column in PRICE_COLUMNS):
     )
     list_price, price_reduction, sales_price, coupons, revenue = connection.execute(
         """select sum(ss_ext_list_price), sum(ss_ext_list_price - ss_ext_sales_price), sum(ss_ext_sales_price),
-                sum(ss_coupon_amt), sum(ss_net_paid) from store_sales"""
+                  sum(ss_coupon_amt), sum(ss_net_paid) from store_sales"""
     ).fetchone()
     for label, value in [
         ("at list price (ss_ext_list_price)", list_price),
