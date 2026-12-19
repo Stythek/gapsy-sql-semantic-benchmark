@@ -1,4 +1,4 @@
-# SQL-Semantic Benchmark: semantic layer vs. text-to-SQL experiment
+# slb: semantic layer vs. text-to-SQL experiment
 
 Starter repository for the master thesis "Semantic Layers versus Text-to-SQL in
 LLM-Based Self-Service Analytics". It compares four conditions on TPC-DS store sales:
@@ -15,7 +15,7 @@ Five planned models and one optional model, configured in `config/experiment.yam
 | Role | Models | Analysis |
 | --- | --- | --- |
 | primary | Claude Opus 5.5 (`opus`), GPT-6.2 Sol (`sol`), Qwen4-35B-A3B via OpenRouter (`qwen4`) | confirmatory tests |
-| secondary | Claude Haiku 5.5 (`haiku`), Gemma 4 12B local via Ollama (`gemma`) | exploratory |
+| primary_small | Claude Haiku 5.5 (`haiku`), Gemma 4 12B local via Ollama (`gemma`) | confirmatory tests of H6a (accuracy) and H6b (silent errors), own families |
 | secondary, optional | GPT-6.2 Astra (`astra`), one repetition, run only if the pilot leaves budget | exploratory |
 
 Full instructions: see the setup guide delivered with this repository
@@ -33,10 +33,10 @@ uv run python scripts/profile_data.py data/tpcds.duckdb
 uv run python scripts/sql.py "SELECT count(*) FROM store_sales"   # query both databases read-only
 uv run python scripts/ui.py                # DuckDB UI in the browser, databases read-only
 uv run python scripts/check_questions.py
-uv run python -m harness.run_experiment --models mock,mock2   # smoke test, no cost
+uv run python -m harness.run_experiment --models mock,mock2,mock3   # smoke test, no cost
 uv run python -m harness.evaluate
 uv run python analysis/analyze.py
-# real runs: --models primary / secondary / all, or single aliases (gemma with --workers 1)
+# real runs: --models primary / primary_small / all, or single aliases (gemma with --workers 1)
 ```
 
 The environment is managed with [uv](https://docs.astral.sh/uv/): `pyproject.toml` lists the
@@ -46,7 +46,6 @@ selects Python 3.13. Do not use `pip install` or a separate `venv`.
 Layout:
 
 ```text
-AGENTS.md                   project context for AI agents
 pyproject.toml, uv.lock     packages and lock file (uv)
 docs/                       script guide and local model requirements
 config/experiment.yaml      models, repetitions, seed, paths (freeze before main runs)
