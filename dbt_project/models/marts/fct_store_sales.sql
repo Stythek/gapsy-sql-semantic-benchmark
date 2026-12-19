@@ -12,7 +12,6 @@ select
     ss.ss_ext_sales_price,
     ss.ss_net_paid,
     ss.ss_net_profit,
-    ss.ss_ext_discount_amt,
     ss.ss_coupon_amt,
 from {{ source('tpcds', 'store_sales') }} as ss
 left join {{ source('tpcds', 'date_dim') }} as d
