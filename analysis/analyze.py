@@ -36,6 +36,14 @@ with the semantic layer reach a large model without it?).
 
 Costs are computed from the token counts and price_usd_per_mtok in the
 configuration. Writes CSV tables and report_<level>.md to results/analysis/.
+
+Sensitivity analysis (planned in the freeze protocol): --exclude FILE repeats
+everything without the listed questions (column qid; if the file has a column
+alternative_reading, only the rows with 1, as in
+results/ambiguity_review/posthoc_candidates.csv). The results go to
+results/analysis/sensitivity/ and are descriptive: every inference label reads
+"sensitivity (descriptive)", because the confirmatory tests are those on all
+80 questions.
 """
 import argparse
 import math
@@ -395,16 +403,34 @@ def main():
         --level: "majority" (default), "strict", or "run" (descriptive only,
             no tests).
         --input: Evaluated runs. Defaults to results/evaluated.csv.
+        --exclude: CSV with the questions to leave out (sensitivity analysis;
+            see the module docstring). Output then goes to
+            results/analysis/sensitivity/.
     """
     parser = argparse.ArgumentParser()
     parser.add_argument("--level", default="majority", choices=["majority", "strict", "run"])
     parser.add_argument("--input", default=str(ROOT / "results/evaluated.csv"))
+    parser.add_argument("--exclude", default=None,
+                        help="CSV of questions to leave out (sensitivity analysis, descriptive)")
     args = parser.parse_args()
     output_dir = ROOT / "results/analysis"
+    excluded_qids = []
+    if args.exclude:
+        exclusions = pd.read_csv(args.exclude, dtype=str)
+        if "alternative_reading" in exclusions:
+            exclusions = exclusions[exclusions.alternative_reading.str.strip() == "1"]
+        excluded_qids = sorted(exclusions.qid.dropna().unique())
+        output_dir = output_dir / "sensitivity"
+        # nothing in a sensitivity analysis is confirmatory
+        for labels in (INFERENCE, SILENT_INFERENCE):
+            for role in labels:
+                labels[role] = "sensitivity (descriptive)"
     output_dir.mkdir(parents=True, exist_ok=True)
     config = load_config()
     models = config["models"]
     runs = pd.read_csv(args.input)
+    if excluded_qids:
+        runs = runs[~runs.qid.isin(excluded_qids)].copy()
     mock_aliases = [alias for alias, model in models.items() if model.get("provider") == "mock"]
     # smoke-test runs never enter the real analysis (unless only mock runs exist)
     if (~runs.model_alias.isin(mock_aliases)).any():
@@ -420,6 +446,11 @@ def main():
               "Primary models: confirmatory accuracy tests of H1 to H3 and H5 (family 1) and silent-error tests "
               "of H4 (family 3). Small primary models: confirmatory accuracy test of H6a (family 2) and silent-error test of H6b (family 4). Secondary models: "
               "exploratory analysis.", ""]
+    if args.exclude:
+        report[0] += " - SENSITIVITY ANALYSIS"
+        report += [f"Sensitivity analysis (descriptive): {len(excluded_qids)} questions left out because a second "
+                   f"reading explains their wrong answers: {', '.join(excluded_qids) or 'none'}. Compare with the "
+                   "confirmatory results in results/analysis/.", ""]
 
     # 1 Descriptive: run-level accuracy with Wilson CI, tokens, latency, cost
     rows = []
