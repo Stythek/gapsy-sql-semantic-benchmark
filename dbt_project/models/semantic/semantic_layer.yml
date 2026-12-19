@@ -34,7 +34,7 @@ models:
       # Metrics that can be calculated from this fact table
       metrics:
           - name: revenue
-            description: "Net amount paid by customers (sum of ss_net_paid)."
+            description: "Amount customers paid after price reductions and coupons, before tax (sum of ss_net_paid)."
             type: simple
             label: Revenue
             agg: sum
@@ -69,18 +69,11 @@ models:
             expr: ss_customer_sk
 
           - name: gross_sales
-            description: "Gross sales amount."
+            description: "Sales amount after price reductions, before coupons (sum of ss_ext_sales_price)."
             type: simple
             label: Gross sales
             agg: sum
             expr: ss_ext_sales_price
-
-          - name: discount_amount
-            description: "Total discount amount."
-            type: simple
-            label: Discount amount
-            agg: sum
-            expr: ss_ext_discount_amt
 
           - name: coupon_amount
             description: "Total coupon amount."
