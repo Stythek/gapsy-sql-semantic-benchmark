@@ -124,7 +124,7 @@ GROUP BY
 ## Dim check
 
 Reference query used was in the form of:
-`SELECT s.s_county, SUM(stsl.ss_net_paid) as revenue FROM store_sales stsl JOIN date_dim d ON stsl.ss_sold_date_sk = d.d_date_sk LEFT JOIN store s ON stsl.ss_store_sk = s.s_store_sk WHERE d.d_year = 2001 GROUP BY 1 ORDER BY revenue desc LIMIT 10;`
+`SELECT s.s_store_name, SUM(stsl.ss_net_paid) as revenue FROM store_sales stsl JOIN date_dim d ON stsl.ss_sold_date_sk = d.d_date_sk LEFT JOIN store s ON stsl.ss_store_sk = s.s_store_sk WHERE d.d_year = 2001 GROUP BY 1 ORDER BY revenue desc LIMIT 10;`
 
 Command used for the MetricFlow queries was in the form of:
 `uv run mf query --metrics revenue --group-by item__category --start-time 2001-01-01 --end-time 2001-12-31 --order -revenue --decimals 2 --limit 10`
