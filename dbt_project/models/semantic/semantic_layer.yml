@@ -119,14 +119,6 @@ models:
             dimension:
                 type: categorical
                 name: store_name
-          - name: s_county
-            dimension:
-                type: categorical
-                name: county
-          - name: s_state
-            dimension:
-                type: categorical
-                name: state
 
     - name: dim_customer
       semantic_model:
@@ -153,14 +145,10 @@ models:
             entity:
                 type: primary
                 name: promotion
-          - name: p_channel_tv
+          - name: p_channel_dmail
             dimension:
-                type: categorical
-                name: tv_promotion
-          - name: p_channel_email
-            dimension:
-                type: categorical
-                name: email_promotion
+              type: categorical
+              name: direct_mail_promotion
 
 # Metrics that are derived / calculated from the data inside the semantic layer
 metrics:

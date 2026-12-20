@@ -24,7 +24,7 @@ create or replace table item (i_item_sk integer, i_item_id varchar, i_category v
 create or replace table customer (c_customer_sk integer, c_customer_id varchar,
   c_first_name varchar, c_last_name varchar, c_birth_country varchar, c_birth_year integer);
 create or replace table store (s_store_sk integer, s_store_name varchar, s_state varchar, s_city varchar);
-create or replace table promotion (p_promo_sk integer, p_promo_name varchar, p_channel_tv varchar);
+create or replace table promotion (p_promo_sk integer, p_promo_name varchar, p_channel_dmail varchar);
 create or replace table store_sales (ss_sold_date_sk integer, ss_item_sk integer,
   ss_customer_sk integer, ss_store_sk integer, ss_promo_sk integer, ss_ticket_number integer,
   ss_quantity integer, ss_sales_price decimal(7,2), ss_ext_sales_price decimal(7,2),

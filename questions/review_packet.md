@@ -14,8 +14,8 @@ You get a list of questions that a sales controller might ask about the store sa
 | Column | What to write | Example |
 |---|---|---|
 | measured | what is counted or summed | revenue; number of receipts |
-| which_sales | which sales count (a filter), or "all" | only the category Books; only sales with a TV promotion |
-| broken_down_by | how the answer is split up, or "-" | per store state; per month |
+| which_sales | which sales count (a filter), or "all" | only the category Books; only sales with a direct-mail promotion |
+| broken_down_by | how the answer is split up, or "-" | per item category; per month |
 | period | which time span | calendar year 2001; 1 to 17 July 2001 |
 | expected_answer | what the answer looks like | one number; a list with one row per state; a ranking of five brands |
 | other_reading | another way to understand the question, or "none" | "the most" can mean most pieces or highest revenue |
@@ -58,8 +58,8 @@ You get a list of questions that a sales controller might ask about the store sa
 | item class | subdivision of a category |
 | brand | brand name of the product |
 | manufacturer | company that made the product |
-| store name, store county, store state | the store and where it is located |
+| store name | the name of the store |
 | customer's country of birth | country in which the customer was born |
 | preferred customer | whether the customer has preferred-customer status (yes or no) |
-| TV promotion, e-mail promotion | whether the sale belonged to a promotion advertised on TV or sent by e-mail |
+| direct-mail promotion | whether the sale belonged to a promotion sent to customers by post |
 | date | day, month, quarter, calendar year |

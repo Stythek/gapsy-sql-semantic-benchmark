@@ -4,7 +4,9 @@ Usage: uv run python scripts/profile_data.py data/tpcds.duckdb > results/profili
 
 Prints the date range of the sales, the sales per year, and for every
 candidate dimension the number of distinct values, the share of NULLs (only if
-there are any) and the most frequent values. It then lists names that stand for
+there are any) and the most frequent values; attributes with fewer than two
+values get a warning (in TPC-DS, for example, all stores lie in one county and
+state, and only the direct-mail promotion channel has both Y and N). It then lists names that stand for
 more than one thing (for example an item class that occurs in several
 categories, or a store name used by several stores): a question that groups by
 such a name alone has two readings. Use it to decide which dimensions give useful groupings
@@ -37,6 +39,7 @@ DIMENSIONS = [
     ("customer", "c_birth_country"),
     ("customer", "c_preferred_cust_flag"),
     ("customer", "c_birth_year"),
+    ("promotion", "p_channel_dmail"),
     ("promotion", "p_channel_tv"),
     ("promotion", "p_channel_email"),
     ("date_dim", "d_day_name"),
@@ -132,6 +135,11 @@ for table, column in DIMENSIONS:
         f"select {column}, count(*) c {from_clause} group by 1 order by c desc limit 5"
     ).fetchall()
     print(f"  {table}.{column}: {distinct_count} values")
+    if distinct_count < 2:
+        # a constant attribute cannot distinguish a correct grouping or filter from a wrong one
+        print(
+            "    WARNING: fewer than two values; do not use it as a dimension or filter in questions"
+        )
     if null_count > 0:
         print(
             f"    NULLs! {100 * null_count / total:.1f}% NULL => {null_count:,} sales lines"
@@ -210,7 +218,7 @@ if all(("store_sales", column) in existing_columns for column in PRICE_COLUMNS):
     )
     list_price, price_reduction, sales_price, coupons, revenue = connection.execute(
         """select sum(ss_ext_list_price), sum(ss_ext_list_price - ss_ext_sales_price), sum(ss_ext_sales_price),
-                  sum(ss_coupon_amt), sum(ss_net_paid) from store_sales"""
+                sum(ss_coupon_amt), sum(ss_net_paid) from store_sales"""
     ).fetchone()
     for label, value in [
         ("at list price (ss_ext_list_price)", list_price),

@@ -44,12 +44,9 @@
 | `item__brand` | `i_brand` | top 5 brands by units |
 | `item__manufacturer` | `i_manufact` | revenue of manufacturer X |
 | `store__store_name` | `s_store_name` | net profit per store |
-| `store__county` | `s_county` | revenue per county |
-| `store__state` | `s_state` | revenue per state |
 | `customer__birth_country` | `c_birth_country` | customers born in Germany |
 | `customer__preferred_customer_flag` | `c_preferred_cust_flag` | preferred vs. other customers |
-| `promotion__tv_promotion` | `p_channel_tv` | sales with a TV promotion |
-| `promotion__email_promotion` | `p_channel_email` | sales with an e-mail promotion |
+| `promotion__direct_mail_promotion` | `p_channel_dmail` | sales with a direct mail promotion |
 | `metric_time` (day, week, month, quarter, year) | `d_date` | revenue per quarter |
 
 ## Unused attributes
