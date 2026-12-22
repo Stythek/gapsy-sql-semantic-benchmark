@@ -14,9 +14,12 @@ Usage (from the repository root):
   uv run python scripts/ambiguity_review.py forms --people 4 --questions 20   # forms and key file
   uv run python scripts/ambiguity_review.py models [--mock]    # model readers read the full form
   uv run python scripts/ambiguity_review.py merge              # one sheet for the author's decisions; repeat for late forms
-  uv run python scripts/ambiguity_review.py summary            # counts, agreement, estimated share
+  uv run python scripts/ambiguity_review.py summary            # counts, agreement, estimated share (also without people)
   uv run python scripts/ambiguity_review.py recheck Q12 Q30    # model readers read rewritten questions
   uv run python scripts/ambiguity_review.py posthoc            # after the runs: candidates for the sensitivity analysis
+
+A second round after questions were rewritten: forms --force, models, merge, summary. The model
+readers read only the rewritten questions again, and merge archives the first round.
 
 Inputs: questions/questions.csv, questions/review_packet.md (instructions and
 definitions: sent to the people, and the prompt of the model readers),
@@ -149,6 +152,22 @@ def write_csv(path, rows, fields):
         writer = csv.DictWriter(file, fieldnames=fields, extrasaction="ignore")
         writer.writeheader()
         writer.writerows(rows)
+
+
+def plain_text(text):
+    """Letters and digits only: ignores changes a spreadsheet program can make to quotes, spaces, and umlauts."""
+    return re.sub(r"[^a-z0-9]", "", (text or "").lower())
+
+
+def names_other_reading(text):
+    """True if a reader named another reading, False for "none", "-", or an empty field."""
+    return (
+        re.match(
+            r"(none\b|no other\b|n/?a\b|keine?\b|nein\b|no$|[^a-z0-9]*$)",
+            (text or "").strip().lower(),
+        )
+        is None
+    )
 
 
 def draw_samples(qids_by_class, people, sample_size, rng):
@@ -312,9 +331,9 @@ def report_model_answers(model_form, review_config):
         ]
         if changed:
             print(
-                f"WARNING {alias}: {len(changed)} finished answers belong to another wording or order "
-                f"({', '.join(changed[:8])}{' ...' if len(changed) > 8 else ''}); delete these rows in "
-                f"answers_{alias}.csv and run 'models' again"
+                f"{alias}: {len(changed)} of {len(answers)} finished answers belong to an earlier wording "
+                f"({', '.join(changed[:8])}{' ...' if len(changed) > 8 else ''}); run 'models': it reads only "
+                "these questions again"
             )
         else:
             print(
@@ -448,9 +467,28 @@ def ask_readers(items, review_config, output_name, use_mock, id_field):
                 f"set the model of reader {alias} in {CONFIG_PATH.relative_to(ROOT)} first"
             )
         path = OUTPUT_DIR / output_name.format(alias=alias)
-        done = {row[id_field] for row in read_csv(path)}
+        wording = dict(items)
+        finished = read_csv(path)
+        # an answer counts only for the wording that was read; a reworded question is read again
+        outdated = [
+            row
+            for row in finished
+            if wording.get(row[id_field], row["question"]) != row["question"]
+        ]
+        rows = [row for row in finished if row not in outdated]
+        fields = [id_field, "question"] + FIELDS + ["model", "timestamp"]
+        if outdated:
+            archive = path.with_name(f"{path.stem}_earlier_wording.csv")
+            write_csv(archive, read_csv(archive) + outdated, fields)
+            write_csv(path, rows, fields)
+            print(
+                f"  {alias}: {len(outdated)} answers belong to an earlier wording -> {archive.name}; "
+                "reading these questions again"
+            )
+        done = {row[id_field] for row in rows}
         todo = [item for item in items if item[0] not in done]
-        rows = read_csv(path)
+        if not todo:
+            print(f"  {alias}: all {len(items)} questions already answered")
         for start in range(0, len(todo), batch_size):
             batch = todo[start : start + batch_size]
             if use_mock:
@@ -482,9 +520,7 @@ def ask_readers(items, review_config, output_name, use_mock, id_field):
                     print(
                         f"  {alias}: no usable answer for {item_id}; run the command again"
                     )
-            write_csv(
-                path, rows, [id_field, "question"] + FIELDS + ["model", "timestamp"]
-            )
+            write_csv(path, rows, fields)
             print(f"  {alias}: {len(rows)}/{len(done) + len(todo)} answered")
 
 
@@ -547,12 +583,6 @@ def returned_forms(form_texts):
         dict[str, dict[str, dict]]: {person: {review_id: answer}}; rows without any entry are left out,
         because an empty row means "not read", not "nothing found".
     """
-
-    def plain(
-        text,
-    ):  # ignore changes a spreadsheet program can make to quotes, spaces, and umlauts
-        return re.sub(r"[^a-z0-9]", "", (text or "").lower())
-
     people = {}
     for path in sorted(
         OUTPUT_DIR.glob("answers_human_*.csv"),
@@ -575,9 +605,9 @@ def returned_forms(form_texts):
                 continue
             if not any((row.get(field) or "").strip() for field in FIELDS):
                 empty.append(review_id)
-            elif review_id not in form_texts or plain(row.get("question")) != plain(
-                form_texts[review_id]
-            ):
+            elif review_id not in form_texts or plain_text(
+                row.get("question")
+            ) != plain_text(form_texts[review_id]):
                 wrong.append(review_id)
             else:
                 read[review_id] = row
@@ -607,7 +637,9 @@ def cmd_merge(args, review_config):
     """Put every reading next to the gold SQL, with empty columns for the author's decisions.
 
     Can be repeated when a form comes back late: flags and decisions already
-    entered are kept as long as the reading they refer to is the same.
+    entered are kept as long as the reading and the wording they refer to are the
+    same. If questions were reworded since the last merge, the earlier sheet and
+    summary are archived as one round (decisions_round1.csv, summary_round1.md).
     """
     path = OUTPUT_DIR / "decisions.csv"
     key = read_csv(OUTPUT_DIR / "key.csv")
@@ -633,13 +665,30 @@ def cmd_merge(args, review_config):
         )
     answers = {}
     for alias in review_config["readers"]:
+        finished = read_csv(OUTPUT_DIR / f"answers_{alias}.csv")
+        if not finished:
+            print(f"note: answers_{alias}.csv not found; its columns stay empty")
+            continue
+        # a reading belongs to the wording that was read, never to a later one
         answers[alias] = {
             row["review_id"]: row
-            for row in read_csv(OUTPUT_DIR / f"answers_{alias}.csv")
+            for row in finished
+            if form_texts.get(row["review_id"]) == row["question"]
         }
-        if not answers[alias]:
-            print(f"note: answers_{alias}.csv not found; its columns stay empty")
-    previous = [] if args.force else read_edited_csv(path)
+        others = sum(
+            names_other_reading(row["other_reading"]) for row in answers[alias].values()
+        )
+        print(
+            f"{alias}: {len(answers[alias])} of {len(key)} readings, {others} of them name another reading"
+        )
+        if len(answers[alias]) < len(key):
+            print(
+                f"  {len(key) - len(answers[alias])} questions have no answer for the current wording: run 'models' "
+                "(it reads only these)"
+            )
+    existing = read_edited_csv(path)
+    archive_round(existing, form_texts)
+    previous = [] if args.force else existing
     kept_flags, kept_decisions = previous_entries(
         previous, list(review_config["readers"])
     )
@@ -647,13 +696,17 @@ def cmd_merge(args, review_config):
         shutil.copy(path, OUTPUT_DIR / "decisions_backup.csv")
 
     def reading_columns(prefix, answer, review_id, reader):
-        """The four columns of one reader; keeps an earlier flag if the reading is unchanged."""
+        """The columns of one reader; keeps an earlier flag if the reading is unchanged."""
         reading = reading_text(answer) if answer else ""
+        other = (answer or {}).get("other_reading", "")
         return {
             f"{prefix}_reading": reading,
-            f"{prefix}_other": (answer or {}).get("other_reading", ""),
+            f"{prefix}_other": other,
             f"{prefix}_natural": (answer or {}).get("natural_wording", ""),
-            f"{prefix}_flag": kept_flags.get((review_id, reader, reading), "")
+            f"{prefix}_names_other": int(names_other_reading(other)) if answer else "",
+            f"{prefix}_flag": kept_flags.get(
+                (review_id, reader, plain_text(reading)), ""
+            )
             if answer
             else "",
         }
@@ -725,6 +778,7 @@ def cmd_merge(args, review_config):
             decision_id = (
                 review_id,
                 group[0] if entry["control"] == "1" and group else "",
+                plain_text(row["question"]),
             )
             row.update(
                 kept_decisions.get(decision_id, dict.fromkeys(DECISION_FIELDS, ""))
@@ -742,22 +796,103 @@ def cmd_merge(args, review_config):
     for slot in slots:
         fields += [
             f"{slot}_{part}"
-            for part in ("reader", "reading", "other", "natural", "flag")
+            for part in ("reader", "reading", "other", "natural", "names_other", "flag")
         ]
     for alias in review_config["readers"]:
         fields += [
-            f"{alias}_{part}" for part in ("reading", "other", "natural", "flag")
+            f"{alias}_{part}"
+            for part in ("reading", "other", "natural", "names_other", "flag")
         ]
     write_csv(path, rows, fields + DECISION_FIELDS)
-    if previous:
+    write_overview(rows, list(review_config["readers"]))
+    if any(kept_flags.values()) or any(
+        value for entry in kept_decisions.values() for value in entry.values()
+    ):
         print(
             "kept the flags and decisions already entered (earlier version: decisions_backup.csv)"
         )
     print(
-        f"wrote {path.relative_to(ROOT)}: fill every <reader>_flag next to a reading (1 = the reading differs from the "
-        "gold SQL or names a plausible other reading, else 0) and, for every question, ambiguous (1 = genuine "
-        "second reading), pattern, action"
+        f"wrote {path.relative_to(ROOT)} (all readings) and overview.md (only the questions with another reading)"
     )
+    flags, decisions = missing_entries(rows, list(review_config["readers"]))
+    if flags or decisions:
+        print(
+            f"next, by hand: {len(flags)} flags and {len(decisions)} decisions are still empty. Column <reader>_flag: "
+            "1 = the reading differs from the gold SQL or names a plausible other reading, else 0. Column ambiguous: "
+            "1 = genuine second reading, else 0; then pattern and action. The script cannot decide this"
+        )
+
+
+def archive_round(rows, form_texts):
+    """Keep the decisions and the summary of a finished round when questions were reworded since then.
+
+    Args:
+        rows (list[dict]): Rows of the existing decisions.csv.
+        form_texts (dict[str, str]): {review_id: question text} of the current forms.
+    """
+    reworded = {
+        row["qid"]
+        for row in rows
+        if plain_text(row["question"])
+        != plain_text(form_texts.get(row["review_id"].split("#")[0]))
+    }
+    if not reworded:
+        return
+    number = len(list(OUTPUT_DIR.glob("decisions_round*.csv"))) + 1
+    shutil.copy(
+        OUTPUT_DIR / "decisions.csv", OUTPUT_DIR / f"decisions_round{number}.csv"
+    )
+    if (OUTPUT_DIR / "summary.md").exists():
+        shutil.move(OUTPUT_DIR / "summary.md", OUTPUT_DIR / f"summary_round{number}.md")
+    print(
+        f"{len(reworded)} questions were reworded since the last merge: earlier sheet kept as "
+        f"decisions_round{number}.csv; these questions need new flags and decisions"
+    )
+
+
+def write_overview(rows, aliases):
+    """Write overview.md: the questions for which at least one reader named another reading, side by side."""
+    lines = [
+        "# Questions for which a reader named another reading",
+        "",
+        "Written by `ambiguity_review.py merge`. Another reading is a hint, not a decision: check whether the "
+        "words of the question really allow it.",
+        "",
+    ]
+    count = 0
+    for row in rows:
+        named = [
+            (row[f"{slot}_reader"], slot)
+            for slot in human_slots(row)
+            if row[f"{slot}_names_other"] == 1
+        ]
+        named += [
+            (alias, alias) for alias in aliases if row[f"{alias}_names_other"] == 1
+        ]
+        if named:
+            count += 1
+            lines += [f"**{row['review_id']} / {row['qid']}:** {row['question']}", ""]
+            lines += [
+                f"- {reader}: {row[f'{prefix}_other']}" for reader, prefix in named
+            ] + [""]
+    lines.insert(4, f"{count} of {len(rows)} rows (controls included).\n")
+    (OUTPUT_DIR / "overview.md").write_text("\n".join(lines), encoding="utf-8")
+
+
+def missing_entries(rows, aliases):
+    """Flags and decisions the author still has to enter, as two lists of names such as "R01 human_flag"."""
+    flags = [
+        f"{row['review_id']} {reader}_flag"
+        for row in rows
+        for reader in human_slots(row) + aliases
+        if row[f"{reader}_reading"] and row[f"{reader}_flag"] not in ("0", "1")
+    ]
+    decisions = [
+        f"{row['review_id']} ambiguous"
+        for row in rows
+        if row["control"] == "0" and row["ambiguous"] not in ("0", "1")
+    ]
+    return flags, decisions
 
 
 def previous_entries(rows, aliases):
@@ -765,22 +900,23 @@ def previous_entries(rows, aliases):
 
     Returns:
         tuple[dict, dict]: {(review_id, reader, reading): flag} and
-        {(review_id, person or ""): decision columns}; the person is only used for the controls.
+        {(review_id, person or "", question): decision columns}; the person is only used for the
+        controls, and readings and questions are compared without punctuation and spaces.
     """
     flags, decisions = {}, {}
     for row in rows:
         review_id = row["review_id"].split("#")[0]
         for slot in human_slots(row):
-            flags[(review_id, row[f"{slot}_reader"], row[f"{slot}_reading"])] = row[
-                f"{slot}_flag"
-            ]
+            flags[
+                (review_id, row[f"{slot}_reader"], plain_text(row[f"{slot}_reading"]))
+            ] = row[f"{slot}_flag"]
         for alias in aliases:
             if f"{alias}_reading" in row:
-                flags[(review_id, alias, row[f"{alias}_reading"])] = row[
+                flags[(review_id, alias, plain_text(row[f"{alias}_reading"]))] = row[
                     f"{alias}_flag"
                 ]
         person = row["human_reader"] if row["control"] == "1" else ""
-        decisions[(review_id, person)] = {
+        decisions[(review_id, person, plain_text(row["question"]))] = {
             field: row.get(field) or "" for field in DECISION_FIELDS
         }
     return flags, decisions
@@ -810,18 +946,20 @@ def cmd_summary(args, review_config):
     if not rows:
         raise SystemExit("run 'merge' and fill in decisions.csv first")
     models = list(review_config["readers"])
-    problems = []
-    for row in rows:
-        for reader in human_slots(row) + models:
-            if row[f"{reader}_reading"] and row[f"{reader}_flag"] not in ("0", "1"):
-                problems.append(f"{row['review_id']} {reader}_flag")
-        if row["control"] == "0" and row["ambiguous"] not in ("0", "1"):
-            problems.append(f"{row['review_id']} ambiguous")
-    if problems:
+    flags, decisions = missing_entries(rows, models)
+    if flags or decisions:
+        readings = ", ".join(
+            f"{alias} {sum(bool(row[f'{alias}_reading']) for row in rows)}"
+            for alias in models
+        )
+        missing = flags + decisions
         raise SystemExit(
-            "decisions missing (0 or 1 expected): "
-            + ", ".join(problems[:20])
-            + (" ..." if len(problems) > 20 else "")
+            f"The readings are complete in decisions.csv ({readings}), but your own entries are not: "
+            f"{len(flags)} flags and {len(decisions)} values in 'ambiguous' are missing (0 or 1).\n"
+            "First missing: "
+            + ", ".join(missing[:6])
+            + (" ..." if len(missing) > 6 else "")
+            + "\noverview.md lists the questions for which a reader named another reading."
         )
     questions = [row for row in rows if row["control"] == "0"]
     control_rows = [row for row in rows if row["control"] == "1"]
@@ -833,10 +971,6 @@ def cmd_summary(args, review_config):
     people = sorted(
         {person for row in rows for person in human_flags(row)}, key=natural_order
     )
-    if not any(human_flags(row) for row in questions):
-        raise SystemExit(
-            "no answers of a person in decisions.csv: save answers_human_<n>.csv and run 'merge'"
-        )
     not_returned = sorted(sent - set(people), key=natural_order)
     lines = [
         "# Ambiguity review: summary",
@@ -885,7 +1019,7 @@ def cmd_summary(args, review_config):
             or "none"
         ),
         "",
-        "Questions reworded for naturalness only: "
+        "Questions reworded without a second reading (clarity, naturalness): "
         + str(
             sum(
                 row["ambiguous"] == "0"
@@ -894,9 +1028,17 @@ def cmd_summary(args, review_config):
             )
         ),
     ]
+    lines += earlier_rounds()
     # only questions a person really read: a form that was not returned must not count as "nothing found";
     # a question read by several people counts once
     sampled = [row for row in questions if human_flags(row)]
+    if not sampled:
+        lines += [
+            "",
+            "No form of a person has come back yet. The share of ambiguous questions and the comparison of "
+            "people and models follow after the next `merge`.",
+        ]
+        return write_summary(lines)
     found = sum(row["ambiguous"] == "1" for row in sampled)
     low, high = wilson_interval(found, len(sampled))
     lines += [
@@ -953,6 +1095,32 @@ def cmd_summary(args, review_config):
             f"| {model} | {table[(True, True)]} | {table[(True, False)]} | {table[(False, True)]} | "
             f"{table[(False, False)]} | {detected} of {found} |"
         )
+    return write_summary(lines)
+
+
+def earlier_rounds():
+    """Lines on the rounds before the questions were reworded (decisions_round1.csv, ...)."""
+    lines = []
+    for path in sorted(
+        OUTPUT_DIR.glob("decisions_round*.csv"),
+        key=lambda path: natural_order(path.stem),
+    ):
+        rows = [row for row in read_edited_csv(path) if row["control"] == "0"]
+        rewritten = sum(row["ambiguous"] == "1" for row in rows)
+        reworded = sum(
+            row["ambiguous"] == "0"
+            and row["action"].strip().lower().startswith("reword")
+            for row in rows
+        )
+        lines.append(
+            f"- {path.stem}: {rewritten} of {len(rows)} questions had a genuine second reading and were "
+            f"rewritten; {reworded} more were reworded without one"
+        )
+    return ["", "Earlier rounds (previous wordings):", ""] + lines if lines else []
+
+
+def write_summary(lines):
+    """Save and print the summary."""
     text = "\n".join(lines) + "\n"
     (OUTPUT_DIR / "summary.md").write_text(text, encoding="utf-8")
     print(text)
