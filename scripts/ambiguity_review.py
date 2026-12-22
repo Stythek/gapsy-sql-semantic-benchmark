@@ -30,7 +30,7 @@ import random
 import re
 import sys
 from collections import Counter, defaultdict
-from datetime import datetime, timezone, UTC
+from datetime import datetime, timezone
 from pathlib import Path
 
 import yaml
@@ -250,18 +250,27 @@ def reader_prompt(packet, batch):
 
 
 def parse_reader_answer(text, expected_ids):
-    """Extract the JSON array of a model reader; returns {review_id: {field: value}} for the expected ids."""
-    match = re.search(r"```(?:json)?\s*(\[.*?\])\s*```", text, re.DOTALL) or re.search(
-        r"(\[.*\])", text, re.DOTALL
-    )
-    if not match:
-        return {}
-    try:
-        objects = json.loads(match.group(1))
-    except json.JSONDecodeError:
-        return {}
+    """Extract the JSON objects of a model reader; returns {review_id: {field: value}} for the expected ids.
+
+    Every object is read on its own, so that an answer that was cut off or has
+    one invalid object loses only that object, not the whole batch.
+    """
+    decoder = json.JSONDecoder()
+    objects = []
+    position = text.find("{")
+    while position != -1:
+        try:
+            item, end = decoder.raw_decode(text, position)
+            # some models wrap the array, for example {"answers": [...]}: then look inside
+            if isinstance(item, dict) and "review_id" in item:
+                objects.append(item)
+            else:
+                end = position + 1
+        except json.JSONDecodeError:
+            end = position + 1
+        position = text.find("{", end)
     answers = {}
-    for item in objects if isinstance(objects, list) else []:
+    for item in objects:
         if (
             isinstance(item, dict)
             and str(item.get("review_id", "")).strip() in expected_ids
@@ -270,6 +279,52 @@ def parse_reader_answer(text, expected_ids):
                 field: str(item.get(field, "")).strip() for field in FIELDS
             }
     return answers
+
+
+def ask_once(alias, spec, packet, batch):
+    """Send one batch to a model reader, keep the raw answer, and explain missing answers.
+
+    Args:
+        alias (str): Name of the reader in the configuration.
+        spec (dict): Its configuration entry.
+        packet (str): Text of the review packet.
+        batch (list[tuple[str, str]]): (id, question text) pairs.
+
+    Returns:
+        tuple[dict, str | None]: The usable answers and the model that answered.
+    """
+    response = call_model(spec, reader_prompt(packet, batch))
+    answers = parse_reader_answer(response["text"], {item_id for item_id, _ in batch})
+    with open(OUTPUT_DIR / f"raw_{alias}.jsonl", "a", encoding="utf-8") as file:
+        file.write(
+            json.dumps(
+                {
+                    "timestamp": datetime.now(timezone.utc).isoformat(
+                        timespec="seconds"
+                    ),
+                    "ids": [item_id for item_id, _ in batch],
+                    **response,
+                },
+                ensure_ascii=False,
+            )
+            + "\n"
+        )
+    missing = [item_id for item_id, _ in batch if item_id not in answers]
+    if missing:
+        used, limit = (
+            response.get("output_tokens") or 0,
+            spec.get("params", {}).get("max_tokens"),
+        )
+        if limit and used >= 0.98 * limit:
+            reason = f"cut off by max_tokens ({used} of {limit}, reasoning included): raise max_tokens or lower the effort"
+        elif not response["text"].strip():
+            reason = "the answer was empty"
+        else:
+            reason = "invalid JSON or missing questions"
+        print(
+            f"  {alias}: {len(missing)} of {len(batch)} answers missing: {reason} (see raw_{alias}.jsonl)"
+        )
+    return answers, response.get("model")
 
 
 def mock_answers(batch):
@@ -316,26 +371,20 @@ def ask_readers(items, review_config, output_name, use_mock, id_field):
         rows = read_csv(path)
         for start in range(0, len(todo), batch_size):
             batch = todo[start : start + batch_size]
-            expected = {item_id for item_id, _ in batch}
             if use_mock:
                 answers, served_model = mock_answers(batch), "mock"
             else:
-                response = call_model(spec, reader_prompt(packet, batch))
-                answers, served_model = (
-                    parse_reader_answer(response["text"], expected),
-                    response.get("model"),
-                )
-                missing = [item for item in batch if item[0] not in answers]
-                if (
-                    missing
-                ):  # one more attempt for the questions without a usable answer
-                    retry = call_model(spec, reader_prompt(packet, missing))
-                    answers.update(
-                        parse_reader_answer(
-                            retry["text"], {item_id for item_id, _ in missing}
-                        )
-                    )
-            timestamp = datetime.now(UTC).isoformat(timespec="seconds")
+                try:
+                    answers, served_model = ask_once(alias, spec, packet, batch)
+                    missing = [item for item in batch if item[0] not in answers]
+                    if (
+                        missing
+                    ):  # one more attempt for the questions without a usable answer
+                        answers.update(ask_once(alias, spec, packet, missing)[0])
+                except Exception as error:  # wrong slug, no credit, rate limit: go on with the next reader
+                    print(f"  {alias}: call failed: {error}")
+                    break
+            timestamp = datetime.now(timezone.utc).isoformat(timespec="seconds")
             for item_id, question in batch:
                 if item_id in answers:
                     rows.append(
@@ -525,10 +574,8 @@ def cmd_summary(args, review_config):
     lines = [
         "# Ambiguity review: summary",
         "",
-        (
-            f"Questions: {len(questions)}; model readers: {', '.join(models)}; "
-            f"people: two disjoint stratified random samples (seed {review_config['seed']})."
-        ),
+        f"Questions: {len(questions)}; model readers: {', '.join(models)}; "
+        f"people: two disjoint stratified random samples (seed {review_config['seed']}).",
         "",
         "## Readers",
         "",
@@ -541,7 +588,7 @@ def cmd_summary(args, review_config):
     ]
     for label, columns, person in reader_views:
 
-        def belongs(row, columns=columns, person=person):
+        def belongs(row):
             return row[f"{columns}_reading"] and (
                 person is None or row["human_reader"] == person
             )
@@ -592,9 +639,9 @@ def cmd_summary(args, review_config):
         "",
         "## Estimated share of ambiguous questions (random human samples)",
         "",
-        (f"{found} of {len(sampled)} sampled questions had a genuine second reading "
+        f"{found} of {len(sampled)} sampled questions had a genuine second reading "
         f"({100 * found / len(sampled) if sampled else float('nan'):.1f} %, 95 % Wilson interval "
-        f"{100 * low:.1f} to {100 * high:.1f} %)."),
+        f"{100 * low:.1f} to {100 * high:.1f} %).",
     ]
     lines += [
         "",
@@ -605,7 +652,7 @@ def cmd_summary(args, review_config):
     ]
     for model in models + ["any model"]:
 
-        def model_flag(row, model=model):
+        def model_flag(row):
             if model == "any model":
                 return any(row[f"{alias}_flag"] == "1" for alias in models)
             return row[f"{model}_flag"] == "1"
