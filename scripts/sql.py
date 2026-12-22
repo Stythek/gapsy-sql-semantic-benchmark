@@ -14,7 +14,6 @@ query before entering it in questions/questions.csv.
 The connections are read-only, so the script can run while the harness runs.
 It cannot run while dbt build, make_perturbed.py or generate_data.py write.
 """
-
 import argparse
 import os
 from decimal import Decimal
@@ -23,26 +22,25 @@ from pathlib import Path
 import duckdb
 
 ROOT = Path(__file__).resolve().parents[1]
-DATABASES = {
-    "main": Path(os.environ.get("SLB_DB_PATH") or ROOT / "data/tpcds.duckdb"),
-    "perturbed": ROOT / "data/perturbed/tpcds.duckdb",
-}
+DATABASES = {"main": Path(os.environ.get("SLB_DB_PATH") or ROOT / "data/tpcds.duckdb"),
+             "perturbed": ROOT / "data/perturbed/tpcds.duckdb"}
 
 
 def normalise(rows):
-    """Round numbers to two decimals and sort the rows, as the comparison of the harness roughly does.
+    """Round numbers and sort the rows, as the comparison of the harness roughly does.
 
     Args:
         rows (list[tuple]): Result rows.
 
     Returns:
-        list[tuple]: The rows with floats and Decimals rounded to two decimals,
-        sorted, so that two results can be compared independently of row order.
+        list[tuple]: The rows with floats and Decimals rounded (six decimals below
+        10, otherwise two, as in harness/compare.py), sorted, so that two results
+        can be compared independently of row order.
     """
-
     def cell(value):
-        return round(float(value), 2) if isinstance(value, (float, Decimal)) else value
-
+        if not isinstance(value, (float, Decimal)):
+            return value
+        return round(float(value), 6 if abs(value) < 10 else 2)
     # repr as sort key: rows may mix types (None, numbers, text) that Python cannot compare directly
     return sorted((tuple(cell(value) for value in row) for row in rows), key=repr)
 
@@ -53,15 +51,13 @@ def main():
     parser.add_argument("sql", nargs="?", help="SQL statement (or use -f)")
     parser.add_argument("-f", "--file", help="file with one SQL statement")
     parser.add_argument("--db", choices=["main", "perturbed", "both"], default="both")
-    parser.add_argument(
-        "--rows", type=int, default=20, help="rows to print per database"
-    )
+    parser.add_argument("--rows", type=int, default=20, help="rows to print per database")
     args = parser.parse_args()
     sql = Path(args.file).read_text(encoding="utf-8") if args.file else args.sql
     if not sql:
         parser.error("give an SQL statement or -f FILE")
     results = {}
-    for name in ["main", "perturbed"] if args.db == "both" else [args.db]:
+    for name in (["main", "perturbed"] if args.db == "both" else [args.db]):
         connection = duckdb.connect(str(DATABASES[name]), read_only=True)
         try:
             # relation: DuckDB's query result object; None for statements without a result
@@ -80,11 +76,8 @@ def main():
             connection.close()
     if len(results) == 2:
         same = normalise(results["main"]) == normalise(results["perturbed"])
-        print(
-            "\nResults are the SAME on both databases (the perturbation does not change this query)"
-            if same
-            else "\nResults differ between the databases (as expected for a gold query)"
-        )
+        print("\nResults are the SAME on both databases (the perturbation does not change this query)"
+              if same else "\nResults differ between the databases (as expected for a gold query)")
 
 
 if __name__ == "__main__":

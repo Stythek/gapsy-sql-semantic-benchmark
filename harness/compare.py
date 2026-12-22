@@ -3,17 +3,21 @@
 Used by evaluate.py (classification of every run) and scripts/check_questions.py.
 The comparison rules are part of the measuring instrument and are frozen with
 the protocol:
-- numbers are compared after rounding to two decimals (ints and floats alike);
+- numbers are compared after rounding (ints and floats alike): to six decimals
+  below 10 in absolute value (ratios, growth rates), otherwise to two decimals
+  (amounts, counts);
 - timestamps at midnight are treated as dates; NULLs only match NULLs;
 - column names are ignored; the prediction may contain extra columns, as long
   as some selection of its columns reproduces the gold columns exactly;
 - row order only matters if the question asks for an ordering (order_matters).
 """
-
 import datetime as dt
 import decimal
 import itertools
 from collections import Counter
+
+# Numbers below this absolute value are compared with six decimals, larger ones with two.
+SMALL_NUMBER = 10
 
 
 def _norm(value):
@@ -24,10 +28,11 @@ def _norm(value):
             Decimal, datetime, date, str, ...).
 
     Returns:
-        Any: None for NULL; booleans unchanged; numbers as float rounded to two
-        decimals (-0.0 becomes 0.0); datetimes at midnight as "YYYY-MM-DD",
-        other datetimes as ISO string; dates as "YYYY-MM-DD"; everything else
-        as a string without leading or trailing spaces.
+        Any: None for NULL; booleans unchanged; numbers as float rounded to six
+        decimals below SMALL_NUMBER and to two decimals otherwise (-0.0 becomes
+        0.0); datetimes at midnight as "YYYY-MM-DD", other datetimes as ISO
+        string; dates as "YYYY-MM-DD"; everything else as a string without
+        leading or trailing spaces.
 
     Note:
         Strings keep their case: "Books" and "BOOKS" are different values.
@@ -39,7 +44,10 @@ def _norm(value):
     if isinstance(value, bool):
         return value
     if isinstance(value, (int, float, decimal.Decimal)):
-        return round(float(value), 2) + 0.0  # + 0.0 turns -0.0 into 0.0
+        number = float(value)
+        # two decimals are too coarse for ratios: growth rates of 0.0053 and 0.0066 would both be 0.01
+        decimals = 6 if abs(number) < SMALL_NUMBER else 2
+        return round(number, decimals) + 0.0  # + 0.0 turns -0.0 into 0.0
     # datetime is a subclass of date, so it must be checked first
     if isinstance(value, dt.datetime):
         is_midnight = value.time() == dt.time(0)
@@ -59,9 +67,7 @@ def _rows(rows, column_positions):
     Returns:
         list[tuple]: One tuple of normalised values (see _norm) per row.
     """
-    return [
-        tuple(_norm(row[position]) for position in column_positions) for row in rows
-    ]
+    return [tuple(_norm(row[position]) for position in column_positions) for row in rows]
 
 
 def results_match(gold_rows, pred_rows, order_matters=False, max_extra_cols=6):
@@ -101,16 +107,11 @@ def results_match(gold_rows, pred_rows, order_matters=False, max_extra_cols=6):
     gold_column_count = len(gold_rows[0])
     pred_column_count = len(pred_rows[0])
     # too few columns, or so many extra columns that trying all selections would be too slow
-    if (
-        pred_column_count < gold_column_count
-        or pred_column_count - gold_column_count > max_extra_cols
-    ):
+    if pred_column_count < gold_column_count or pred_column_count - gold_column_count > max_extra_cols:
         return False
     gold = _rows(gold_rows, range(gold_column_count))
     # try every ordered selection of gold_column_count columns from the prediction
-    for column_positions in itertools.permutations(
-        range(pred_column_count), gold_column_count
-    ):
+    for column_positions in itertools.permutations(range(pred_column_count), gold_column_count):
         pred = _rows(pred_rows, column_positions)
         if order_matters and pred == gold:
             return True
