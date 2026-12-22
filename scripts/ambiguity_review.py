@@ -1,24 +1,26 @@
 """Ambiguity review of the question set (Step 8 of the step-by-step guide).
 
-Design: two model readers read all questions; two people each read a different
-random sample of 30 questions, stratified by complexity class. No reader sees
-gold SQL, reference requests, classes, or other metadata. The author compares
+Design: two model readers read all questions; several people each read a random
+sample, stratified by complexity class. The samples do not overlap as long as
+people x questions is at most the size of the question set; beyond that,
+questions are read by a second (third, ...) person. No reader sees gold SQL,
+reference requests, classes, or other metadata. The author compares
 every reading with the gold SQL, decides which questions have a genuine second
 reading, rewrites them, and reports the counts. Two deliberately unclear control
 questions are mixed into every form; they show whether a reader notices
 ambiguity at all, which matters most when no real ambiguity is found.
 
 Usage (from the repository root):
-  uv run python scripts/ambiguity_review.py forms              # forms for the two people and the models, key file
+  uv run python scripts/ambiguity_review.py forms --people 4 --questions 20   # forms and key file
   uv run python scripts/ambiguity_review.py models [--mock]    # model readers read the full form
-  uv run python scripts/ambiguity_review.py merge [--force]    # one sheet for the author's decisions
+  uv run python scripts/ambiguity_review.py merge              # one sheet for the author's decisions; repeat for late forms
   uv run python scripts/ambiguity_review.py summary            # counts, agreement, estimated share
   uv run python scripts/ambiguity_review.py recheck Q12 Q30    # model readers read rewritten questions
   uv run python scripts/ambiguity_review.py posthoc            # after the runs: candidates for the sensitivity analysis
 
 Inputs: questions/questions.csv, questions/review_packet.md (instructions and
 definitions: sent to the people, and the prompt of the model readers),
-config/ambiguity_review.yaml (seed, sample size, model readers), .env (keys).
+config/ambiguity_review.yaml (seed, people, sample size, model readers), .env (keys).
 All outputs go to results/ambiguity_review/.
 """
 
@@ -28,6 +30,7 @@ import json
 import math
 import random
 import re
+import shutil
 import sys
 from collections import Counter, defaultdict
 from datetime import datetime, timezone
@@ -54,6 +57,8 @@ FIELDS = [
     "other_reading",
     "natural_wording",
 ]
+# the columns the author fills in for every question in decisions.csv
+DECISION_FIELDS = ["ambiguous", "pattern", "action", "note"]
 # deliberately unclear questions in every form; they are not part of the question set
 CONTROL_QUESTIONS = [
     (
@@ -107,7 +112,7 @@ Questions:
 
 
 def load_review_config():
-    """Read config/ambiguity_review.yaml (seed, sample_size, batch_size, posthoc_threshold, readers)."""
+    """Read config/ambiguity_review.yaml (seed, people, sample_size, batch_size, posthoc_threshold, readers)."""
     return yaml.safe_load(CONFIG_PATH.read_text(encoding="utf-8"))
 
 
@@ -119,6 +124,24 @@ def read_csv(path):
         return list(csv.DictReader(file))
 
 
+def read_edited_csv(path):
+    """Read a CSV that was edited by hand; accepts comma or semicolon and UTF-8 or the Windows code page.
+
+    Excel with German settings saves CSV files with semicolons and often not in
+    UTF-8; such a form must not be lost or read as empty.
+    """
+    if not path.exists():
+        return []
+    content = path.read_bytes()
+    try:
+        text = content.decode("utf-8-sig")
+    except UnicodeDecodeError:
+        text = content.decode("cp1252")
+    header = text.split("\n", 1)[0]
+    delimiter = ";" if header.count(";") > header.count(",") else ","
+    return list(csv.DictReader(text.splitlines(keepends=True), delimiter=delimiter))
+
+
 def write_csv(path, rows, fields):
     """Write a list of dicts to a CSV file with the given columns."""
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -128,30 +151,41 @@ def write_csv(path, rows, fields):
         writer.writerows(rows)
 
 
-def stratified_sizes(class_counts, sample_size):
-    """Split a sample size over the classes in proportion to their size (largest remainder).
+def draw_samples(qids_by_class, people, sample_size, rng):
+    """Draw one stratified random sample per person, with as little overlap as possible.
+
+    All questions are put into one circular sequence in which the classes are
+    spread evenly and the order within a class is random. Every person gets the
+    next sample_size questions of the sequence. So each sample has the classes in
+    about the proportion of the whole set, no person gets a question twice, and
+    the number of people per question differs by at most one: no question is read
+    twice before every question has been read once.
 
     Args:
-        class_counts (dict[str, int]): Number of questions per class.
-        sample_size (int): Total size of one sample.
+        qids_by_class (dict[str, list[str]]): Question ids per complexity class.
+        people (int): Number of people.
+        sample_size (int): Questions per person (at most the number of questions).
+        rng (random.Random): Seeded generator.
 
     Returns:
-        dict[str, int]: Questions per class in one sample. For 20/20/20/20/5/5
-        questions and a sample of 30: 7/7/7/7/1/1. Ties in the remainder go to
-        the larger class, then alphabetically.
+        dict[str, list[str]]: {"human_1": [qid, ...], ...}.
     """
-    total = sum(class_counts.values())
-    sample_size = min(sample_size, total)
-    quotas = {name: sample_size * count / total for name, count in class_counts.items()}
-    sizes = {name: math.floor(quota) for name, quota in quotas.items()}
-    missing = sample_size - sum(sizes.values())
-    by_remainder = sorted(
-        quotas,
-        key=lambda name: (-(quotas[name] - sizes[name]), -class_counts[name], name),
-    )
-    for name in by_remainder[:missing]:
-        sizes[name] += 1
-    return sizes
+    positions = []
+    for name in sorted(qids_by_class):
+        pool = sorted(qids_by_class[name])
+        rng.shuffle(pool)
+        offset = rng.random()  # random start per class, equal distances after it
+        positions += [
+            ((index + offset) / len(pool), name, qid) for index, qid in enumerate(pool)
+        ]
+    sequence = [qid for _, _, qid in sorted(positions)]
+    return {
+        f"human_{person + 1}": [
+            sequence[(person * sample_size + step) % len(sequence)]
+            for step in range(sample_size)
+        ]
+        for person in range(people)
+    }
 
 
 def wilson_interval(successes, trials, z=1.96):
@@ -174,11 +208,27 @@ def cmd_forms(args, review_config):
     key_path = OUTPUT_DIR / "key.csv"
     if key_path.exists() and not args.force:
         raise SystemExit(
-            f"{key_path} exists; answers refer to it. Use --force only to start the review again."
+            f"{key_path} exists; answers refer to it. Use --force to create new forms."
+        )
+    returned = sorted(path.name for path in OUTPUT_DIR.glob("answers_human_*.csv"))
+    if returned:  # the new forms contain other questions per person
+        raise SystemExit(
+            f"answers of people exist ({', '.join(returned)}); move them away before creating new forms"
         )
     questions = load_questions(load_config())
+    people = review_config.get("people", 2) if args.people is None else args.people
+    sample_size = (
+        review_config.get("sample_size", 30)
+        if args.questions is None
+        else args.questions
+    )
+    if people < 1 or not 1 <= sample_size <= len(questions):
+        raise SystemExit(
+            f"--people must be at least 1 and --questions between 1 and {len(questions)}"
+        )
     rng = random.Random(review_config["seed"])
-    # one random order for all questions and the controls; review ids follow that order
+    # one random order for all questions and the controls; review ids follow that order. This comes
+    # before the samples are drawn, so the ids do not depend on the number of people or questions
     items = [
         (question["qid"], question["question"]) for question in questions
     ] + CONTROL_QUESTIONS
@@ -186,58 +236,90 @@ def cmd_forms(args, review_config):
     review_ids = {
         qid: f"R{number:02d}" for number, (qid, _) in enumerate(items, start=1)
     }
-    # two disjoint samples, stratified by class: the same number per class in both samples
     qids_by_class = defaultdict(list)
     for question in questions:
         qids_by_class[question["complexity_class"]].append(question["qid"])
-    # never more than half of the questions per person, so that the two samples can be disjoint
-    sizes = stratified_sizes(
-        {name: len(qids) for name, qids in qids_by_class.items()},
-        min(review_config["sample_size"], len(questions) // 2),
-    )
-    human_reader = {}
-    for name in sorted(qids_by_class):
-        pool = sorted(qids_by_class[name])
-        rng.shuffle(pool)
-        for qid in pool[: sizes[name]]:
-            human_reader[qid] = "human_1"
-        for qid in pool[sizes[name] : 2 * sizes[name]]:
-            human_reader[qid] = "human_2"
+    samples = draw_samples(qids_by_class, people, sample_size, rng)
     control_ids = {qid for qid, _ in CONTROL_QUESTIONS}
     key = [
         {
             "review_id": review_ids[qid],
             "qid": qid,
             "control": int(qid in control_ids),
-            # the controls go to both people
-            "human_reader": "both" if qid in control_ids else human_reader.get(qid, ""),
-        }
-        for qid, _ in sorted(items, key=lambda item: review_ids[item[0]])
+            "human_reader": " ".join(
+                person
+                for person, qids in samples.items()
+                if qid in control_ids or qid in qids
+            ),
+        }  # the controls go to everybody
+        for qid, _ in items
     ]
-    write_csv(key_path, key, ["review_id", "qid", "control", "human_reader"])
     text_by_qid = dict(items)
     form_fields = ["review_id", "question"] + FIELDS
     model_form = [
         {"review_id": entry["review_id"], "question": text_by_qid[entry["qid"]]}
         for entry in key
     ]
+    report_model_answers(model_form, review_config)
+    write_csv(key_path, key, ["review_id", "qid", "control", "human_reader"])
     write_csv(OUTPUT_DIR / "form_models.csv", model_form, form_fields)
-    for person in ("human_1", "human_2"):
+    for old_form in OUTPUT_DIR.glob(
+        "form_human_*.csv"
+    ):  # forms of an earlier call with more people
+        old_form.unlink()
+    for person in samples:
         rows = EXAMPLES + [
             {"review_id": entry["review_id"], "question": text_by_qid[entry["qid"]]}
             for entry in key
-            if entry["human_reader"] in (person, "both")
+            if person in entry["human_reader"].split()
         ]
         write_csv(OUTPUT_DIR / f"form_{person}.csv", rows, form_fields)
-    counts = Counter(entry["human_reader"] for entry in key)
+    readings = Counter(qid for qids in samples.values() for qid in qids)
+    times = Counter(readings.values())
     print(
-        f"key: {len(key)} entries ({len(control_ids)} controls); per person {counts['human_1']} and "
-        f"{counts['human_2']} questions plus the controls; per class {sizes}"
+        f"key: {len(key)} entries ({len(control_ids)} controls); {people} people x {sample_size} questions "
+        "plus the controls"
     )
     print(
-        f"send form_human_1.csv and form_human_2.csv with {PACKET_PATH.relative_to(ROOT)} to the two people; "
-        "save their answers as answers_human_1.csv and answers_human_2.csv in the same folder"
+        f"questions read by a person if every form comes back: {len(readings)} of {len(questions)} ("
+        + ", ".join(f"{count} by {number}" for number, count in sorted(times.items()))
+        + ")"
     )
+    class_of = {question["qid"]: question["complexity_class"] for question in questions}
+    for person, qids in samples.items():
+        per_class = Counter(class_of[qid] for qid in qids)
+        print(
+            f"  {person}: "
+            + ", ".join(f"{name} {per_class[name]}" for name in qids_by_class)
+        )
+    print(
+        f"send each form_human_<n>.csv with {PACKET_PATH.relative_to(ROOT)} to one person; save the returned form "
+        "as answers_human_<n>.csv in the same folder"
+    )
+
+
+def report_model_answers(model_form, review_config):
+    """Say whether finished answers of the model readers still belong to the ids and wordings of the new form."""
+    current = {row["review_id"]: row["question"] for row in model_form}
+    for alias in review_config["readers"]:
+        answers = read_csv(OUTPUT_DIR / f"answers_{alias}.csv")
+        if not answers:
+            continue
+        changed = [
+            row["review_id"]
+            for row in answers
+            if current.get(row["review_id"]) != row["question"]
+        ]
+        if changed:
+            print(
+                f"WARNING {alias}: {len(changed)} finished answers belong to another wording or order "
+                f"({', '.join(changed[:8])}{' ...' if len(changed) > 8 else ''}); delete these rows in "
+                f"answers_{alias}.csv and run 'models' again"
+            )
+        else:
+            print(
+                f"{alias}: all {len(answers)} finished answers stay valid (same ids and wording)"
+            )
 
 
 def reader_prompt(packet, batch):
@@ -450,32 +532,105 @@ def reading_text(answer):
     return "; ".join(f"{label}: {answer.get(field, '')}" for field, label in labels)
 
 
-def cmd_merge(args, review_config):
-    """Put every reading next to the gold SQL, with empty columns for the author's decisions."""
-    path = OUTPUT_DIR / "decisions.csv"
-    if path.exists() and not args.force:
-        raise SystemExit(
-            f"{path} exists and may contain your decisions; use --force to rebuild it"
+def natural_order(name):
+    """Sort key that puts human_10 after human_2."""
+    return [int(part) if part.isdigit() else part for part in re.split(r"(\d+)", name)]
+
+
+def returned_forms(form_texts):
+    """Read all returned forms (answers_human_<n>.csv) and check them against the form that was sent.
+
+    Args:
+        form_texts (dict[str, str]): {review_id: question text} of the current forms.
+
+    Returns:
+        dict[str, dict[str, dict]]: {person: {review_id: answer}}; rows without any entry are left out,
+        because an empty row means "not read", not "nothing found".
+    """
+
+    def plain(
+        text,
+    ):  # ignore changes a spreadsheet program can make to quotes, spaces, and umlauts
+        return re.sub(r"[^a-z0-9]", "", (text or "").lower())
+
+    people = {}
+    for path in sorted(
+        OUTPUT_DIR.glob("answers_human_*.csv"),
+        key=lambda path: natural_order(path.stem),
+    ):
+        person = path.stem.removeprefix("answers_")
+        rows = [
+            row
+            for row in read_edited_csv(path)
+            if not (row.get("review_id") or "").startswith("Example")
+        ]
+        if not rows or "review_id" not in rows[0] or "measured" not in rows[0]:
+            raise SystemExit(
+                f"{path.name}: the columns review_id, question, measured, ... were not found"
+            )
+        read, empty, wrong = {}, [], []
+        for row in rows:
+            review_id = (row["review_id"] or "").strip()
+            if not review_id:
+                continue
+            if not any((row.get(field) or "").strip() for field in FIELDS):
+                empty.append(review_id)
+            elif review_id not in form_texts or plain(row.get("question")) != plain(
+                form_texts[review_id]
+            ):
+                wrong.append(review_id)
+            else:
+                read[review_id] = row
+        people[person] = read
+        print(
+            f"{person}: {len(read)} answers"
+            + (f"; {len(empty)} rows left empty" if empty else "")
         )
+        if wrong:
+            print(
+                f"  WARNING {person}: {len(wrong)} answers ignored, id or question text does not match the form: "
+                + ", ".join(wrong)
+            )
+    return people
+
+
+def slot_names(count):
+    """Names of the column groups for the first, second, ... person who read a question."""
+    ordinals = ["", "second_", "third_"]
+    return [
+        (ordinals[number] if number < len(ordinals) else f"{number + 1}th_") + "human"
+        for number in range(count)
+    ]
+
+
+def cmd_merge(args, review_config):
+    """Put every reading next to the gold SQL, with empty columns for the author's decisions.
+
+    Can be repeated when a form comes back late: flags and decisions already
+    entered are kept as long as the reading they refer to is the same.
+    """
+    path = OUTPUT_DIR / "decisions.csv"
     key = read_csv(OUTPUT_DIR / "key.csv")
     if not key:
         raise SystemExit("run 'forms' first")
+    form_texts = {
+        row["review_id"]: row["question"]
+        for row in read_csv(OUTPUT_DIR / "form_models.csv")
+    }
     questions = {
         question["qid"]: question for question in load_questions(load_config())
     }
-    controls = dict(CONTROL_QUESTIONS)
-    readers = ["human"] + list(review_config["readers"])
-    # answers of the two people, kept apart because both read the controls
-    person_answers = {}
-    for person in ("human_1", "human_2"):
-        person_rows = read_csv(OUTPUT_DIR / f"answers_{person}.csv")
-        if not person_rows:
-            print(f"note: answers_{person}.csv not found; its columns stay empty")
-        person_answers[person] = {
-            row["review_id"]: row
-            for row in person_rows
-            if not row["review_id"].startswith("Example")
-        }
+    people = returned_forms(form_texts)
+    sent = sorted(
+        {person for entry in key for person in entry["human_reader"].split()}
+        - {"both"},
+        key=natural_order,
+    )
+    missing_forms = [person for person in sent if person not in people]
+    if missing_forms:
+        print(
+            f"note: no answers from {', '.join(missing_forms)}; their questions count as not read by them"
+        )
     answers = {}
     for alias in review_config["readers"]:
         answers[alias] = {
@@ -484,44 +639,96 @@ def cmd_merge(args, review_config):
         }
         if not answers[alias]:
             print(f"note: answers_{alias}.csv not found; its columns stay empty")
+    previous = [] if args.force else read_edited_csv(path)
+    kept_flags, kept_decisions = previous_entries(
+        previous, list(review_config["readers"])
+    )
+    if path.exists():
+        shutil.copy(path, OUTPUT_DIR / "decisions_backup.csv")
+
+    def reading_columns(prefix, answer, review_id, reader):
+        """The four columns of one reader; keeps an earlier flag if the reading is unchanged."""
+        reading = reading_text(answer) if answer else ""
+        return {
+            f"{prefix}_reading": reading,
+            f"{prefix}_other": (answer or {}).get("other_reading", ""),
+            f"{prefix}_natural": (answer or {}).get("natural_wording", ""),
+            f"{prefix}_flag": kept_flags.get((review_id, reader, reading), "")
+            if answer
+            else "",
+        }
+
+    readers_of = {
+        entry["review_id"]: [
+            person for person in people if entry["review_id"] in people[person]
+        ]
+        for entry in key
+    }
+    slots = slot_names(
+        max(
+            [1]
+            + [
+                len(readers_of[entry["review_id"]])
+                for entry in key
+                if entry["control"] == "0"
+            ]
+        )
+    )
     rows = []
     for entry in key:
-        qid = entry["qid"]
+        review_id, qid = entry["review_id"], entry["qid"]
         question = questions.get(qid, {})
-        # a control appears twice for the people: one row per person
-        copies = ["", "#2"] if entry["control"] == "1" else [""]
-        for copy in copies:
+        if entry["control"] == "0" and question.get("question") != form_texts.get(
+            review_id
+        ):
+            print(
+                f"note: {qid} ({review_id}) was reworded after the forms were created; the sheet shows the wording read"
+            )
+        # a question is one row with one column group per person; a control is one row per person
+        groups = (
+            [readers_of[review_id]]
+            if entry["control"] == "0"
+            else [[person] for person in readers_of[review_id]] or [[]]
+        )
+        for number, group in enumerate(groups, start=1):
             row = {
-                "review_id": entry["review_id"] + copy,
+                "review_id": review_id + (f"#{number}" if number > 1 else ""),
                 "qid": qid,
                 "control": entry["control"],
                 "complexity_class": question.get("complexity_class", "control"),
-                "question": question.get("question", controls.get(qid, "")),
+                "question": form_texts.get(review_id, ""),
                 "gold_sql": question.get(
                     "gold_sql", "(control question: deliberately unclear)"
                 ),
                 "sl_request": question.get("sl_request", ""),
-                "human_reader": entry["human_reader"]
-                if entry["control"] == "0"
-                else ("human_1" if copy == "" else "human_2"),
             }
-            for reader in readers:
-                if reader == "human":
-                    answer = person_answers.get(row["human_reader"], {}).get(
-                        entry["review_id"]
+            for slot, person in zip(slots, group + [None] * len(slots)):
+                row[f"{slot}_reader"] = person or ""
+                row.update(
+                    reading_columns(
+                        slot,
+                        people[person][review_id] if person else None,
+                        review_id,
+                        person,
                     )
-                else:
-                    # the models read each control once: only the first copy gets their answer
-                    answer = None if copy else answers[reader].get(entry["review_id"])
-                row[f"{reader}_reading"] = reading_text(answer) if answer else ""
-                row[f"{reader}_other"] = (
-                    answer.get("other_reading", "") if answer else ""
                 )
-                row[f"{reader}_natural"] = (
-                    answer.get("natural_wording", "") if answer else ""
+            for alias in review_config["readers"]:
+                # the models read each control once: only the first copy gets their answer
+                row.update(
+                    reading_columns(
+                        alias,
+                        answers[alias].get(review_id) if number == 1 else None,
+                        review_id,
+                        alias,
+                    )
                 )
-                row[f"{reader}_flag"] = ""
-            row.update({"ambiguous": "", "pattern": "", "action": "", "note": ""})
+            decision_id = (
+                review_id,
+                group[0] if entry["control"] == "1" and group else "",
+            )
+            row.update(
+                kept_decisions.get(decision_id, dict.fromkeys(DECISION_FIELDS, ""))
+            )
             rows.append(row)
     fields = [
         "review_id",
@@ -531,34 +738,81 @@ def cmd_merge(args, review_config):
         "question",
         "gold_sql",
         "sl_request",
-        "human_reader",
     ]
-    for reader in readers:
+    for slot in slots:
         fields += [
-            f"{reader}_reading",
-            f"{reader}_other",
-            f"{reader}_natural",
-            f"{reader}_flag",
+            f"{slot}_{part}"
+            for part in ("reader", "reading", "other", "natural", "flag")
         ]
-    fields += ["ambiguous", "pattern", "action", "note"]
-    write_csv(path, rows, fields)
+    for alias in review_config["readers"]:
+        fields += [
+            f"{alias}_{part}" for part in ("reading", "other", "natural", "flag")
+        ]
+    write_csv(path, rows, fields + DECISION_FIELDS)
+    if previous:
+        print(
+            "kept the flags and decisions already entered (earlier version: decisions_backup.csv)"
+        )
     print(
-        f"wrote {path.relative_to(ROOT)}: fill <reader>_flag (1 = the reading differs from the gold SQL or names a "
-        "plausible other reading, else 0) and, for every question, ambiguous (1 = genuine second reading), "
-        "pattern, action"
+        f"wrote {path.relative_to(ROOT)}: fill every <reader>_flag next to a reading (1 = the reading differs from the "
+        "gold SQL or names a plausible other reading, else 0) and, for every question, ambiguous (1 = genuine "
+        "second reading), pattern, action"
     )
+
+
+def previous_entries(rows, aliases):
+    """Collect the flags and decisions of an earlier decisions.csv.
+
+    Returns:
+        tuple[dict, dict]: {(review_id, reader, reading): flag} and
+        {(review_id, person or ""): decision columns}; the person is only used for the controls.
+    """
+    flags, decisions = {}, {}
+    for row in rows:
+        review_id = row["review_id"].split("#")[0]
+        for slot in human_slots(row):
+            flags[(review_id, row[f"{slot}_reader"], row[f"{slot}_reading"])] = row[
+                f"{slot}_flag"
+            ]
+        for alias in aliases:
+            if f"{alias}_reading" in row:
+                flags[(review_id, alias, row[f"{alias}_reading"])] = row[
+                    f"{alias}_flag"
+                ]
+        person = row["human_reader"] if row["control"] == "1" else ""
+        decisions[(review_id, person)] = {
+            field: row.get(field) or "" for field in DECISION_FIELDS
+        }
+    return flags, decisions
+
+
+def human_slots(row):
+    """Column groups of the people in a row of decisions.csv ("human", "second_human", ...)."""
+    return [
+        column.removesuffix("_reader")
+        for column in row
+        if column and column.endswith("human_reader")
+    ]
+
+
+def human_flags(row):
+    """Flags of all people who read the question of this row, as {person: "0" or "1"}."""
+    return {
+        row[f"{slot}_reader"]: row[f"{slot}_flag"]
+        for slot in human_slots(row)
+        if row[f"{slot}_reading"]
+    }
 
 
 def cmd_summary(args, review_config):
     """Count flags and decisions, compare people with models, and estimate the share of ambiguous questions."""
-    rows = read_csv(OUTPUT_DIR / "decisions.csv")
+    rows = read_edited_csv(OUTPUT_DIR / "decisions.csv")
     if not rows:
         raise SystemExit("run 'merge' and fill in decisions.csv first")
     models = list(review_config["readers"])
-    readers = ["human"] + models
     problems = []
     for row in rows:
-        for reader in readers:
+        for reader in human_slots(row) + models:
             if row[f"{reader}_reading"] and row[f"{reader}_flag"] not in ("0", "1"):
                 problems.append(f"{row['review_id']} {reader}_flag")
         if row["control"] == "0" and row["ambiguous"] not in ("0", "1"):
@@ -571,34 +825,44 @@ def cmd_summary(args, review_config):
         )
     questions = [row for row in rows if row["control"] == "0"]
     control_rows = [row for row in rows if row["control"] == "1"]
+    sent = {
+        person
+        for entry in read_csv(OUTPUT_DIR / "key.csv")
+        for person in entry["human_reader"].split()
+    } - {"both"}
+    people = sorted(
+        {person for row in rows for person in human_flags(row)}, key=natural_order
+    )
+    if not any(human_flags(row) for row in questions):
+        raise SystemExit(
+            "no answers of a person in decisions.csv: save answers_human_<n>.csv and run 'merge'"
+        )
+    not_returned = sorted(sent - set(people), key=natural_order)
     lines = [
         "# Ambiguity review: summary",
         "",
-        f"Questions: {len(questions)}; model readers: {', '.join(models)}; "
-        f"people: two disjoint stratified random samples (seed {review_config['seed']}).",
+        f"Questions: {len(questions)}; model readers: {', '.join(models)}; forms for people: {len(sent)} sent, "
+        f"{len(people)} returned"
+        + (f" (not returned: {', '.join(not_returned)})" if not_returned else "")
+        + f"; stratified random samples, seed {review_config['seed']}.",
         "",
         "## Readers",
         "",
         "| Reader | Questions read | Flags | Controls noticed |",
         "|---|---:|---:|---:|",
     ]
-    # the two people share the human_* columns; human_reader tells them apart
-    reader_views = [(person, "human", person) for person in ("human_1", "human_2")] + [
-        (alias, alias, None) for alias in models
-    ]
-    for label, columns, person in reader_views:
+    for reader in people + models:
 
-        def belongs(row):
-            return row[f"{columns}_reading"] and (
-                person is None or row["human_reader"] == person
-            )
+        def flag_of(row):
+            """Flag of this reader, or None if the reader did not read the row."""
+            if reader in models:
+                return row[f"{reader}_flag"] if row[f"{reader}_reading"] else None
+            return human_flags(row).get(reader)
 
-        read = [row for row in questions if belongs(row)]
-        flags = sum(row[f"{columns}_flag"] == "1" for row in read)
-        controls_read = [row for row in control_rows if belongs(row)]
-        noticed = sum(row[f"{columns}_flag"] == "1" for row in controls_read)
+        flags = [flag_of(row) for row in questions if flag_of(row) is not None]
+        controls = [flag_of(row) for row in control_rows if flag_of(row) is not None]
         lines.append(
-            f"| {label} | {len(read)} | {flags} | {noticed} of {len(controls_read)} |"
+            f"| {reader} | {len(flags)} | {flags.count('1')} | {controls.count('1')} of {len(controls)} |"
         )
     ambiguous = [row for row in questions if row["ambiguous"] == "1"]
     by_class = Counter(row["complexity_class"] for row in ambiguous)
@@ -630,22 +894,46 @@ def cmd_summary(args, review_config):
             )
         ),
     ]
-    sampled = [
-        row for row in questions if row["human_reader"] in ("human_1", "human_2")
-    ]
+    # only questions a person really read: a form that was not returned must not count as "nothing found";
+    # a question read by several people counts once
+    sampled = [row for row in questions if human_flags(row)]
     found = sum(row["ambiguous"] == "1" for row in sampled)
     low, high = wilson_interval(found, len(sampled))
     lines += [
         "",
-        "## Estimated share of ambiguous questions (random human samples)",
+        "## Share of ambiguous questions among the questions read by a person",
         "",
-        f"{found} of {len(sampled)} sampled questions had a genuine second reading "
-        f"({100 * found / len(sampled) if sampled else float('nan'):.1f} %, 95 % Wilson interval "
-        f"{100 * low:.1f} to {100 * high:.1f} %).",
+        f"{found} of {len(sampled)} different questions had a genuine second reading "
+        f"({100 * found / len(sampled):.1f} %"
+        + (
+            f", 95 % Wilson interval {100 * low:.1f} to {100 * high:.1f} %)."
+            if len(sampled) < len(questions)
+            else "). Every question was read by at least one person, so this is a count, not an estimate from a "
+            "sample; no interval is needed."
+        ),
     ]
+    several = [
+        list(human_flags(row).values())
+        for row in questions
+        if len(human_flags(row)) > 1
+    ]
+    if several:
+        same = sum(len(set(flags)) == 1 for flags in several)
+        lines += [
+            "",
+            "## Agreement between people (questions read by more than one person)",
+            "",
+            "| Questions | all flag | none flags | they differ | same result |",
+            "|---:|---:|---:|---:|---:|",
+            f"| {len(several)} | {sum(set(flags) == {'1'} for flags in several)} | "
+            f"{sum(set(flags) == {'0'} for flags in several)} | {len(several) - same} | "
+            f"{100 * same / len(several):.0f} % |",
+        ]
     lines += [
         "",
-        "## People and model readers on the sampled questions",
+        "## People and model readers on the questions read by a person",
+        "",
+        "A question counts as flagged by a person if at least one person's reading was flagged.",
         "",
         "| Model reader | both flag | only person | only model | neither | ambiguous questions found by the model |",
         "|---|---:|---:|---:|---:|---:|",
@@ -657,7 +945,9 @@ def cmd_summary(args, review_config):
                 return any(row[f"{alias}_flag"] == "1" for alias in models)
             return row[f"{model}_flag"] == "1"
 
-        table = Counter((row["human_flag"] == "1", model_flag(row)) for row in sampled)
+        table = Counter(
+            ("1" in human_flags(row).values(), model_flag(row)) for row in sampled
+        )
         detected = sum(model_flag(row) for row in sampled if row["ambiguous"] == "1")
         lines.append(
             f"| {model} | {table[(True, True)]} | {table[(True, False)]} | {table[(False, True)]} | "
@@ -735,9 +1025,24 @@ def main():
         description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
     )
     commands = parser.add_subparsers(dest="command", required=True)
-    commands.add_parser("forms").add_argument("--force", action="store_true")
+    forms = commands.add_parser("forms")
+    forms.add_argument(
+        "--people",
+        type=int,
+        help="number of people (default: people in the configuration, or 2)",
+    )
+    forms.add_argument(
+        "--questions",
+        type=int,
+        help="questions per form (default: sample_size in the configuration)",
+    )
+    forms.add_argument("--force", action="store_true", help="replace existing forms")
     commands.add_parser("models").add_argument("--mock", action="store_true")
-    commands.add_parser("merge").add_argument("--force", action="store_true")
+    commands.add_parser("merge").add_argument(
+        "--force",
+        action="store_true",
+        help="drop the flags and decisions already entered",
+    )
     commands.add_parser("summary")
     recheck = commands.add_parser("recheck")
     recheck.add_argument("qids", nargs="+")
