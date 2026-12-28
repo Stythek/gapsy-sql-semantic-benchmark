@@ -1,0 +1,25 @@
+review_id;question;measured;which_sales;broken_down_by;period;expected_answer;other_reading;natural_wording
+Example 1;What was the revenue per item category in 2001?;revenue;all;item category;calendar year 2001;a list, one row per category, one number each;none;yes
+Example 2;Which five brands sold the most in 2000?;unclear: pieces or revenue;all;brand;2000;a ranking of five brands;"""the most"" can mean most pieces or highest revenue";"yes, but say ""the most pieces"""
+R08;What was the total value of redeemed coupons in 2001?;coupon value;all;redeemed coupons ;2001;a number;none;yes
+R09;What was the average ticket value per store name in 2002?;average ticket value;all;per Store Name;2002;A list of store names with one number;none;yes
+R13;How did revenue change from 2001 to 2002 in each category, as a relative change?;revenue;all;item category;2001-2002;a list with one row for each category and a number;none;yes
+R18;What was the net profit of the Electronics category in each quarter of 2002?;net profit;elctronics category;item category;2002, for each quarter;4 numbers;none;yes
+R20;What was the average revenue per buying customer with preferred-customer status, per store name, in 2001?;average revenue;preferred-customer;store an customer status;2001;a list of store names with one number;none;yes
+R29;How many distinct customers with at least one purchase were there per store name in 2001?;distinct customers ;all;store name;2001;A list of store names with one number;none;yes
+R33;How did revenue change from 2001 to 2002 per store name and category, as a relative change?;revenue;all;store name and item category;2001-2002;a list of store store names and category with the revenue change;none;yes
+R35;How did the Books category do in 2002 compared with before?;;;;;;;
+R46;What was the number of receipts per store name and quarter in 2001?;number of receipts;all;store name and period;2001, for each quarter;a number for each store name and quarter ;none;yes
+R47;How much did customers pay before tax per category in 2001 for sales with a direct-mail promotion?;revenue;all;item category, with direct-mail promotion;2001;a number for each category;none;yes
+R48;How many different customers born in Germany bought something in 2001, and for how much revenue?;number of customers, revenue;all;customer's country of birth;2001;two numbers;unclear: total revenue or revenue for each customer?;yes
+R49;What was the average customer satisfaction per store in 2002?;;;;;;;
+R53;What was the total revenue in 2001?;;;;;;;
+R55;How many units were sold in 2000?;;;;;;;
+R56;What were the sales per store in 2001?;;;;;;;
+R75;How many transactions belonged to preferred customers in 2000, and how much net profit did they bring?;;;;;;;
+R79;How much revenue came from customers born in the 1970s in 2002?;;;;;;;
+R82;Which item category had the fewest sales receipts in 2001 on which an item of that category was sold with a direct-mail promotion, and how many were there?;;;;;;;
+R83;Which five brands sold the most pieces in 2000, and how many? Highest first.;;;;;;;
+R89;Which category had the highest profit margin in 2001, and what was it?;;;;;;;
+R90;What was the average revenue per buying customer for each combination of store name and category in 2000, counting only the customers who bought in that combination?;;;;;;;
+R91;What was the cumulative revenue of 2001 from January up to and including each month?;;;;;;;

@@ -1,0 +1,25 @@
+review_id;question;measured;which_sales;broken_down_by;period;expected_answer;other_reading;natural_wording
+Example 1;What was the revenue per item category in 2001?;revenue;all;item category;calendar year 2001;a list, one row per category, one number each;none;yes
+Example 2;Which five brands sold the most in 2000?;unclear: pieces or revenue;all;brand;2000;a ranking of five brands;"""the most"" can mean most pieces or highest revenue";"yes, but say ""the most pieces"""
+R05;How many sales receipts were issued and how many units were sold in 2002?;;;;;;;
+R07;For each year from 2000 to 2002: how many different customers bought something in that year, and what was the total revenue of that year?;;;;;;;
+R14;What was the revenue from sales with a direct-mail promotion in each year from 2000 to 2002?;;;;;;;
+R21;How many units were sold in each month of 2000?;;;;;;;
+R25;How much profit was made per category and quarter in 2002, after the purchase cost of the goods?;;;;;;;
+R26;How many sales receipts were issued per month in the second half of 2001, and for how much revenue?;;;;;;;
+R35;How did the Books category do in 2002 compared with before?;unclear: revenue or net profit or units sold;all in category Books;calendar year;2002 and unclear: 2001 or all years before 2002;unclear: evaluation like „better“/„worse“ or percentage based comparison;„compared with before“ can mean the year before that or a time span of multiple years;Yes
+R40;What did the Women category earn in profit after the purchase cost of the goods in 2000?;;;;;;;
+R43;How much did customers pay in total, before tax, for items of the Books category in 2001?;;;;;;;
+R50;How many pieces were sold in each quarter of 2002?;Number of units sold;All;Quarter;calendar year 2002;List: the number of pieces sold in each quarter (for example „Q1: 21043 pieces sold“);None;Yes
+R56;What were the sales per store in 2001?;;;;;;;
+R57;What were the gross sales in 2000?;;;;;;;
+R60;What was the amount customers paid before tax in 2001, per city in which the stores are located?;;;;;;;
+R61;What was the average amount paid per buying customer, before tax, per store name and year in 2001 and 2002?;;;;;;;
+R63;Which item class in the Electronics category had the highest total value of redeemed coupons in 2000, and how high was it?;;;;;;;
+R65;How much did customers pay before tax for items of the brand corpmaxi #2 in 2001?;;;;;;;
+R69;What was the revenue per store name in each year from 2000 to 2002?;;;;;;;
+R70;Which store name had the highest number of different buying customers in June 2001, and how many?;;;;;;;
+R73;How many units of each category were in stock at the end of 2001?;;;;;;;
+R76;What was the profit margin per store name in 2001?;;;;;;;
+R80;How much was paid per sales receipt on average, before tax, in 2001?;;;;;;;
+R84;What was the profit margin of each brand in the Music category in 2001?;;;;;;;

@@ -16,10 +16,10 @@ readers:
     model: mistralai/mistral-large-4-0
     base_url: https://openrouter.ai/api/v1
     api_key_env: OPENROUTER_API_KEY
-    params: {max_tokens: 8000}
+    params: {provider: {order: [mistral/zdr], allow_fallbacks: false, require_parameters: true}, max_tokens: 32000, reasoning: {effort: medium}}
   deepseek_pro:
     provider: openai_compatible
     model: deepseek/deepseek-v4-pro-0813
     base_url: https://openrouter.ai/api/v1
     api_key_env: OPENROUTER_API_KEY
-    params: {max_tokens: 16000}   # reasoning model: its thinking counts against the limit
+    params: {provider: {order: [wafer/mxfp4], allow_fallbacks: false, require_parameters: true}, max_tokens: 32000}   # reasoning model: its thinking counts against the limit

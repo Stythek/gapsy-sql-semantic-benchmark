@@ -12,7 +12,7 @@ You get a list of questions that a sales controller might ask about the store sa
 - For each question, fill in the columns of the form:
 
 | Column | What to write | Example |
-|---|---|---|
+| --- | --- | --- |
 | measured | what is counted or summed | revenue; number of receipts |
 | which_sales | which sales count (a filter), or "all" | only the category Books; only sales with a direct-mail promotion |
 | broken_down_by | how the answer is split up, or "-" | per item category; per month |
@@ -31,10 +31,10 @@ You get a list of questions that a sales controller might ask about the store sa
 
 **The data.** Sales in the stores of a US retail chain from 1998 to 2002. Each sale belongs to a receipt, a product, a store, and a date, and, where known, to a customer and a promotion. Online and catalogue sales are not included. Amounts are in US dollars.
 
-**Business terms**
+### Business terms
 
 | Term | Meaning |
-|---|---|
+| --- | --- |
 | revenue | amount customers paid after price reductions and coupons, before tax |
 | net profit | revenue minus the purchase cost of the goods |
 | units sold | number of pieces sold |
@@ -50,10 +50,10 @@ You get a list of questions that a sales controller might ask about the store sa
 | revenue growth compared with the previous year | relative change in revenue compared with the same period one year earlier |
 | year-to-date revenue | revenue from 1 January up to the given date |
 
-**Attributes**
+### Attributes
 
 | Attribute | Meaning |
-|---|---|
+| --- | --- |
 | item category | top-level product group, for example Books, Sports, Women |
 | item class | subdivision of a category |
 | brand | brand name of the product |

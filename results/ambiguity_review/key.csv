@@ -1,0 +1,93 @@
+review_id,qid,control,human_reader
+R01,S12,0,human_2 human_6 human_11
+R02,S08,0,human_2 human_7 human_11
+R03,R03,0,human_4 human_9
+R04,S17,0,human_1 human_6 human_10
+R05,S04,0,human_1 human_5 human_10
+R06,U02,0,human_3 human_7
+R07,T20,0,human_5 human_9
+R08,S09,0,human_3 human_8
+R09,R02,0,human_4 human_8
+R10,T12,0,human_2 human_6 human_11
+R11,S10,0,human_1 human_6 human_10
+R12,S19,0,human_4 human_9
+R13,T04,0,human_4 human_8
+R14,T18,0,human_1 human_5 human_10
+R15,S05,0,human_3 human_7
+R16,R05,0,human_2 human_6 human_11
+R17,M02,0,human_1 human_6 human_10
+R18,T09,0,human_3 human_8
+R19,S14,0,human_2 human_6 human_11
+R20,R13,0,human_3 human_8
+R21,T06,0,human_5 human_9
+R22,S20,0,human_3 human_7
+R23,M05,0,human_2 human_6 human_11
+R24,M13,0,human_4 human_9
+R25,M18,0,human_1 human_5 human_10
+R26,T15,0,human_1 human_5 human_10
+R27,G02,0,human_1 human_6 human_10
+R28,G03,0,human_2 human_7 human_11
+R29,M19,0,human_4 human_8
+R30,S03,0,human_2 human_7 human_11
+R31,R07,0,human_1 human_6 human_10
+R32,S11,0,human_4 human_9
+R33,T13,0,human_4 human_8
+R34,R14,0,human_4 human_9
+R35,C2,1,human_1 human_2 human_3 human_4 human_5 human_6 human_7 human_8 human_9 human_10 human_11
+R36,M15,0,human_3 human_7
+R37,T11,0,human_2 human_6 human_11
+R38,G04,0,human_3 human_7
+R39,M14,0,human_2 human_7 human_11
+R40,S18,0,human_5 human_9
+R41,T03,0,human_1 human_6 human_10
+R42,U05,0,human_4 human_9
+R43,S06,0,human_1 human_5 human_10
+R44,U01,0,human_2 human_6 human_11
+R45,R19,0,human_1 human_6 human_10
+R46,M09,0,human_3 human_8
+R47,M06,0,human_3 human_8
+R48,S13,0,human_4 human_8
+R49,U04,0,human_4 human_8
+R50,T16,0,human_5 human_9
+R51,M17,0,human_4 human_9
+R52,M08,0,human_2 human_7 human_11
+R53,S01,0,human_3 human_8
+R54,T14,0,human_1 human_6 human_10
+R55,S02,0,human_3 human_8
+R56,C1,1,human_1 human_2 human_3 human_4 human_5 human_6 human_7 human_8 human_9 human_10 human_11
+R57,S07,0,human_5 human_9
+R58,M11,0,human_1 human_6 human_10
+R59,T17,0,human_4 human_9
+R60,G01,0,human_5 human_9
+R61,R11,0,human_1 human_5 human_10
+R62,R15,0,human_2 human_6 human_11
+R63,M12,0,human_5 human_9
+R64,R09,0,human_3 human_7
+R65,S16,0,human_1 human_5 human_10
+R66,T07,0,human_4 human_9
+R67,M20,0,human_2 human_6 human_11
+R68,R18,0,human_2 human_6 human_11
+R69,M10,0,human_5 human_9
+R70,M16,0,human_1 human_5 human_10
+R71,T10,0,human_3 human_7
+R72,M04,0,human_3 human_7
+R73,U03,0,human_1 human_5 human_10
+R74,T02,0,human_2 human_7 human_11
+R75,S15,0,human_4 human_8
+R76,R12,0,human_5 human_9
+R77,R04,0,human_2 human_7 human_11
+R78,T19,0,human_2 human_7 human_11
+R79,G05,0,human_4 human_8
+R80,R01,0,human_1 human_5 human_10
+R81,T08,0,human_3 human_7
+R82,M07,0,human_4 human_8
+R83,M03,0,human_3 human_8
+R84,R20,0,human_5 human_9
+R85,M01,0,human_1 human_6 human_10
+R86,R10,0,human_2 human_7 human_11
+R87,T01,0,human_2 human_7 human_11
+R88,R06,0,human_3 human_7
+R89,R08,0,human_4 human_8
+R90,R17,0,human_3 human_8
+R91,T05,0,human_3 human_8
+R92,R16,0,human_4 human_9

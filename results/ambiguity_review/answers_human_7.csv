@@ -1,0 +1,25 @@
+﻿review_id;question;measured;which_sales;broken_down_by;period;expected_answer;other_reading;natural_wording
+Example 1;What was the revenue per item category in 2001?;revenue;all;item category;calendar year 2001;a list, one row per category, one number each;none;yes
+Example 2;Which five brands sold the most in 2000?;unclear: pieces or revenue;all;brand;2000;a ranking of five brands;"""the most"" can mean most pieces or highest revenue";"yes, but say ""the most pieces"""
+R02;How many different customers with preferred-customer status bought something in 2002, and for how much revenue?;Number of customers, ;all;customer iwith status;2002;2 numbers (customers and revenue);none;yes
+R06;How much did customers pay before taxes in the online shop in 2002?;sales bevor taxes, revenue;online shop;-;2002;a number;none;yes
+R15;How many different customers bought something in 2000, and what was the total revenue in that year?;number of customers, revenue;all;-;2002;a number for all different customers and the total revenue;;yes
+R22;How many sales receipts were issued in the Sports category in 2000?;sales receipts;sports category;item category;2000;number of sales receipts;none;yes
+R28;How much revenue was made on public holidays in 2001?;revenue;all;-;during public holiday 2001;one number;none;yes
+R30;What was the total net profit from 2000 to 2002?;total net profit;all;-;2000 - 2002;one number;none;yes
+R35;How did the Books category do in 2002 compared with before?;unclear: Number of sales, revenue, net profit?;books category;item category;unclear;A list with one row for each year and the corresponding figures for revenue and profit, as well as the number of sales;It is unclear which time period this refers to and what it pertains to (revenue, net profit, etc.);no
+R36;For each category in 2001: how many units did preferred and non-preferred customers buy, and how much revenue did each of the two groups bring?;revenue, sold units per customer group;all ;item category;2001;A list with sold units per category and revenue for customer groups;none;"yes, but you cloud say ""generate revenue"""
+R38;Which five item colours sold the most pieces in 2000, and how many?;pieces and colours;all;colours;2000; a ranking with colours an number of sales;none;yes
+R39;What was the overall coupon value used by preferred customers per category and year from 2000 to 2002?;coupon value;preferred customes;item category;2000 - 2002;a list with couon value per year and category;none;yes
+R52;Which three categories had the lowest net profit in 2002, and what was it for each? Lowest first.;net profit;all;item category;2002;a ranking of 3 categories and net profit ;none;yes
+R56;What were the sales per store in 2001?;sales ;all;store;2001;a number per store;Depending on the context, “sales” can also refer to the number of products sold rather than the amount of revenue generated.;yes
+R64;Counting only receipts with at least one item of the Music category: which three store names had the highest average revenue per receipt from these items in 2001, and how high was it for each?;Store;music category;highest average revenue per receipt;2001;a ranking of three Stores;"unclear: ""from these items""";"yes, but not sure about store ""names"""
+R71;What was the cumulative revenue of 2002 up to the end of June?;revenue;all;period;2002-01-01 - 2002-06-30;a number;none;yes
+R72;List the net profit per store name in 2001 from highest to lowest.;net profit;all;store;2001;a sorted list of alle stores with net profit ;none;yes
+R74;What was the revenue in each quarter of 2001?;revenue;all;period, quarter;2001;one number for each quarter of 2001;none;yes
+R77;How high was the average revenue per buying customer in 2001, per birth country, for the nine countries with the most buying customers in 2001?;average revenue;countries with the most buying customers;birth country;2001;a list of countries with average revenue;none;yes
+R78;What was the cumulative revenue of 2002 up to the end of September, as one total per category?;revenue;all;item category;2002-01-01 - 2002-09-30;a list of all categorys with revenue;none;yes
+R81;What was the relative change in revenue in the Books category from 2000 to 2001?;revenue change ;books category;item category;2001-2002;one number;none;yes
+R86;Counting only sales with a direct-mail promotion in 2001 and the customers who made them: what was the average revenue per buying customer, per store name?;average revenue;all sales with direct-mail promotion;store and customer;2001;a list of buying customers with average revenue per store;none;yes
+R87;What was the revenue in each year from 2000 to 2002?;revenue ;all;period;2000 - 2002;3 numbers;none;yes
+R88;Which three categories had the highest average selling price in 2000, and how high was it for each? Highest first.;average selling price;all;item category;2000;a ranking of three categories;none;yes
