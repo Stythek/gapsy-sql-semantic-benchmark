@@ -2,7 +2,7 @@
 
 Usage:
   uv run python -m harness.run_experiment --models mock,mock2      # smoke test
-  uv run python -m harness.run_experiment --models opus --limit 10  # pilot, one model
+  uv run python -m harness.run_experiment --models opus --qids S05,S12,M04  # pilot: only these questions
   uv run python -m harness.run_experiment --models primary --workers 4
   uv run python -m harness.run_experiment --models haiku --workers 4
   uv run python -m harness.run_experiment --models gemma --workers 1   # local model
@@ -298,19 +298,29 @@ def main():
         --models (required): Aliases or keywords (see expand_models).
         --conditions: Comma-separated subset of A, B, C, D. Defaults to the
             conditions in the configuration.
-        --limit: Only the first N questions of questions.csv (pilot).
+        --qids: Comma-separated question ids, for example the pilot questions.
+            Defaults to all questions.
+        --limit: Only the first N questions of questions.csv (quick tests).
         --workers: Number of parallel requests. Defaults to 1.
     """
     parser = argparse.ArgumentParser()
     parser.add_argument("--models", required=True,
                         help="comma-separated aliases, or primary / primary_small / secondary / optional / all")
     parser.add_argument("--conditions", default=None)
-    parser.add_argument("--limit", type=int, default=None, help="only the first N questions (pilot)")
+    parser.add_argument("--qids", default=None, help="only these questions, for example S05,S12,M04 (pilot)")
+    parser.add_argument("--limit", type=int, default=None, help="only the first N questions (quick tests)")
     parser.add_argument("--workers", type=int, default=1, help="parallel requests (mind the rate limits)")
     args = parser.parse_args()
     load_dotenv(ROOT / ".env")  # API keys
     config = load_config()
-    questions = load_questions(config)[: args.limit]
+    questions = load_questions(config)
+    if args.qids:
+        wanted = [qid.strip() for qid in args.qids.split(",")]
+        unknown = sorted(set(wanted) - {question["qid"] for question in questions})
+        if unknown:  # a typing error must not silently shrink the pilot
+            raise SystemExit(f"unknown question id(s): {', '.join(unknown)}")
+        questions = [question for question in questions if question["qid"] in wanted]
+    questions = questions[: args.limit]
     conditions = args.conditions.split(",") if args.conditions else config["conditions"]
     aliases = expand_models(args.models, config)
     prompts = build_prompts(config)

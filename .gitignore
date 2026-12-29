@@ -5,6 +5,7 @@ results/runs_*.jsonl
 results/smoke_test/*
 results/evaluated.csv
 results/analysis/
+results/pilot
 dbt_project/target/
 dbt_project/logs/
 __pycache__/

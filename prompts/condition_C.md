@@ -14,6 +14,8 @@ Return exactly one JSON object in a ```json code block with these fields:
 
 Rules:
 - Time periods are returned as the first day of the period.
+- In "where", compare a time dimension with a full date, the first day of the
+  period: '2001-01-01' for the year 2001, not '2001'.
 - Write filter values exactly as listed under "Values in the data" (comparisons are case-sensitive).
 - Sales without a value for a dimension (for example without a store, customer,
   promotion, or date) do not form a group of their own: when the question groups or

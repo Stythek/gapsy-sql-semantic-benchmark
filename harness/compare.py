@@ -6,6 +6,10 @@ the protocol:
 - numbers are compared after rounding (ints and floats alike): to six decimals
   below 10 in absolute value (ratios, growth rates), otherwise to two decimals
   (amounts, counts);
+- floating-point numbers also match if they differ by at most 0.0001 percent
+  (RELATIVE_TOLERANCE), so that a number stored with less precision (for example
+  CAST(... AS FLOAT), about seven digits) is not counted as wrong. Integers and
+  decimals are exact and must match after rounding;
 - timestamps at midnight are treated as dates; NULLs only match NULLs;
 - column names are ignored; the prediction may contain extra columns, as long
   as some selection of its columns reproduces the gold columns exactly;
@@ -14,10 +18,13 @@ the protocol:
 import datetime as dt
 import decimal
 import itertools
+import math
 from collections import Counter
 
 # Numbers below this absolute value are compared with six decimals, larger ones with two.
 SMALL_NUMBER = 10
+# Largest relative difference at which a floating-point number still counts as equal (0.0001 percent).
+RELATIVE_TOLERANCE = 1e-6
 
 
 def _norm(value):
@@ -70,11 +77,75 @@ def _rows(rows, column_positions):
     return [tuple(_norm(row[position]) for position in column_positions) for row in rows]
 
 
+def _is_number(value):
+    """True for int, float, and Decimal, but not for bool."""
+    return isinstance(value, (int, float, decimal.Decimal)) and not isinstance(value, bool)
+
+
+def _numbers_equal(gold_value, pred_value):
+    """Check whether two numbers count as equal.
+
+    Args:
+        gold_value (int | float | Decimal): Number of the gold result.
+        pred_value (int | float | Decimal): Number of the prediction.
+
+    Returns:
+        bool: True if both are equal after rounding (see _norm), or if at least
+        one of them is a floating-point number and they differ by at most
+        RELATIVE_TOLERANCE. Two exact numbers (int, Decimal) only match after
+        rounding, so counts and sums of amounts stay exact.
+    """
+    if _norm(gold_value) == _norm(pred_value):
+        return True
+    if not (isinstance(gold_value, float) or isinstance(pred_value, float)):
+        return False
+    return math.isclose(float(gold_value), float(pred_value), rel_tol=RELATIVE_TOLERANCE)
+
+
+def _rows_equal_with_tolerance(gold_rows, pred_rows, order_matters):
+    """Compare two result sets of the same shape cell by cell, numbers with tolerance.
+
+    Args:
+        gold_rows (list[tuple]): Rows of the gold result.
+        pred_rows (list[tuple]): Rows of the prediction, reduced to the selected
+            columns, in the same number as gold_rows.
+        order_matters (bool): Compare the rows in the given order.
+
+    Returns:
+        bool: True if all cells match: numbers by _numbers_equal, everything
+        else exactly after normalisation.
+
+    Note:
+        If the order does not matter, both sides are sorted first by their labels
+        (all cells that are not numbers) and then by their numbers. Rows with
+        different labels are therefore never compared with each other.
+    """
+    def labels(row):
+        # numbers are replaced by a placeholder; the type name keeps the keys sortable (None, str, bool)
+        return tuple(("number", "") if _is_number(value) else (type(_norm(value)).__name__, str(_norm(value)))
+                     for value in row)
+
+    def numbers(row):
+        return tuple(float(value) for value in row if _is_number(value))
+
+    if not order_matters:
+        gold_rows = sorted(gold_rows, key=lambda row: (labels(row), numbers(row)))
+        pred_rows = sorted(pred_rows, key=lambda row: (labels(row), numbers(row)))
+    for gold_row, pred_row in zip(gold_rows, pred_rows):
+        if labels(gold_row) != labels(pred_row):
+            return False
+        for gold_value, pred_value in zip(gold_row, pred_row):
+            if _is_number(gold_value) and not _numbers_equal(gold_value, pred_value):
+                return False
+    return True
+
+
 def results_match(gold_rows, pred_rows, order_matters=False, max_extra_cols=6):
     """Check whether a predicted result set reproduces the gold result set.
 
     The prediction matches if it has the same number of rows and some ordered
-    selection of its columns equals the gold columns after normalisation. Every
+    selection of its columns equals the gold columns after normalisation, or
+    within RELATIVE_TOLERANCE for floating-point numbers. Every
     possible selection is tried, so column names and column order do not matter,
     and up to max_extra_cols additional columns (for example an extra key or
     label column) are tolerated.
@@ -117,5 +188,9 @@ def results_match(gold_rows, pred_rows, order_matters=False, max_extra_cols=6):
             return True
         # Counter compares the rows as a multiset: order ignored, duplicates counted
         if not order_matters and Counter(pred) == Counter(gold):
+            return True
+        # second chance: the same columns, floating-point numbers compared with tolerance
+        selected = [tuple(row[position] for position in column_positions) for row in pred_rows]
+        if _rows_equal_with_tolerance(gold_rows, selected, order_matters):
             return True
     return False

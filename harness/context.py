@@ -9,6 +9,7 @@ All four are built once per run of run_experiment.py from the main database
 and dbt_project/models/semantic_layer.yml, so every question and model gets
 exactly the same context.
 """
+
 from pathlib import Path
 
 import duckdb
@@ -48,8 +49,12 @@ def schema_ddl(db_path, tables=TABLES, schema="main"):
             # column names and types from DuckDB's catalog, in table order
             columns = connection.execute(
                 "select column_name, data_type from duckdb_columns() "
-                "where schema_name = ? and table_name = ? order by column_index", [schema, table]).fetchall()
-            column_lines = ",\n  ".join(f"{name} {data_type}" for name, data_type in columns)
+                "where schema_name = ? and table_name = ? order by column_index",
+                [schema, table],
+            ).fetchall()
+            column_lines = ",\n  ".join(
+                f"{name} {data_type}" for name, data_type in columns
+            )
             statements.append(f"CREATE TABLE {table} (\n  {column_lines}\n);")
         return "\n\n".join(statements)
     finally:
@@ -96,24 +101,43 @@ def semantic_context(sl_yaml):
         are fixed in the code, not read from the YAML.
     """
     semantic_layer = _load(sl_yaml)
-    lines = ["Business definitions (semantic layer). Use them when writing SQL on the raw tables.", ""]
+    lines = [
+        "Business definitions (semantic layer). Use them when writing SQL on the raw tables.",
+        "",
+    ]
     lines.append("Metrics:")
     # simple metrics are defined inside the semantic model (one aggregation of one column)
     for model in semantic_layer["models"]:
         for metric in model.get("metrics", []):
             table = model["name"].replace("fct_", "")
-            lines.append(f"- {metric['name']}: {metric.get('description', '')} "
-                         f"[{metric['agg']}({metric.get('expr', metric['name'])}) on {table}]")
+            expression = metric.get("expr", metric["name"])
+            # count_distinct is MetricFlow's name, not a SQL function: in the pilot, models copied it into their SQL
+            formula = (
+                f"count(distinct {expression})"
+                if metric["agg"] == "count_distinct"
+                else f"{metric['agg']}({expression})"
+            )
+            lines.append(
+                f"- {metric['name']}: {metric.get('description', '')} [{formula} on {table}]"
+            )
     # ratio, derived and cumulative metrics are built from other metrics
     for metric in semantic_layer.get("metrics", []):
         if metric["type"] == "ratio":
             detail = f"{metric['numerator']} / {metric['denominator']}"
         elif metric["type"] == "derived":
-            detail = metric["expr"] + "; inputs: " + ", ".join(
-                input_metric["name"]
-                + (f" shifted by {input_metric['offset_window']} as {input_metric['alias']}"
-                   if "offset_window" in input_metric else "")
-                for input_metric in metric["input_metrics"])
+            detail = (
+                metric["expr"]
+                + "; inputs: "
+                + ", ".join(
+                    input_metric["name"]
+                    + (
+                        f" shifted by {input_metric['offset_window']} as {input_metric['alias']}"
+                        if "offset_window" in input_metric
+                        else ""
+                    )
+                    for input_metric in metric["input_metrics"]
+                )
+            )
         else:  # cumulative
             detail = f"cumulative {metric['input_metric']}, grain to date: {metric.get('grain_to_date', '-')}"
         lines.append(f"- {metric['name']}: {metric.get('description', '')} [{detail}]")
@@ -125,12 +149,15 @@ def semantic_context(sl_yaml):
             if "dimension" in column:
                 dimension_name = column["dimension"].get("name", column["name"])
                 lines.append(f"- {dimension_name} -> {table}.{column['name']}")
-    lines += ["", "Join paths:",
-              "- store_sales.ss_sold_date_sk = date_dim.d_date_sk (the sales date is date_dim.d_date)",
-              "- store_sales.ss_item_sk = item.i_item_sk",
-              "- store_sales.ss_customer_sk = customer.c_customer_sk",
-              "- store_sales.ss_store_sk = store.s_store_sk",
-              "- store_sales.ss_promo_sk = promotion.p_promo_sk"]
+    lines += [
+        "",
+        "Join paths:",
+        "- store_sales.ss_sold_date_sk = date_dim.d_date_sk (the sales date is date_dim.d_date)",
+        "- store_sales.ss_item_sk = item.i_item_sk",
+        "- store_sales.ss_customer_sk = customer.c_customer_sk",
+        "- store_sales.ss_store_sk = store.s_store_sk",
+        "- store_sales.ss_promo_sk = promotion.p_promo_sk",
+    ]
     return "\n".join(lines)
 
 
@@ -153,8 +180,13 @@ def metricflow_catalog(sl_yaml):
     semantic_layer = _load(sl_yaml)
     metric_names = []
     # the time dimension exists for every metric, at these grains
-    dimension_names = ["metric_time__day", "metric_time__week", "metric_time__month",
-                       "metric_time__quarter", "metric_time__year"]
+    dimension_names = [
+        "metric_time__day",
+        "metric_time__week",
+        "metric_time__month",
+        "metric_time__quarter",
+        "metric_time__year",
+    ]
     lines = ["Metrics:"]
     for model in semantic_layer["models"]:
         for metric in model.get("metrics", []):
@@ -167,8 +199,14 @@ def metricflow_catalog(sl_yaml):
     lines += [f"- {name}" for name in dimension_names]
     for model in semantic_layer["models"]:
         # MetricFlow names a dimension after the primary entity of its model: entity__dimension
-        primary_entity = next((column["entity"]["name"] for column in model.get("columns", [])
-                               if column.get("entity", {}).get("type") == "primary"), None)
+        primary_entity = next(
+            (
+                column["entity"]["name"]
+                for column in model.get("columns", [])
+                if column.get("entity", {}).get("type") == "primary"
+            ),
+            None,
+        )
         for column in model.get("columns", []):
             if "dimension" in column and column["dimension"]["type"] == "categorical":
                 name = f"{primary_entity}__{column['dimension'].get('name', column['name'])}"
@@ -203,7 +241,9 @@ def _describe_values(values):
         case_pattern = "all lower case"
     else:
         case_pattern = "mixed case"
-    return f"{len(values)} values, {case_pattern}, for example " + ", ".join(literals[:EXAMPLE_VALUES])
+    return f"{len(values)} values, {case_pattern}, for example " + ", ".join(
+        literals[:EXAMPLE_VALUES]
+    )
 
 
 def value_notes(db_path, sl_yaml, label="column"):
@@ -238,23 +278,40 @@ def value_notes(db_path, sl_yaml, label="column"):
     if label not in ("column", "dimension"):
         raise ValueError("label must be 'column' or 'dimension'")
     semantic_layer = _load(sl_yaml)
-    lines = ["Values in the data (text comparisons are case-sensitive; write values exactly as shown here):"]
+    lines = [
+        "Values in the data (text comparisons are case-sensitive; write values exactly as shown here):"
+    ]
     connection = duckdb.connect(str(db_path), read_only=True)
     try:
         for model in semantic_layer["models"]:
             table = model["name"].replace("dim_", "").replace("fct_", "")
-            primary_entity = next((column["entity"]["name"] for column in model.get("columns", [])
-                                   if column.get("entity", {}).get("type") == "primary"), None)
+            primary_entity = next(
+                (
+                    column["entity"]["name"]
+                    for column in model.get("columns", [])
+                    if column.get("entity", {}).get("type") == "primary"
+                ),
+                None,
+            )
             for column in model.get("columns", []):
-                if "dimension" not in column or column["dimension"]["type"] != "categorical":
+                if (
+                    "dimension" not in column
+                    or column["dimension"]["type"] != "categorical"
+                ):
                     continue
                 try:
-                    values = [row[0] for row in connection.execute(
-                        f'select distinct cast("{column["name"]}" as varchar) from sl."{model["name"]}" '
-                        f'where "{column["name"]}" is not null order by 1').fetchall()]
+                    values = [
+                        row[0]
+                        for row in connection.execute(
+                            f'select distinct cast("{column["name"]}" as varchar) from sl."{model["name"]}" '
+                            f'where "{column["name"]}" is not null order by 1'
+                        ).fetchall()
+                    ]
                 except duckdb.Error as error:
-                    raise RuntimeError(f"cannot read the values of {model['name']}.{column['name']}: {error}. "
-                                       "Run 'cd dbt_project && uv run dbt build' first.") from error
+                    raise RuntimeError(
+                        f"cannot read the values of {model['name']}.{column['name']}: {error}. "
+                        "Run 'cd dbt_project && uv run dbt build' first."
+                    ) from error
                 if label == "column":
                     name = f"{table}.{column['name']}"
                 else:

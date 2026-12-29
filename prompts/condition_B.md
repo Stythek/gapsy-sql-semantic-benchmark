@@ -11,7 +11,8 @@ Rules:
   not replace values with your own labels.
 - Sales without a value for an attribute (for example without a store, customer,
   promotion, or date) do not form a group of their own: when the question groups or
-  ranks by that attribute, leave them out, unless the question explicitly includes them.
+  ranks by that attribute, add a filter such as "s_store_name is not null" (for
+  dates: "d_date is not null"), unless the question explicitly includes them.
 - If the question cannot be answered with these tables, reply only with
   CANNOT_ANSWER: <short reason>.
 
