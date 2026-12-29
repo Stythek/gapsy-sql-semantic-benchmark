@@ -9,13 +9,20 @@ Return exactly one JSON object in a ```json code block with these fields:
   "{{{{ TimeDimension('metric_time', 'year') }}}} = '2001-01-01'"
 - "order_by": list of metric or dimension names, prefix "-" for descending
 - "limit": integer or null
-- "start_time", "end_time": ISO dates to restrict the time range, or null
+- "start_time", "end_time": full dates to restrict the time range, written as
+  YYYY-MM-DD (for example "2001-01-01"), or null
 
-Time periods are returned as the first day of the period. Write filter values
-exactly as listed under "Values in the data" (comparisons are case-sensitive).
-If the question needs
-a metric or dimension that is not listed, reply only with
-{{"cannot_answer": "<short reason>"}} in a ```json code block.
+Rules:
+- Time periods are returned as the first day of the period.
+- Write filter values exactly as listed under "Values in the data" (comparisons are case-sensitive).
+- Sales without a value for a dimension (for example without a store, customer,
+  promotion, or date) do not form a group of their own: when the question groups or
+  ranks by that dimension, add a filter such as
+  "{{{{ Dimension('store__store_name') }}}} is not null" (for dates:
+  "{{{{ TimeDimension('metric_time', 'day') }}}} is not null"), unless the question
+  explicitly includes them.
+- If the question needs a metric or dimension that is not listed, reply only with
+  {{"cannot_answer": "<short reason>"}} in a ```json code block.
 
 Available fields:
 {catalog}
