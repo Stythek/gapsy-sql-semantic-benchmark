@@ -3,7 +3,6 @@
 data/
 results/runs_*.jsonl
 results/smoke_test/*
-results/analysis/
 results/pilot
 dbt_project/target/
 dbt_project/logs/
