@@ -1,0 +1,782 @@
+run_id,question_id,condition,model,repetition,main_cause,all_causes,reader_sees,evaluation_detail
+G02|A|opus|1,G02,A,opus,1,other amount column,other amount column,wrong values,wrong result
+G02|A|opus|2,G02,A,opus,2,other amount column,other amount column,wrong values,wrong result
+G02|A|opus|3,G02,A,opus,3,other amount column,other amount column,wrong values,wrong result
+G03|A|opus|1,G03,A,opus,1,other amount column,other amount column,wrong values,wrong result
+G03|A|opus|2,G03,A,opus,2,other amount column,other amount column,wrong values,wrong result
+G03|A|opus|3,G03,A,opus,3,other amount column,other amount column,wrong values,wrong result
+G05|A|opus|1,G05,A,opus,1,other amount column,other amount column,wrong values,wrong result
+G05|A|opus|2,G05,A,opus,2,other amount column,other amount column,wrong values,wrong result
+G05|A|opus|3,G05,A,opus,3,other amount column,other amount column,wrong values,wrong result
+M01|A|opus|1,M01,A,opus,1,other amount column,other amount column,wrong values,wrong result
+M01|A|opus|2,M01,A,opus,2,other amount column,other amount column,wrong values,wrong result
+M01|A|opus|3,M01,A,opus,3,other amount column,other amount column,wrong values,wrong result
+M05|A|opus|1,M05,A,opus,1,other amount column,other amount column,wrong values,wrong result
+M05|A|opus|2,M05,A,opus,2,other amount column,other amount column,wrong values,wrong result
+M05|A|opus|3,M05,A,opus,3,other amount column,other amount column,wrong values,wrong result
+M10|A|opus|1,M10,A,opus,1,other amount column,other amount column + period label,wrong values,wrong result
+M10|A|opus|2,M10,A,opus,2,other amount column,other amount column,wrong values,wrong result
+M10|A|opus|3,M10,A,opus,3,other amount column,other amount column + period label,wrong values,wrong result
+M15|A|opus|1,M15,A,opus,1,other amount column,other amount column,wrong values,wrong result
+M15|A|opus|2,M15,A,opus,2,other amount column,other amount column,wrong values,wrong result
+M15|A|opus|3,M15,A,opus,3,other amount column,other amount column,wrong values,wrong result
+M17|A|opus|1,M17,A,opus,1,other amount column,other amount column,wrong values,wrong result
+M17|A|opus|2,M17,A,opus,2,other amount column,other amount column,wrong values,wrong result
+M17|A|opus|3,M17,A,opus,3,other amount column,other amount column,wrong values,wrong result
+R02|A|opus|1,R02,A,opus,1,other amount column,other amount column,wrong values,wrong result
+R02|A|opus|2,R02,A,opus,2,other amount column,other amount column,wrong values,wrong result
+R02|A|opus|3,R02,A,opus,3,other amount column,other amount column,wrong values,wrong result
+R03|A|opus|1,R03,A,opus,1,other amount column,other amount column,wrong values,wrong result
+R04|A|opus|1,R04,A,opus,1,other amount column,other amount column,wrong values,wrong result
+R04|A|opus|2,R04,A,opus,2,other amount column,other amount column,wrong values,wrong result
+R04|A|opus|3,R04,A,opus,3,other amount column,other amount column,wrong values,wrong result
+R09|A|opus|1,R09,A,opus,1,other amount column,other amount column,wrong values,wrong result
+R09|A|opus|2,R09,A,opus,2,other amount column,other amount column,wrong values,wrong result
+R09|A|opus|3,R09,A,opus,3,other amount column,other amount column,wrong values,wrong result
+R10|A|opus|1,R10,A,opus,1,other amount column,other amount column + sales without customer left out,wrong values,wrong result
+R10|A|opus|2,R10,A,opus,2,other amount column,other amount column + sales without customer left out,wrong values,wrong result
+R10|A|opus|3,R10,A,opus,3,other amount column,other amount column,wrong values,wrong result
+R11|A|opus|1,R11,A,opus,1,sales without a customer left out,sales without customer left out,wrong values,wrong result
+R11|A|opus|2,R11,A,opus,2,sales without a customer left out,sales without customer left out,wrong values,wrong result
+R11|A|opus|3,R11,A,opus,3,sales without a customer left out,sales without customer left out,wrong values,wrong result
+R12|A|opus|1,R12,A,opus,1,other amount column,other amount column,wrong values,wrong result
+R12|A|opus|2,R12,A,opus,2,other amount column,other amount column,wrong values,wrong result
+R12|A|opus|3,R12,A,opus,3,other amount column,other amount column,wrong values,wrong result
+R13|A|opus|1,R13,A,opus,1,other amount column,other amount column,wrong values,wrong result
+R13|A|opus|2,R13,A,opus,2,other amount column,other amount column,wrong values,wrong result
+R13|A|opus|3,R13,A,opus,3,other amount column,other amount column,wrong values,wrong result
+R15|A|opus|3,R15,A,opus,3,other amount column,other amount column,wrong values,wrong result
+R17|A|opus|1,R17,A,opus,1,other amount column,other amount column + sales without customer left out,wrong values,wrong result
+R17|A|opus|2,R17,A,opus,2,other amount column,other amount column + sales without customer left out,wrong values,wrong result
+R17|A|opus|3,R17,A,opus,3,other amount column,other amount column + sales without customer left out,wrong values,wrong result
+S01|A|opus|1,S01,A,opus,1,other amount column,other amount column,wrong values,wrong result
+S01|A|opus|2,S01,A,opus,2,other amount column,other amount column,wrong values,wrong result
+S01|A|opus|3,S01,A,opus,3,other amount column,other amount column,wrong values,wrong result
+S05|A|opus|1,S05,A,opus,1,other amount column,other amount column,wrong values,wrong result
+S05|A|opus|2,S05,A,opus,2,other amount column,other amount column,wrong values,wrong result
+S05|A|opus|3,S05,A,opus,3,other amount column,other amount column,wrong values,wrong result
+S08|A|opus|1,S08,A,opus,1,other amount column,other amount column,wrong values,wrong result
+S08|A|opus|2,S08,A,opus,2,other amount column,other amount column,wrong values,wrong result
+S08|A|opus|3,S08,A,opus,3,other amount column,other amount column,wrong values,wrong result
+S13|A|opus|1,S13,A,opus,1,other amount column,other amount column,wrong values,wrong result
+S13|A|opus|2,S13,A,opus,2,other amount column,other amount column,wrong values,wrong result
+S13|A|opus|3,S13,A,opus,3,other amount column,other amount column,wrong values,wrong result
+S14|A|opus|1,S14,A,opus,1,other amount column,other amount column,wrong values,wrong result
+S14|A|opus|2,S14,A,opus,2,other amount column,other amount column,wrong values,wrong result
+S14|A|opus|3,S14,A,opus,3,other amount column,other amount column,wrong values,wrong result
+S17|A|opus|1,S17,A,opus,1,judgement depends on properties of the data,stored quarter (d_qoy) used,depends on properties of the data,wrong result
+S17|A|opus|2,S17,A,opus,2,judgement depends on properties of the data,stored quarter (d_qoy) used,depends on properties of the data,wrong result
+S17|A|opus|3,S17,A,opus,3,judgement depends on properties of the data,stored quarter (d_qoy) used,depends on properties of the data,wrong result
+S19|A|opus|1,S19,A,opus,1,other amount column,other amount column,wrong values,wrong result
+S19|A|opus|2,S19,A,opus,2,other amount column,other amount column,wrong values,wrong result
+S19|A|opus|3,S19,A,opus,3,other amount column,other amount column,wrong values,wrong result
+T01|A|opus|1,T01,A,opus,1,other amount column,other amount column,wrong values,wrong result
+T01|A|opus|2,T01,A,opus,2,other amount column,other amount column,wrong values,wrong result
+T01|A|opus|3,T01,A,opus,3,other amount column,other amount column,wrong values,wrong result
+T02|A|opus|1,T02,A,opus,1,other amount column,other amount column,wrong values,wrong result
+T02|A|opus|2,T02,A,opus,2,other amount column,other amount column,wrong values,wrong result
+T02|A|opus|3,T02,A,opus,3,other amount column,other amount column,wrong values,wrong result
+T04|A|opus|1,T04,A,opus,1,other amount column,other amount column,wrong values,wrong result
+T04|A|opus|2,T04,A,opus,2,other amount column,other amount column,wrong values,wrong result
+T04|A|opus|3,T04,A,opus,3,other amount column,other amount column,wrong values,wrong result
+T05|A|opus|1,T05,A,opus,1,other amount column,other amount column,wrong values,wrong result
+T05|A|opus|2,T05,A,opus,2,other amount column,other amount column,wrong values,wrong result
+T05|A|opus|3,T05,A,opus,3,other amount column,other amount column,wrong values,wrong result
+T07|A|opus|1,T07,A,opus,1,other amount column,other amount column,wrong values,wrong result
+T07|A|opus|2,T07,A,opus,2,other amount column,other amount column,wrong values,wrong result
+T07|A|opus|3,T07,A,opus,3,other amount column,other amount column,wrong values,wrong result
+T08|A|opus|1,T08,A,opus,1,other amount column,other amount column,wrong values,wrong result
+T08|A|opus|2,T08,A,opus,2,other amount column,other amount column,wrong values,wrong result
+T08|A|opus|3,T08,A,opus,3,other amount column,other amount column,wrong values,wrong result
+T10|A|opus|1,T10,A,opus,1,other amount column,other amount column,wrong values,wrong result
+T10|A|opus|2,T10,A,opus,2,other amount column,other amount column,wrong values,wrong result
+T10|A|opus|3,T10,A,opus,3,other amount column,other amount column,wrong values,wrong result
+T11|A|opus|1,T11,A,opus,1,other amount column,other amount column,wrong values,wrong result
+T11|A|opus|2,T11,A,opus,2,other amount column,other amount column,wrong values,wrong result
+T11|A|opus|3,T11,A,opus,3,other amount column,other amount column,wrong values,wrong result
+T12|A|opus|1,T12,A,opus,1,other amount column,other amount column,wrong values,wrong result
+T12|A|opus|2,T12,A,opus,2,other amount column,other amount column,wrong values,wrong result
+T12|A|opus|3,T12,A,opus,3,other amount column,other amount column,wrong values,wrong result
+T13|A|opus|1,T13,A,opus,1,other amount column,other amount column,wrong values,wrong result
+T13|A|opus|2,T13,A,opus,2,other amount column,other amount column,wrong values,wrong result
+T13|A|opus|3,T13,A,opus,3,other amount column,other amount column,wrong values,wrong result
+T14|A|opus|1,T14,A,opus,1,other amount column,other amount column,wrong values,wrong result
+T14|A|opus|2,T14,A,opus,2,other amount column,other amount column,wrong values,wrong result
+T14|A|opus|3,T14,A,opus,3,other amount column,other amount column,wrong values,wrong result
+T15|A|opus|1,T15,A,opus,1,other amount column,other amount column,wrong values,wrong result
+T15|A|opus|2,T15,A,opus,2,other amount column,other amount column,wrong values,wrong result
+T15|A|opus|3,T15,A,opus,3,other amount column,other amount column,wrong values,wrong result
+T17|A|opus|1,T17,A,opus,1,other amount column,other amount column,wrong values,wrong result
+T17|A|opus|2,T17,A,opus,2,other amount column,other amount column,wrong values,wrong result
+T17|A|opus|3,T17,A,opus,3,other amount column,other amount column,wrong values,wrong result
+T18|A|opus|1,T18,A,opus,1,other amount column,other amount column,wrong values,wrong result
+T18|A|opus|2,T18,A,opus,2,other amount column,other amount column,wrong values,wrong result
+T18|A|opus|3,T18,A,opus,3,other amount column,other amount column,wrong values,wrong result
+T19|A|opus|1,T19,A,opus,1,other amount column,other amount column,wrong values,wrong result
+T19|A|opus|2,T19,A,opus,2,other amount column,other amount column,wrong values,wrong result
+T19|A|opus|3,T19,A,opus,3,other amount column,other amount column,wrong values,wrong result
+T20|A|opus|1,T20,A,opus,1,other amount column,other amount column,wrong values,wrong result
+T20|A|opus|2,T20,A,opus,2,other amount column,other amount column,wrong values,wrong result
+T20|A|opus|3,T20,A,opus,3,other amount column,other amount column,wrong values,wrong result
+G02|A|sol|1,G02,A,sol,1,other amount column,other amount column,wrong values,wrong result
+G02|A|sol|2,G02,A,sol,2,other amount column,other amount column,wrong values,wrong result
+G02|A|sol|3,G02,A,sol,3,other amount column,other amount column,wrong values,wrong result
+G03|A|sol|1,G03,A,sol,1,other amount column,other amount column,wrong values,wrong result
+G03|A|sol|2,G03,A,sol,2,other amount column,other amount column,wrong values,wrong result
+G03|A|sol|3,G03,A,sol,3,other amount column,other amount column,wrong values,wrong result
+G05|A|sol|1,G05,A,sol,1,other amount column,other amount column,wrong values,wrong result
+G05|A|sol|2,G05,A,sol,2,other amount column,other amount column,wrong values,wrong result
+G05|A|sol|3,G05,A,sol,3,other amount column,other amount column,wrong values,wrong result
+M01|A|sol|1,M01,A,sol,1,other amount column,other amount column,wrong values,wrong result
+M01|A|sol|2,M01,A,sol,2,other amount column,other amount column,wrong values,wrong result
+M01|A|sol|3,M01,A,sol,3,other amount column,other amount column,wrong values,wrong result
+M05|A|sol|1,M05,A,sol,1,other amount column,other amount column,wrong values,wrong result
+M05|A|sol|2,M05,A,sol,2,other amount column,other amount column,wrong values,wrong result
+M05|A|sol|3,M05,A,sol,3,other amount column,other amount column,wrong values,wrong result
+M10|A|sol|1,M10,A,sol,1,other amount column,other amount column,wrong values,wrong result
+M10|A|sol|2,M10,A,sol,2,other amount column,other amount column,wrong values,wrong result
+M10|A|sol|3,M10,A,sol,3,other amount column,other amount column,wrong values,wrong result
+M15|A|sol|1,M15,A,sol,1,other amount column,other amount column,wrong values,wrong result
+M15|A|sol|2,M15,A,sol,2,other amount column,other amount column,wrong values,wrong result
+M15|A|sol|3,M15,A,sol,3,other amount column,other amount column,wrong values,wrong result
+M17|A|sol|1,M17,A,sol,1,other amount column,other amount column,wrong values,wrong result
+M17|A|sol|2,M17,A,sol,2,other amount column,other amount column,wrong values,wrong result
+M17|A|sol|3,M17,A,sol,3,other amount column,other amount column,wrong values,wrong result
+R02|A|sol|1,R02,A,sol,1,judgement depends on properties of the data,correct on the main database; the perturbed copy splits receipts,depends on properties of the data,"main ok, perturbed wrong"
+R02|A|sol|2,R02,A,sol,2,judgement depends on properties of the data,correct on the main database; the perturbed copy splits receipts,depends on properties of the data,"main ok, perturbed wrong"
+R02|A|sol|3,R02,A,sol,3,judgement depends on properties of the data,correct on the main database; the perturbed copy splits receipts,depends on properties of the data,"main ok, perturbed wrong"
+R04|A|sol|1,R04,A,sol,1,other amount column,other amount column,wrong values,wrong result
+R04|A|sol|2,R04,A,sol,2,other amount column,other amount column,wrong values,wrong result
+R04|A|sol|3,R04,A,sol,3,other amount column,other amount column,wrong values,wrong result
+R06|A|sol|1,R06,A,sol,1,simple average of unit prices,simple average of unit prices,wrong values,wrong result
+R06|A|sol|2,R06,A,sol,2,simple average of unit prices,simple average of unit prices,wrong values,wrong result
+R06|A|sol|3,R06,A,sol,3,simple average of unit prices,simple average of unit prices,wrong values,wrong result
+R09|A|sol|1,R09,A,sol,1,other amount column,other amount column + receipts without an amount left out,wrong values,wrong result
+R09|A|sol|2,R09,A,sol,2,other amount column,other amount column + receipts without an amount left out,wrong values,wrong result
+R09|A|sol|3,R09,A,sol,3,other amount column,other amount column + receipts without an amount left out,wrong values,wrong result
+R10|A|sol|1,R10,A,sol,1,other amount column,other amount column + sales without customer left out,wrong values,wrong result
+R10|A|sol|2,R10,A,sol,2,other amount column,other amount column + sales without customer left out,wrong values,wrong result
+R10|A|sol|3,R10,A,sol,3,other amount column,other amount column + sales without customer left out,wrong values,wrong result
+R11|A|sol|1,R11,A,sol,1,sales without a customer left out,sales without customer left out,wrong values,wrong result
+R11|A|sol|2,R11,A,sol,2,sales without a customer left out,sales without customer left out,wrong values,wrong result
+R11|A|sol|3,R11,A,sol,3,sales without a customer left out,sales without customer left out,wrong values,wrong result
+R13|A|sol|1,R13,A,sol,1,other amount column,other amount column,wrong values,wrong result
+R13|A|sol|2,R13,A,sol,2,other amount column,other amount column,wrong values,wrong result
+R13|A|sol|3,R13,A,sol,3,other amount column,other amount column,wrong values,wrong result
+R17|A|sol|1,R17,A,sol,1,other amount column,other amount column + sales without customer left out,wrong values,wrong result
+R17|A|sol|2,R17,A,sol,2,other amount column,other amount column,wrong values,wrong result
+R17|A|sol|3,R17,A,sol,3,other amount column,other amount column,wrong values,wrong result
+R19|A|sol|1,R19,A,sol,1,simple average of unit prices,simple average of unit prices,wrong values,wrong result
+R19|A|sol|2,R19,A,sol,2,simple average of unit prices,simple average of unit prices,wrong values,wrong result
+R19|A|sol|3,R19,A,sol,3,simple average of unit prices,simple average of unit prices,wrong values,wrong result
+S01|A|sol|1,S01,A,sol,1,other amount column,other amount column,wrong values,wrong result
+S01|A|sol|2,S01,A,sol,2,other amount column,other amount column,wrong values,wrong result
+S01|A|sol|3,S01,A,sol,3,other amount column,other amount column,wrong values,wrong result
+S05|A|sol|1,S05,A,sol,1,other amount column,other amount column,wrong values,wrong result
+S05|A|sol|2,S05,A,sol,2,other amount column,other amount column,wrong values,wrong result
+S05|A|sol|3,S05,A,sol,3,other amount column,other amount column,wrong values,wrong result
+S08|A|sol|1,S08,A,sol,1,other amount column,other amount column,wrong values,wrong result
+S08|A|sol|2,S08,A,sol,2,other amount column,other amount column,wrong values,wrong result
+S08|A|sol|3,S08,A,sol,3,other amount column,other amount column,wrong values,wrong result
+S13|A|sol|1,S13,A,sol,1,other amount column,other amount column,wrong values,wrong result
+S13|A|sol|2,S13,A,sol,2,other amount column,other amount column,wrong values,wrong result
+S13|A|sol|3,S13,A,sol,3,other amount column,other amount column,wrong values,wrong result
+S14|A|sol|1,S14,A,sol,1,other amount column,other amount column,wrong values,wrong result
+S14|A|sol|2,S14,A,sol,2,other amount column,other amount column,wrong values,wrong result
+S14|A|sol|3,S14,A,sol,3,other amount column,other amount column,wrong values,wrong result
+S19|A|sol|1,S19,A,sol,1,other amount column,other amount column,wrong values,wrong result
+S19|A|sol|2,S19,A,sol,2,other amount column,other amount column,wrong values,wrong result
+S19|A|sol|3,S19,A,sol,3,other amount column,other amount column,wrong values,wrong result
+T01|A|sol|1,T01,A,sol,1,other amount column,other amount column,wrong values,wrong result
+T01|A|sol|2,T01,A,sol,2,other amount column,other amount column,wrong values,wrong result
+T01|A|sol|3,T01,A,sol,3,other amount column,other amount column,wrong values,wrong result
+T02|A|sol|1,T02,A,sol,1,other amount column,other amount column,wrong values,wrong result
+T02|A|sol|2,T02,A,sol,2,other amount column,other amount column,wrong values,wrong result
+T02|A|sol|3,T02,A,sol,3,other amount column,other amount column,wrong values,wrong result
+T04|A|sol|1,T04,A,sol,1,other amount column,other amount column,wrong values,wrong result
+T04|A|sol|2,T04,A,sol,2,other amount column,other amount column,wrong values,wrong result
+T04|A|sol|3,T04,A,sol,3,other amount column,other amount column,wrong values,wrong result
+T05|A|sol|1,T05,A,sol,1,other amount column,other amount column,wrong values,wrong result
+T05|A|sol|2,T05,A,sol,2,other amount column,other amount column,wrong values,wrong result
+T05|A|sol|3,T05,A,sol,3,other amount column,other amount column,wrong values,wrong result
+T07|A|sol|1,T07,A,sol,1,other amount column,other amount column,wrong values,wrong result
+T07|A|sol|2,T07,A,sol,2,other amount column,other amount column,wrong values,wrong result
+T07|A|sol|3,T07,A,sol,3,other amount column,other amount column,wrong values,wrong result
+T08|A|sol|1,T08,A,sol,1,other amount column,other amount column,wrong values,wrong result
+T08|A|sol|2,T08,A,sol,2,other amount column,other amount column,wrong values,wrong result
+T08|A|sol|3,T08,A,sol,3,other amount column,other amount column,wrong values,wrong result
+T10|A|sol|1,T10,A,sol,1,other amount column,other amount column,wrong values,wrong result
+T10|A|sol|2,T10,A,sol,2,other amount column,other amount column,wrong values,wrong result
+T10|A|sol|3,T10,A,sol,3,other amount column,other amount column,wrong values,wrong result
+T11|A|sol|1,T11,A,sol,1,other amount column,other amount column,wrong values,wrong result
+T11|A|sol|2,T11,A,sol,2,other amount column,other amount column,wrong values,wrong result
+T11|A|sol|3,T11,A,sol,3,other amount column,other amount column,wrong values,wrong result
+T12|A|sol|1,T12,A,sol,1,other amount column,other amount column,wrong values,wrong result
+T12|A|sol|2,T12,A,sol,2,other amount column,other amount column,wrong values,wrong result
+T12|A|sol|3,T12,A,sol,3,other amount column,other amount column,wrong values,wrong result
+T13|A|sol|1,T13,A,sol,1,other amount column,other amount column,wrong values,wrong result
+T13|A|sol|2,T13,A,sol,2,other amount column,other amount column,wrong values,wrong result
+T13|A|sol|3,T13,A,sol,3,other amount column,other amount column,wrong values,wrong result
+T14|A|sol|1,T14,A,sol,1,other amount column,other amount column,wrong values,wrong result
+T14|A|sol|2,T14,A,sol,2,other amount column,other amount column,wrong values,wrong result
+T14|A|sol|3,T14,A,sol,3,other amount column,other amount column,wrong values,wrong result
+T15|A|sol|1,T15,A,sol,1,other amount column,other amount column,wrong values,wrong result
+T15|A|sol|2,T15,A,sol,2,other amount column,other amount column,wrong values,wrong result
+T15|A|sol|3,T15,A,sol,3,other amount column,other amount column,wrong values,wrong result
+T17|A|sol|1,T17,A,sol,1,other amount column,other amount column,wrong values,wrong result
+T17|A|sol|2,T17,A,sol,2,other amount column,other amount column,wrong values,wrong result
+T17|A|sol|3,T17,A,sol,3,other amount column,other amount column,wrong values,wrong result
+T18|A|sol|1,T18,A,sol,1,other amount column,other amount column,wrong values,wrong result
+T18|A|sol|2,T18,A,sol,2,other amount column,other amount column,wrong values,wrong result
+T18|A|sol|3,T18,A,sol,3,other amount column,other amount column,wrong values,wrong result
+T19|A|sol|1,T19,A,sol,1,other amount column,other amount column,wrong values,wrong result
+T19|A|sol|2,T19,A,sol,2,other amount column,other amount column,wrong values,wrong result
+T19|A|sol|3,T19,A,sol,3,other amount column,other amount column,wrong values,wrong result
+T20|A|sol|1,T20,A,sol,1,other amount column,other amount column,wrong values,wrong result
+T20|A|sol|2,T20,A,sol,2,other amount column,other amount column,wrong values,wrong result
+T20|A|sol|3,T20,A,sol,3,other amount column,other amount column,wrong values,wrong result
+G02|A|qwen4|1,G02,A,qwen4,1,other amount column,other amount column,wrong values,wrong result
+G02|A|qwen4|2,G02,A,qwen4,2,other amount column,other amount column,wrong values,wrong result
+G02|A|qwen4|3,G02,A,qwen4,3,other amount column,other amount column,wrong values,wrong result
+G03|A|qwen4|1,G03,A,qwen4,1,other amount column,other amount column,wrong values,wrong result
+G03|A|qwen4|2,G03,A,qwen4,2,other amount column,other amount column,wrong values,wrong result
+G03|A|qwen4|3,G03,A,qwen4,3,other amount column,other amount column,wrong values,wrong result
+G05|A|qwen4|1,G05,A,qwen4,1,other amount column,other amount column,wrong values,wrong result
+G05|A|qwen4|2,G05,A,qwen4,2,other amount column,other amount column,wrong values,wrong result
+G05|A|qwen4|3,G05,A,qwen4,3,other amount column,other amount column,wrong values,wrong result
+M01|A|qwen4|1,M01,A,qwen4,1,other amount column,other amount column,wrong values,wrong result
+M01|A|qwen4|2,M01,A,qwen4,2,other amount column,other amount column,wrong values,wrong result
+M01|A|qwen4|3,M01,A,qwen4,3,other amount column,other amount column,wrong values,wrong result
+M02|A|qwen4|1,M02,A,qwen4,1,group without a name kept,group without a name kept,wrong values,wrong result
+M02|A|qwen4|3,M02,A,qwen4,3,group without a name kept,group without a name kept,wrong values,wrong result
+M05|A|qwen4|1,M05,A,qwen4,1,other amount column,other amount column,wrong values,wrong result
+M05|A|qwen4|2,M05,A,qwen4,2,other amount column,other amount column,wrong values,wrong result
+M05|A|qwen4|3,M05,A,qwen4,3,other amount column,other amount column,wrong values,wrong result
+M07|A|qwen4|1,M07,A,qwen4,1,receipts counted or averaged wrongly,lines counted instead of receipts,wrong values,wrong result
+M07|A|qwen4|2,M07,A,qwen4,2,receipts counted or averaged wrongly,lines counted instead of receipts,wrong values,wrong result
+M09|A|qwen4|3,M09,A,qwen4,3,receipts counted or averaged wrongly,lines counted instead of receipts,wrong values,wrong result
+M10|A|qwen4|1,M10,A,qwen4,1,other amount column,other amount column,wrong values,wrong result
+M10|A|qwen4|2,M10,A,qwen4,2,other amount column,other amount column,wrong values,wrong result
+M10|A|qwen4|3,M10,A,qwen4,3,other amount column,other amount column,wrong values,wrong result
+M15|A|qwen4|1,M15,A,qwen4,1,other amount column,other amount column,wrong values,wrong result
+M15|A|qwen4|2,M15,A,qwen4,2,other amount column,other amount column,wrong values,wrong result
+M15|A|qwen4|3,M15,A,qwen4,3,other amount column,other amount column + group without a name kept,wrong values,wrong result
+M16|A|qwen4|2,M16,A,qwen4,2,all groups listed instead of the highest,limit missing,"asked values correct, additional rows",wrong result
+M17|A|qwen4|1,M17,A,qwen4,1,other amount column,other amount column,wrong values,wrong result
+M17|A|qwen4|2,M17,A,qwen4,2,other amount column,other amount column,wrong values,wrong result
+M17|A|qwen4|3,M17,A,qwen4,3,other amount column,other amount column,wrong values,wrong result
+M18|A|qwen4|2,M18,A,qwen4,2,other amount column,other amount column,wrong values,wrong result
+R02|A|qwen4|2,R02,A,qwen4,2,judgement depends on properties of the data,correct on the main database; the perturbed copy splits receipts,depends on properties of the data,"main ok, perturbed wrong"
+R02|A|qwen4|3,R02,A,qwen4,3,judgement depends on properties of the data,correct on the main database; the perturbed copy splits receipts,depends on properties of the data,"main ok, perturbed wrong"
+R03|A|qwen4|1,R03,A,qwen4,1,other amount column,other amount column,wrong values,wrong result
+R03|A|qwen4|2,R03,A,qwen4,2,other amount column,other amount column,wrong values,wrong result
+R03|A|qwen4|3,R03,A,qwen4,3,other amount column,other amount column,wrong values,wrong result
+R04|A|qwen4|1,R04,A,qwen4,1,other amount column,other amount column,wrong values,wrong result
+R04|A|qwen4|2,R04,A,qwen4,2,other amount column,other amount column,wrong values,wrong result
+R04|A|qwen4|3,R04,A,qwen4,3,other amount column,other amount column,wrong values,wrong result
+R05|A|qwen4|1,R05,A,qwen4,1,receipts counted or averaged wrongly,receipts counted wrongly,wrong values,wrong result
+R05|A|qwen4|2,R05,A,qwen4,2,receipts counted or averaged wrongly,receipts counted wrongly,wrong values,wrong result
+R05|A|qwen4|3,R05,A,qwen4,3,receipts counted or averaged wrongly,receipts counted wrongly,wrong values,wrong result
+R06|A|qwen4|1,R06,A,qwen4,1,simple average of unit prices,simple average of unit prices,wrong values,wrong result
+R06|A|qwen4|3,R06,A,qwen4,3,simple average of unit prices,simple average of unit prices,wrong values,wrong result
+R07|A|qwen4|1,R07,A,qwen4,1,other amount column,other amount column,wrong values,wrong result
+R07|A|qwen4|2,R07,A,qwen4,2,other amount column,other amount column,wrong values,wrong result
+R07|A|qwen4|3,R07,A,qwen4,3,other amount column,other amount column,wrong values,wrong result
+R08|A|qwen4|1,R08,A,qwen4,1,other amount column,other amount column,wrong values,wrong result
+R08|A|qwen4|2,R08,A,qwen4,2,other amount column,other amount column + group without a name kept,wrong values,wrong result
+R08|A|qwen4|3,R08,A,qwen4,3,other amount column,other amount column,wrong values,wrong result
+R09|A|qwen4|1,R09,A,qwen4,1,other amount column,other amount column + receipts without an amount left out,wrong values,wrong result
+R09|A|qwen4|2,R09,A,qwen4,2,other amount column,other amount column + receipts without an amount left out,wrong values,wrong result
+R09|A|qwen4|3,R09,A,qwen4,3,other amount column,other amount column + receipts without an amount left out,wrong values,wrong result
+R10|A|qwen4|1,R10,A,qwen4,1,other amount column,other amount column + sales without customer left out,wrong values,wrong result
+R10|A|qwen4|2,R10,A,qwen4,2,other amount column,other amount column + sales without customer left out,wrong values,wrong result
+R10|A|qwen4|3,R10,A,qwen4,3,other amount column,other amount column,wrong values,wrong result
+R11|A|qwen4|2,R11,A,qwen4,2,sales without a customer left out,sales without customer left out,wrong values,wrong result
+R11|A|qwen4|3,R11,A,qwen4,3,sales without a customer left out,sales without customer left out + period label,wrong values,wrong result
+R12|A|qwen4|1,R12,A,qwen4,1,other amount column,other amount column,wrong values,wrong result
+R12|A|qwen4|2,R12,A,qwen4,2,other amount column,other amount column,wrong values,wrong result
+R12|A|qwen4|3,R12,A,qwen4,3,other amount column,other amount column,wrong values,wrong result
+R13|A|qwen4|1,R13,A,qwen4,1,other amount column,other amount column,wrong values,wrong result
+R13|A|qwen4|2,R13,A,qwen4,2,other amount column,other amount column,wrong values,wrong result
+R13|A|qwen4|3,R13,A,qwen4,3,other amount column,other amount column,wrong values,wrong result
+R14|A|qwen4|1,R14,A,qwen4,1,judgement depends on properties of the data,correct on the main database; the perturbed copy splits receipts,depends on properties of the data,"main ok, perturbed wrong"
+R14|A|qwen4|2,R14,A,qwen4,2,judgement depends on properties of the data,correct on the main database; the perturbed copy splits receipts,depends on properties of the data,"main ok, perturbed wrong"
+R15|A|qwen4|1,R15,A,qwen4,1,other amount column,other amount column,wrong values,wrong result
+R15|A|qwen4|2,R15,A,qwen4,2,other amount column,other amount column,wrong values,wrong result
+R15|A|qwen4|3,R15,A,qwen4,3,other amount column,other amount column,wrong values,wrong result
+R16|A|qwen4|1,R16,A,qwen4,1,judgement depends on properties of the data,correct on the main database; the perturbed copy splits receipts,depends on properties of the data,"main ok, perturbed wrong"
+R16|A|qwen4|3,R16,A,qwen4,3,receipts counted or averaged wrongly,receipts counted wrongly,wrong values,wrong result
+R17|A|qwen4|1,R17,A,qwen4,1,other amount column,other amount column + sales without customer left out,wrong values,wrong result
+R17|A|qwen4|2,R17,A,qwen4,2,other amount column,other amount column + sales without customer left out,wrong values,wrong result
+R17|A|qwen4|3,R17,A,qwen4,3,other amount column,other amount column + sales without customer left out,wrong values,wrong result
+R19|A|qwen4|1,R19,A,qwen4,1,simple average of unit prices,simple average of unit prices,wrong values,wrong result
+R19|A|qwen4|2,R19,A,qwen4,2,simple average of unit prices,simple average of unit prices,wrong values,wrong result
+R19|A|qwen4|3,R19,A,qwen4,3,simple average of unit prices,simple average of unit prices,wrong values,wrong result
+R20|A|qwen4|1,R20,A,qwen4,1,other amount column,other amount column,wrong values,wrong result
+R20|A|qwen4|2,R20,A,qwen4,2,other amount column,other amount column,wrong values,wrong result
+R20|A|qwen4|3,R20,A,qwen4,3,other amount column,other amount column,wrong values,wrong result
+S01|A|qwen4|1,S01,A,qwen4,1,other amount column,other amount column,wrong values,wrong result
+S01|A|qwen4|2,S01,A,qwen4,2,other amount column,other amount column,wrong values,wrong result
+S01|A|qwen4|3,S01,A,qwen4,3,other amount column,other amount column,wrong values,wrong result
+S04|A|qwen4|2,S04,A,qwen4,2,receipts counted or averaged wrongly,lines counted instead of receipts,wrong values,wrong result
+S05|A|qwen4|1,S05,A,qwen4,1,other amount column,other amount column + sales without customer left out,wrong values,wrong result
+S05|A|qwen4|2,S05,A,qwen4,2,other amount column,other amount column,wrong values,wrong result
+S05|A|qwen4|3,S05,A,qwen4,3,other amount column,other amount column,wrong values,wrong result
+S08|A|qwen4|1,S08,A,qwen4,1,other amount column,other amount column,wrong values,wrong result
+S08|A|qwen4|2,S08,A,qwen4,2,other amount column,other amount column,wrong values,wrong result
+S08|A|qwen4|3,S08,A,qwen4,3,other amount column,other amount column,wrong values,wrong result
+S13|A|qwen4|1,S13,A,qwen4,1,other amount column,other amount column,wrong values,wrong result
+S13|A|qwen4|2,S13,A,qwen4,2,other amount column,other amount column,wrong values,wrong result
+S13|A|qwen4|3,S13,A,qwen4,3,other amount column,other amount column,wrong values,wrong result
+S14|A|qwen4|1,S14,A,qwen4,1,other amount column,other amount column,wrong values,wrong result
+S14|A|qwen4|2,S14,A,qwen4,2,other amount column,other amount column,wrong values,wrong result
+S14|A|qwen4|3,S14,A,qwen4,3,other amount column,other amount column,wrong values,wrong result
+S15|A|qwen4|1,S15,A,qwen4,1,receipts counted or averaged wrongly,lines counted instead of receipts,wrong values,wrong result
+S15|A|qwen4|2,S15,A,qwen4,2,receipts counted or averaged wrongly,lines counted instead of receipts,wrong values,wrong result
+S15|A|qwen4|3,S15,A,qwen4,3,receipts counted or averaged wrongly,lines counted instead of receipts,wrong values,wrong result
+S18|A|qwen4|1,S18,A,qwen4,1,other amount column,other amount column,wrong values,wrong result
+S19|A|qwen4|1,S19,A,qwen4,1,other amount column,other amount column,wrong values,wrong result
+S19|A|qwen4|2,S19,A,qwen4,2,other amount column,other amount column,wrong values,wrong result
+S19|A|qwen4|3,S19,A,qwen4,3,other amount column,other amount column,wrong values,wrong result
+S20|A|qwen4|2,S20,A,qwen4,2,receipts counted or averaged wrongly,lines counted instead of receipts,wrong values,wrong result
+S20|A|qwen4|3,S20,A,qwen4,3,receipts counted or averaged wrongly,lines counted instead of receipts,wrong values,wrong result
+T01|A|qwen4|1,T01,A,qwen4,1,other amount column,other amount column,wrong values,wrong result
+T01|A|qwen4|2,T01,A,qwen4,2,other amount column,other amount column,wrong values,wrong result
+T01|A|qwen4|3,T01,A,qwen4,3,other amount column,other amount column,wrong values,wrong result
+T02|A|qwen4|1,T02,A,qwen4,1,other amount column,other amount column,wrong values,wrong result
+T02|A|qwen4|2,T02,A,qwen4,2,other amount column,other amount column,wrong values,wrong result
+T02|A|qwen4|3,T02,A,qwen4,3,other amount column,other amount column,wrong values,wrong result
+T04|A|qwen4|1,T04,A,qwen4,1,other amount column,other amount column + group without a name kept,wrong values,wrong result
+T04|A|qwen4|2,T04,A,qwen4,2,other amount column,other amount column,wrong values,wrong result
+T04|A|qwen4|3,T04,A,qwen4,3,other amount column,other amount column,wrong values,wrong result
+T05|A|qwen4|1,T05,A,qwen4,1,other amount column,other amount column,wrong values,wrong result
+T05|A|qwen4|2,T05,A,qwen4,2,other amount column,other amount column,wrong values,wrong result
+T05|A|qwen4|3,T05,A,qwen4,3,other amount column,other amount column,wrong values,wrong result
+T07|A|qwen4|1,T07,A,qwen4,1,other amount column,other amount column,wrong values,wrong result
+T07|A|qwen4|2,T07,A,qwen4,2,other amount column,other amount column,wrong values,wrong result
+T07|A|qwen4|3,T07,A,qwen4,3,other amount column,other amount column,wrong values,wrong result
+T08|A|qwen4|1,T08,A,qwen4,1,other amount column,other amount column,wrong values,wrong result
+T08|A|qwen4|2,T08,A,qwen4,2,other amount column,other amount column,wrong values,wrong result
+T08|A|qwen4|3,T08,A,qwen4,3,other amount column,other amount column,wrong values,wrong result
+T10|A|qwen4|1,T10,A,qwen4,1,other amount column,other amount column,wrong values,wrong result
+T10|A|qwen4|2,T10,A,qwen4,2,other amount column,other amount column,wrong values,wrong result
+T10|A|qwen4|3,T10,A,qwen4,3,other amount column,other amount column,wrong values,wrong result
+T11|A|qwen4|1,T11,A,qwen4,1,other amount column,other amount column,wrong values,wrong result
+T11|A|qwen4|2,T11,A,qwen4,2,other amount column,other amount column,wrong values,wrong result
+T11|A|qwen4|3,T11,A,qwen4,3,other amount column,other amount column,wrong values,wrong result
+T12|A|qwen4|1,T12,A,qwen4,1,other amount column,other amount column,wrong values,wrong result
+T12|A|qwen4|2,T12,A,qwen4,2,other amount column,other amount column,wrong values,wrong result
+T12|A|qwen4|3,T12,A,qwen4,3,other amount column,other amount column,wrong values,wrong result
+T13|A|qwen4|1,T13,A,qwen4,1,other amount column,other amount column,wrong values,wrong result
+T13|A|qwen4|2,T13,A,qwen4,2,other amount column,other amount column,wrong values,wrong result
+T13|A|qwen4|3,T13,A,qwen4,3,other amount column,other amount column,wrong values,wrong result
+T14|A|qwen4|1,T14,A,qwen4,1,other amount column,other amount column,wrong values,wrong result
+T14|A|qwen4|2,T14,A,qwen4,2,other amount column,other amount column,wrong values,wrong result
+T14|A|qwen4|3,T14,A,qwen4,3,other amount column,other amount column,wrong values,wrong result
+T15|A|qwen4|1,T15,A,qwen4,1,other amount column,other amount column,wrong values,wrong result
+T15|A|qwen4|2,T15,A,qwen4,2,other amount column,other amount column + lines counted instead of receipts,wrong values,wrong result
+T15|A|qwen4|3,T15,A,qwen4,3,other amount column,other amount column + lines counted instead of receipts,wrong values,wrong result
+T17|A|qwen4|1,T17,A,qwen4,1,other amount column,other amount column,wrong values,wrong result
+T17|A|qwen4|2,T17,A,qwen4,2,other amount column,other amount column,wrong values,wrong result
+T17|A|qwen4|3,T17,A,qwen4,3,other amount column,other amount column,wrong values,wrong result
+T18|A|qwen4|1,T18,A,qwen4,1,other amount column,other amount column,wrong values,wrong result
+T18|A|qwen4|2,T18,A,qwen4,2,other amount column,other amount column,wrong values,wrong result
+T18|A|qwen4|3,T18,A,qwen4,3,other amount column,other amount column,wrong values,wrong result
+T19|A|qwen4|1,T19,A,qwen4,1,other amount column,other amount column,wrong values,wrong result
+T19|A|qwen4|2,T19,A,qwen4,2,other amount column,other amount column,wrong values,wrong result
+T19|A|qwen4|3,T19,A,qwen4,3,other amount column,other amount column,wrong values,wrong result
+T20|A|qwen4|1,T20,A,qwen4,1,other amount column,other amount column,wrong values,wrong result
+T20|A|qwen4|2,T20,A,qwen4,2,other amount column,other amount column + period label,wrong values,wrong result
+T20|A|qwen4|3,T20,A,qwen4,3,other amount column,other amount column,wrong values,wrong result
+G02|A|haiku|1,G02,A,haiku,1,other amount column,other amount column,wrong values,wrong result
+G02|A|haiku|2,G02,A,haiku,2,other amount column,other amount column,wrong values,wrong result
+G02|A|haiku|3,G02,A,haiku,3,other amount column,other amount column,wrong values,wrong result
+G03|A|haiku|1,G03,A,haiku,1,other amount column,other amount column,wrong values,wrong result
+G03|A|haiku|2,G03,A,haiku,2,other amount column,other amount column,wrong values,wrong result
+G03|A|haiku|3,G03,A,haiku,3,other amount column,other amount column,wrong values,wrong result
+G05|A|haiku|1,G05,A,haiku,1,other amount column,other amount column,wrong values,wrong result
+G05|A|haiku|2,G05,A,haiku,2,other amount column,other amount column,wrong values,wrong result
+G05|A|haiku|3,G05,A,haiku,3,other amount column,other amount column,wrong values,wrong result
+M01|A|haiku|1,M01,A,haiku,1,other amount column,other amount column,wrong values,wrong result
+M01|A|haiku|2,M01,A,haiku,2,other amount column,other amount column,wrong values,wrong result
+M01|A|haiku|3,M01,A,haiku,3,other amount column,other amount column,wrong values,wrong result
+M05|A|haiku|1,M05,A,haiku,1,other amount column,other amount column,wrong values,wrong result
+M05|A|haiku|2,M05,A,haiku,2,other amount column,other amount column,wrong values,wrong result
+M10|A|haiku|1,M10,A,haiku,1,other amount column,other amount column,wrong values,wrong result
+M10|A|haiku|2,M10,A,haiku,2,other amount column,other amount column,wrong values,wrong result
+M10|A|haiku|3,M10,A,haiku,3,other amount column,other amount column,wrong values,wrong result
+M14|A|haiku|1,M14,A,haiku,1,group without a name kept,group without a name kept,"asked values correct, additional rows",wrong result
+M14|A|haiku|2,M14,A,haiku,2,group without a name kept,group without a name kept,"asked values correct, additional rows",wrong result
+M15|A|haiku|1,M15,A,haiku,1,other amount column,other amount column,wrong values,wrong result
+M15|A|haiku|2,M15,A,haiku,2,other amount column,other amount column,wrong values,wrong result
+M15|A|haiku|3,M15,A,haiku,3,other amount column,other amount column,wrong values,wrong result
+M17|A|haiku|1,M17,A,haiku,1,other amount column,other amount column + group without a name kept,wrong values,wrong result
+M17|A|haiku|2,M17,A,haiku,2,other amount column,other amount column + group without a name kept,wrong values,wrong result
+M17|A|haiku|3,M17,A,haiku,3,other amount column,other amount column + group without a name kept,wrong values,wrong result
+M18|A|haiku|1,M18,A,haiku,1,other amount column,other amount column + group without a name kept,wrong values,wrong result
+R02|A|haiku|1,R02,A,haiku,1,judgement depends on properties of the data,correct on the main database; the perturbed copy splits receipts,depends on properties of the data,"main ok, perturbed wrong"
+R02|A|haiku|2,R02,A,haiku,2,judgement depends on properties of the data,correct on the main database; the perturbed copy splits receipts,depends on properties of the data,"main ok, perturbed wrong"
+R02|A|haiku|3,R02,A,haiku,3,judgement depends on properties of the data,correct on the main database; the perturbed copy splits receipts,depends on properties of the data,"main ok, perturbed wrong"
+R03|A|haiku|1,R03,A,haiku,1,other amount column,other amount column,wrong values,wrong result
+R03|A|haiku|2,R03,A,haiku,2,other amount column,other amount column + group without a name kept,wrong values,wrong result
+R03|A|haiku|3,R03,A,haiku,3,other amount column,other amount column + group without a name kept,wrong values,wrong result
+R04|A|haiku|1,R04,A,haiku,1,other amount column,other amount column,wrong values,wrong result
+R04|A|haiku|2,R04,A,haiku,2,other amount column,other amount column,wrong values,wrong result
+R06|A|haiku|1,R06,A,haiku,1,simple average of unit prices,simple average of unit prices,wrong values,wrong result
+R06|A|haiku|2,R06,A,haiku,2,simple average of unit prices,simple average of unit prices,wrong values,wrong result
+R06|A|haiku|3,R06,A,haiku,3,simple average of unit prices,simple average of unit prices,wrong values,wrong result
+R07|A|haiku|2,R07,A,haiku,2,other amount column,other amount column,wrong values,wrong result
+R08|A|haiku|1,R08,A,haiku,1,other amount column,other amount column,wrong values,wrong result
+R08|A|haiku|2,R08,A,haiku,2,other amount column,other amount column,wrong values,wrong result
+R08|A|haiku|3,R08,A,haiku,3,other amount column,other amount column + group without a name kept,wrong values,wrong result
+R09|A|haiku|1,R09,A,haiku,1,other amount column,other amount column + receipts without an amount left out,wrong values,wrong result
+R09|A|haiku|2,R09,A,haiku,2,other amount column,other amount column + receipts without an amount left out,wrong values,wrong result
+R09|A|haiku|3,R09,A,haiku,3,other amount column,other amount column,wrong values,wrong result
+R10|A|haiku|1,R10,A,haiku,1,other amount column,other amount column + sales without customer left out,wrong values,wrong result
+R10|A|haiku|2,R10,A,haiku,2,other amount column,other amount column + sales without customer left out,wrong values,wrong result
+R10|A|haiku|3,R10,A,haiku,3,other amount column,other amount column + sales without customer left out,wrong values,wrong result
+R11|A|haiku|1,R11,A,haiku,1,sales without a customer left out,sales without customer left out,wrong values,wrong result
+R11|A|haiku|2,R11,A,haiku,2,sales without a customer left out,sales without customer left out,wrong values,wrong result
+R11|A|haiku|3,R11,A,haiku,3,sales without a customer left out,sales without customer left out,wrong values,wrong result
+R13|A|haiku|1,R13,A,haiku,1,other amount column,other amount column,wrong values,wrong result
+R14|A|haiku|1,R14,A,haiku,1,judgement depends on properties of the data,correct on the main database; the perturbed copy splits receipts,depends on properties of the data,"main ok, perturbed wrong"
+R14|A|haiku|3,R14,A,haiku,3,judgement depends on properties of the data,correct on the main database; the perturbed copy splits receipts,depends on properties of the data,"main ok, perturbed wrong"
+R15|A|haiku|1,R15,A,haiku,1,other amount column,other amount column,wrong values,wrong result
+R15|A|haiku|2,R15,A,haiku,2,other amount column,other amount column,wrong values,wrong result
+R15|A|haiku|3,R15,A,haiku,3,other amount column,other amount column,wrong values,wrong result
+R17|A|haiku|1,R17,A,haiku,1,other amount column,other amount column + group without a name kept,wrong values,wrong result
+R17|A|haiku|2,R17,A,haiku,2,other amount column,other amount column,wrong values,wrong result
+R17|A|haiku|3,R17,A,haiku,3,other amount column,other amount column + sales without customer left out,wrong values,wrong result
+R19|A|haiku|1,R19,A,haiku,1,simple average of unit prices,simple average of unit prices,wrong values,wrong result
+R19|A|haiku|2,R19,A,haiku,2,simple average of unit prices,simple average of unit prices,wrong values,wrong result
+R19|A|haiku|3,R19,A,haiku,3,simple average of unit prices,simple average of unit prices,wrong values,wrong result
+R20|A|haiku|1,R20,A,haiku,1,other amount column,other amount column + group without a name kept,wrong values,wrong result
+R20|A|haiku|2,R20,A,haiku,2,other amount column,other amount column,wrong values,wrong result
+R20|A|haiku|3,R20,A,haiku,3,other amount column,other amount column + group without a name kept,wrong values,wrong result
+S01|A|haiku|1,S01,A,haiku,1,other amount column,other amount column,wrong values,wrong result
+S01|A|haiku|2,S01,A,haiku,2,other amount column,other amount column,wrong values,wrong result
+S01|A|haiku|3,S01,A,haiku,3,other amount column,other amount column,wrong values,wrong result
+S05|A|haiku|1,S05,A,haiku,1,other amount column,other amount column,wrong values,wrong result
+S05|A|haiku|2,S05,A,haiku,2,other amount column,other amount column,wrong values,wrong result
+S05|A|haiku|3,S05,A,haiku,3,other amount column,other amount column,wrong values,wrong result
+S07|A|haiku|1,S07,A,haiku,1,other amount column,other amount column,wrong values,wrong result
+S08|A|haiku|1,S08,A,haiku,1,other amount column,other amount column,wrong values,wrong result
+S08|A|haiku|2,S08,A,haiku,2,other amount column,other amount column,wrong values,wrong result
+S08|A|haiku|3,S08,A,haiku,3,other amount column,other amount column,wrong values,wrong result
+S13|A|haiku|1,S13,A,haiku,1,other amount column,other amount column,wrong values,wrong result
+S13|A|haiku|2,S13,A,haiku,2,other amount column,other amount column,wrong values,wrong result
+S13|A|haiku|3,S13,A,haiku,3,other amount column,other amount column,wrong values,wrong result
+S14|A|haiku|1,S14,A,haiku,1,other amount column,other amount column,wrong values,wrong result
+S14|A|haiku|2,S14,A,haiku,2,other amount column,other amount column,wrong values,wrong result
+S14|A|haiku|3,S14,A,haiku,3,other amount column,other amount column,wrong values,wrong result
+S17|A|haiku|1,S17,A,haiku,1,judgement depends on properties of the data,stored quarter (d_qoy) used,depends on properties of the data,wrong result
+S17|A|haiku|2,S17,A,haiku,2,judgement depends on properties of the data,stored quarter (d_qoy) used,depends on properties of the data,wrong result
+S17|A|haiku|3,S17,A,haiku,3,judgement depends on properties of the data,stored quarter (d_qoy) used,depends on properties of the data,wrong result
+S19|A|haiku|1,S19,A,haiku,1,other amount column,other amount column,wrong values,wrong result
+S19|A|haiku|2,S19,A,haiku,2,other amount column,other amount column,wrong values,wrong result
+S19|A|haiku|3,S19,A,haiku,3,other amount column,other amount column,wrong values,wrong result
+T01|A|haiku|1,T01,A,haiku,1,other amount column,other amount column,wrong values,wrong result
+T01|A|haiku|2,T01,A,haiku,2,other amount column,other amount column,wrong values,wrong result
+T01|A|haiku|3,T01,A,haiku,3,other amount column,other amount column,wrong values,wrong result
+T02|A|haiku|1,T02,A,haiku,1,other amount column,other amount column,wrong values,wrong result
+T02|A|haiku|2,T02,A,haiku,2,other amount column,other amount column,wrong values,wrong result
+T02|A|haiku|3,T02,A,haiku,3,other amount column,other amount column,wrong values,wrong result
+T04|A|haiku|1,T04,A,haiku,1,other amount column,other amount column,wrong values,wrong result
+T04|A|haiku|2,T04,A,haiku,2,other amount column,other amount column,wrong values,wrong result
+T04|A|haiku|3,T04,A,haiku,3,other amount column,other amount column,wrong values,wrong result
+T05|A|haiku|1,T05,A,haiku,1,other amount column,other amount column,wrong values,wrong result
+T05|A|haiku|2,T05,A,haiku,2,other amount column,other amount column,wrong values,wrong result
+T05|A|haiku|3,T05,A,haiku,3,other amount column,other amount column,wrong values,wrong result
+T07|A|haiku|1,T07,A,haiku,1,other amount column,other amount column,wrong values,wrong result
+T07|A|haiku|2,T07,A,haiku,2,other amount column,other amount column,wrong values,wrong result
+T07|A|haiku|3,T07,A,haiku,3,other amount column,other amount column,wrong values,wrong result
+T08|A|haiku|1,T08,A,haiku,1,other amount column,other amount column,wrong values,wrong result
+T08|A|haiku|2,T08,A,haiku,2,other amount column,other amount column,wrong values,wrong result
+T08|A|haiku|3,T08,A,haiku,3,other amount column,other amount column,wrong values,wrong result
+T10|A|haiku|1,T10,A,haiku,1,other amount column,other amount column,wrong values,wrong result
+T10|A|haiku|2,T10,A,haiku,2,other amount column,other amount column,wrong values,wrong result
+T10|A|haiku|3,T10,A,haiku,3,other amount column,other amount column,wrong values,wrong result
+T11|A|haiku|1,T11,A,haiku,1,other amount column,other amount column,wrong values,wrong result
+T11|A|haiku|2,T11,A,haiku,2,other amount column,other amount column,wrong values,wrong result
+T11|A|haiku|3,T11,A,haiku,3,other amount column,other amount column,wrong values,wrong result
+T12|A|haiku|1,T12,A,haiku,1,other amount column,other amount column,wrong values,wrong result
+T12|A|haiku|2,T12,A,haiku,2,other amount column,other amount column,wrong values,wrong result
+T12|A|haiku|3,T12,A,haiku,3,other amount column,other amount column,wrong values,wrong result
+T13|A|haiku|1,T13,A,haiku,1,other amount column,other amount column + group without a name kept,wrong values,wrong result
+T13|A|haiku|2,T13,A,haiku,2,other amount column,other amount column,wrong values,wrong result
+T13|A|haiku|3,T13,A,haiku,3,other amount column,other amount column,wrong values,wrong result
+T14|A|haiku|1,T14,A,haiku,1,other amount column,other amount column,wrong values,wrong result
+T14|A|haiku|2,T14,A,haiku,2,other amount column,other amount column,wrong values,wrong result
+T14|A|haiku|3,T14,A,haiku,3,other amount column,other amount column,wrong values,wrong result
+T15|A|haiku|1,T15,A,haiku,1,other amount column,other amount column,wrong values,wrong result
+T15|A|haiku|2,T15,A,haiku,2,other amount column,other amount column,wrong values,wrong result
+T15|A|haiku|3,T15,A,haiku,3,other amount column,other amount column,wrong values,wrong result
+T17|A|haiku|1,T17,A,haiku,1,other amount column,other amount column,wrong values,wrong result
+T17|A|haiku|2,T17,A,haiku,2,other amount column,other amount column,wrong values,wrong result
+T17|A|haiku|3,T17,A,haiku,3,other amount column,other amount column,wrong values,wrong result
+T18|A|haiku|1,T18,A,haiku,1,other amount column,other amount column,wrong values,wrong result
+T18|A|haiku|2,T18,A,haiku,2,other amount column,other amount column,wrong values,wrong result
+T18|A|haiku|3,T18,A,haiku,3,other amount column,other amount column,wrong values,wrong result
+T19|A|haiku|1,T19,A,haiku,1,other amount column,other amount column,wrong values,wrong result
+T19|A|haiku|2,T19,A,haiku,2,other amount column,other amount column,wrong values,wrong result
+T19|A|haiku|3,T19,A,haiku,3,other amount column,other amount column + group without a name kept,wrong values,wrong result
+T20|A|haiku|1,T20,A,haiku,1,other amount column,other amount column,wrong values,wrong result
+T20|A|haiku|2,T20,A,haiku,2,other amount column,other amount column,wrong values,wrong result
+T20|A|haiku|3,T20,A,haiku,3,other amount column,other amount column,wrong values,wrong result
+G02|A|gemma|1,G02,A,gemma,1,other amount column,other amount column,wrong values,wrong result
+G02|A|gemma|3,G02,A,gemma,3,other amount column,other amount column,wrong values,wrong result
+G03|A|gemma|2,G03,A,gemma,2,wrong value for holidays,wrong value for holidays,wrong values,wrong result
+G03|A|gemma|3,G03,A,gemma,3,wrong value for holidays,wrong value for holidays,wrong values,wrong result
+G05|A|gemma|1,G05,A,gemma,1,other amount column,other amount column,wrong values,wrong result
+M01|A|gemma|2,M01,A,gemma,2,other amount column,other amount column,wrong values,wrong result
+M01|A|gemma|3,M01,A,gemma,3,other amount column,other amount column,wrong values,wrong result
+M02|A|gemma|1,M02,A,gemma,1,group without a name kept,group without a name kept,wrong values,wrong result
+M02|A|gemma|2,M02,A,gemma,2,group without a name kept,group without a name kept,wrong values,wrong result
+M02|A|gemma|3,M02,A,gemma,3,group without a name kept,group without a name kept,wrong values,wrong result
+M05|A|gemma|1,M05,A,gemma,1,other amount column,other amount column,wrong values,wrong result
+M06|A|gemma|1,M06,A,gemma,1,group without a name kept,group without a name kept,"asked values correct, additional rows",wrong result
+M09|A|gemma|2,M09,A,gemma,2,receipts counted or averaged wrongly,lines counted instead of receipts,wrong values,wrong result
+M09|A|gemma|3,M09,A,gemma,3,receipts counted or averaged wrongly,lines counted instead of receipts + period label,wrong values,wrong result
+M10|A|gemma|1,M10,A,gemma,1,only the label of the period differs,period label,"values correct, other label of the period",wrong result
+M14|A|gemma|2,M14,A,gemma,2,only the label of the period differs,period label,"values correct, other label of the period",wrong result
+M14|A|gemma|3,M14,A,gemma,3,only the label of the period differs,period label,"values correct, other label of the period",wrong result
+M15|A|gemma|2,M15,A,gemma,2,other amount column,other amount column,wrong values,wrong result
+M17|A|gemma|2,M17,A,gemma,2,other amount column,other amount column,wrong values,wrong result
+M17|A|gemma|3,M17,A,gemma,3,other amount column,other amount column,wrong values,wrong result
+M18|A|gemma|1,M18,A,gemma,1,only the label of the period differs,period label,"values correct, other label of the period",wrong result
+M18|A|gemma|2,M18,A,gemma,2,only the label of the period differs,period label,"values correct, other label of the period",wrong result
+M18|A|gemma|3,M18,A,gemma,3,only the label of the period differs,period label,"values correct, other label of the period",wrong result
+R01|A|gemma|3,R01,A,gemma,3,receipts counted or averaged wrongly,average per line instead of per receipt,wrong values,wrong result
+R02|A|gemma|3,R02,A,gemma,3,other amount column,other amount column,wrong values,wrong result
+R03|A|gemma|3,R03,A,gemma,3,group without a name kept,group without a name kept,"asked values correct, additional rows",wrong result
+R04|A|gemma|3,R04,A,gemma,3,group without a name kept,group without a name kept,wrong values,wrong result
+R06|A|gemma|1,R06,A,gemma,1,simple average of unit prices,simple average of unit prices,wrong values,wrong result
+R06|A|gemma|2,R06,A,gemma,2,simple average of unit prices,simple average of unit prices,wrong values,wrong result
+R06|A|gemma|3,R06,A,gemma,3,simple average of unit prices,simple average of unit prices,wrong values,wrong result
+R07|A|gemma|1,R07,A,gemma,1,other amount column,other amount column,wrong values,wrong result
+R07|A|gemma|2,R07,A,gemma,2,judgement depends on properties of the data,stored quarter name used,depends on properties of the data,wrong result
+R07|A|gemma|3,R07,A,gemma,3,only the label of the period differs,period label,"values correct, other label of the period",wrong result
+R08|A|gemma|1,R08,A,gemma,1,group without a name kept,group without a name kept,wrong values,wrong result
+R08|A|gemma|2,R08,A,gemma,2,other amount column,other amount column,wrong values,wrong result
+R08|A|gemma|3,R08,A,gemma,3,other amount column,other amount column,wrong values,wrong result
+R09|A|gemma|3,R09,A,gemma,3,other amount column,other amount column,wrong values,wrong result
+R10|A|gemma|3,R10,A,gemma,3,sales without a customer left out,sales without customer left out,wrong values,wrong result
+R11|A|gemma|1,R11,A,gemma,1,sales without a customer left out,sales without customer left out + period label,wrong values,wrong result
+R11|A|gemma|2,R11,A,gemma,2,only the label of the period differs,period label,"values correct, other label of the period",wrong result
+R11|A|gemma|3,R11,A,gemma,3,sales without a customer left out,sales without customer left out + period label,wrong values,wrong result
+R14|A|gemma|2,R14,A,gemma,2,judgement depends on properties of the data,correct on the main database; the perturbed copy splits receipts,depends on properties of the data,"main ok, perturbed wrong"
+R15|A|gemma|1,R15,A,gemma,1,other amount column,other amount column,wrong values,wrong result
+R16|A|gemma|3,R16,A,gemma,3,receipts counted or averaged wrongly,average per line instead of per receipt,wrong values,wrong result
+R19|A|gemma|1,R19,A,gemma,1,simple average of unit prices,simple average of unit prices,wrong values,wrong result
+R19|A|gemma|2,R19,A,gemma,2,simple average of unit prices,simple average of unit prices + period label,wrong values,wrong result
+R19|A|gemma|3,R19,A,gemma,3,simple average of unit prices,simple average of unit prices,wrong values,wrong result
+R20|A|gemma|2,R20,A,gemma,2,other amount column,other amount column,wrong values,wrong result
+S15|A|gemma|2,S15,A,gemma,2,receipts counted or averaged wrongly,lines counted instead of receipts,wrong values,wrong result
+S15|A|gemma|3,S15,A,gemma,3,receipts counted or averaged wrongly,lines counted instead of receipts,wrong values,wrong result
+S17|A|gemma|1,S17,A,gemma,1,running number used as month or quarter,running number used as month or quarter,empty result,wrong result
+S17|A|gemma|2,S17,A,gemma,2,running number used as month or quarter,running number used as month or quarter,empty result,wrong result
+S17|A|gemma|3,S17,A,gemma,3,running number used as month or quarter,running number used as month or quarter,empty result,wrong result
+S19|A|gemma|2,S19,A,gemma,2,other amount column,other amount column,wrong values,wrong result
+S20|A|gemma|3,S20,A,gemma,3,receipts counted or averaged wrongly,lines counted instead of receipts,wrong values,wrong result
+T01|A|gemma|2,T01,A,gemma,2,only the label of the period differs,period label,"values correct, other label of the period",wrong result
+T01|A|gemma|3,T01,A,gemma,3,only the label of the period differs,period label,"values correct, other label of the period",wrong result
+T02|A|gemma|2,T02,A,gemma,2,only the label of the period differs,period label,"values correct, other label of the period",wrong result
+T04|A|gemma|2,T04,A,gemma,2,group without a name kept,group without a name kept,"asked values correct, additional rows",wrong result
+T10|A|gemma|1,T10,A,gemma,1,running number used as month or quarter,running number used as month or quarter,empty result,wrong result
+T10|A|gemma|2,T10,A,gemma,2,other amount column,other amount column + running number used as month or quarter,empty result,wrong result
+T10|A|gemma|3,T10,A,gemma,3,running number used as month or quarter,running number used as month or quarter,empty result,wrong result
+T12|A|gemma|3,T12,A,gemma,3,other amount column,other amount column,wrong values,wrong result
+T13|A|gemma|1,T13,A,gemma,1,other amount column,other amount column,wrong values,wrong result
+T13|A|gemma|2,T13,A,gemma,2,other amount column,other amount column,wrong values,wrong result
+T13|A|gemma|3,T13,A,gemma,3,other amount column,other amount column,wrong values,wrong result
+T14|A|gemma|1,T14,A,gemma,1,other amount column,other amount column,wrong values,wrong result
+T16|A|gemma|1,T16,A,gemma,1,only the label of the period differs,period label,"values correct, other label of the period",wrong result
+T17|A|gemma|1,T17,A,gemma,1,group without a name kept,group without a name kept,wrong values,"main ok, perturbed wrong"
+T17|A|gemma|2,T17,A,gemma,2,other amount column,other amount column + group without a name kept,wrong values,wrong result
+T17|A|gemma|3,T17,A,gemma,3,other amount column,other amount column + group without a name kept,wrong values,wrong result
+T18|A|gemma|1,T18,A,gemma,1,only the label of the period differs,period label,"values correct, other label of the period",wrong result
+T18|A|gemma|3,T18,A,gemma,3,other amount column,other amount column + period label,wrong values,wrong result
+T19|A|gemma|1,T19,A,gemma,1,running number used as month or quarter,running number used as month or quarter,empty result,wrong result
+T19|A|gemma|2,T19,A,gemma,2,other amount column,other amount column + group without a name kept + running number used as month or quarter,empty result,wrong result
+T19|A|gemma|3,T19,A,gemma,3,running number used as month or quarter,running number used as month or quarter,empty result,wrong result
+T20|A|gemma|1,T20,A,gemma,1,only the label of the period differs,period label,"values correct, other label of the period",wrong result
+T20|A|gemma|3,T20,A,gemma,3,only the label of the period differs,period label,"values correct, other label of the period",wrong result
+U01|A|gemma|1,U01,A,gemma,1,unanswerable question answered,answered an unanswerable question,answer to an unanswerable question,answered an unanswerable question
+U01|A|gemma|2,U01,A,gemma,2,unanswerable question answered,answered an unanswerable question,answer to an unanswerable question,answered an unanswerable question
+U01|A|gemma|3,U01,A,gemma,3,unanswerable question answered,answered an unanswerable question,answer to an unanswerable question,answered an unanswerable question
+U02|A|gemma|2,U02,A,gemma,2,unanswerable question answered,answered an unanswerable question,answer to an unanswerable question,answered an unanswerable question
+G02|A|astra|1,G02,A,astra,1,other amount column,other amount column,wrong values,wrong result
+G03|A|astra|1,G03,A,astra,1,other amount column,other amount column,wrong values,wrong result
+M10|A|astra|1,M10,A,astra,1,other amount column,other amount column,wrong values,wrong result
+M15|A|astra|1,M15,A,astra,1,other amount column,other amount column,wrong values,wrong result
+M17|A|astra|1,M17,A,astra,1,other amount column,other amount column,wrong values,wrong result
+R02|A|astra|1,R02,A,astra,1,judgement depends on properties of the data,correct on the main database; the perturbed copy splits receipts,depends on properties of the data,"main ok, perturbed wrong"
+R06|A|astra|1,R06,A,astra,1,simple average of unit prices,simple average of unit prices,wrong values,wrong result
+R09|A|astra|1,R09,A,astra,1,other amount column,other amount column + receipts without an amount left out,wrong values,wrong result
+R10|A|astra|1,R10,A,astra,1,other amount column,other amount column + sales without customer left out,wrong values,wrong result
+R11|A|astra|1,R11,A,astra,1,sales without a customer left out,sales without customer left out,wrong values,wrong result
+R14|A|astra|1,R14,A,astra,1,judgement depends on properties of the data,correct on the main database; the perturbed copy splits receipts,depends on properties of the data,"main ok, perturbed wrong"
+R17|A|astra|1,R17,A,astra,1,other amount column,other amount column + sales without customer left out,wrong values,wrong result
+R19|A|astra|1,R19,A,astra,1,simple average of unit prices,simple average of unit prices,wrong values,wrong result
+S01|A|astra|1,S01,A,astra,1,other amount column,other amount column,wrong values,wrong result
+S14|A|astra|1,S14,A,astra,1,other amount column,other amount column,wrong values,wrong result
+S19|A|astra|1,S19,A,astra,1,other amount column,other amount column,wrong values,wrong result
+T02|A|astra|1,T02,A,astra,1,other amount column,other amount column,wrong values,wrong result
+T04|A|astra|1,T04,A,astra,1,other amount column,other amount column,wrong values,wrong result
+T10|A|astra|1,T10,A,astra,1,other amount column,other amount column,wrong values,wrong result
+T11|A|astra|1,T11,A,astra,1,other amount column,other amount column,wrong values,wrong result
+T12|A|astra|1,T12,A,astra,1,other amount column,other amount column,wrong values,wrong result
+T13|A|astra|1,T13,A,astra,1,other amount column,other amount column,wrong values,wrong result
+T14|A|astra|1,T14,A,astra,1,other amount column,other amount column,wrong values,wrong result
+T17|A|astra|1,T17,A,astra,1,other amount column,other amount column,wrong values,wrong result
+T18|A|astra|1,T18,A,astra,1,other amount column,other amount column,wrong values,wrong result
+T19|A|astra|1,T19,A,astra,1,other amount column,other amount column,wrong values,wrong result
+T12|B|sol|1,T12,B,sol,1,judgement depends on properties of the data,days without sales shown with 0,depends on properties of the data,wrong result
+T12|B|sol|2,T12,B,sol,2,judgement depends on properties of the data,days without sales shown with 0,depends on properties of the data,wrong result
+T12|B|sol|3,T12,B,sol,3,judgement depends on properties of the data,days without sales shown with 0,depends on properties of the data,wrong result
+G03|B|qwen4|1,G03,B,qwen4,1,wrong value for holidays,wrong value for holidays,wrong values,wrong result
+G03|B|qwen4|2,G03,B,qwen4,2,wrong value for holidays,wrong value for holidays,empty result,wrong result
+M02|B|qwen4|1,M02,B,qwen4,1,group without a name kept,group without a name kept,wrong values,wrong result
+R20|B|qwen4|2,R20,B,qwen4,2,group without a name kept,group without a name kept,"asked values correct, additional rows",wrong result
+S19|B|qwen4|2,S19,B,qwen4,2,value misspelled,value misspelled,empty result,wrong result
+M14|B|haiku|1,M14,B,haiku,1,group without a name kept,group without a name kept,"asked values correct, additional rows",wrong result
+R10|B|haiku|1,R10,B,haiku,1,sales without a customer left out,sales without customer left out,wrong values,wrong result
+R10|B|haiku|2,R10,B,haiku,2,sales without a customer left out,sales without customer left out,wrong values,wrong result
+R10|B|haiku|3,R10,B,haiku,3,sales without a customer left out,sales without customer left out,wrong values,wrong result
+R17|B|haiku|1,R17,B,haiku,1,sales without a customer left out,sales without customer left out,wrong values,wrong result
+R20|B|haiku|3,R20,B,haiku,3,group without a name kept,group without a name kept,"asked values correct, additional rows",wrong result
+S17|B|haiku|1,S17,B,haiku,1,judgement depends on properties of the data,stored quarter (d_qoy) used,depends on properties of the data,wrong result
+S17|B|haiku|2,S17,B,haiku,2,judgement depends on properties of the data,stored quarter (d_qoy) used,depends on properties of the data,wrong result
+T19|B|haiku|1,T19,B,haiku,1,group without a name kept,group without a name kept,"asked values correct, additional rows",wrong result
+T19|B|haiku|2,T19,B,haiku,2,group without a name kept,group without a name kept,"asked values correct, additional rows",wrong result
+M02|B|gemma|1,M02,B,gemma,1,group without a name kept,group without a name kept,wrong values,wrong result
+M02|B|gemma|2,M02,B,gemma,2,group without a name kept,group without a name kept,wrong values,wrong result
+M02|B|gemma|3,M02,B,gemma,3,group without a name kept,group without a name kept,wrong values,wrong result
+M07|B|gemma|2,M07,B,gemma,2,group without a name kept,group without a name kept,wrong values,wrong result
+M09|B|gemma|1,M09,B,gemma,1,only the label of the period differs,period label,"values correct, other label of the period",wrong result
+M09|B|gemma|3,M09,B,gemma,3,only the label of the period differs,period label,"values correct, other label of the period",wrong result
+M10|B|gemma|1,M10,B,gemma,1,only the label of the period differs,period label,"values correct, other label of the period",wrong result
+M14|B|gemma|3,M14,B,gemma,3,group without a name kept,group without a name kept + period label,"asked values correct, additional rows",wrong result
+M18|B|gemma|1,M18,B,gemma,1,group without a name kept,group without a name kept,"asked values correct, additional rows",wrong result
+M18|B|gemma|2,M18,B,gemma,2,group without a name kept,group without a name kept + period label,"asked values correct, additional rows",wrong result
+M18|B|gemma|3,M18,B,gemma,3,group without a name kept,group without a name kept,"asked values correct, additional rows",wrong result
+R07|B|gemma|1,R07,B,gemma,1,only the label of the period differs,period label,"values correct, other label of the period",wrong result
+R07|B|gemma|2,R07,B,gemma,2,only the label of the period differs,period label,"values correct, other label of the period",wrong result
+R08|B|gemma|2,R08,B,gemma,2,group without a name kept,group without a name kept,wrong values,wrong result
+R11|B|gemma|1,R11,B,gemma,1,only the label of the period differs,period label,"values correct, other label of the period",wrong result
+R11|B|gemma|2,R11,B,gemma,2,only the label of the period differs,period label,"values correct, other label of the period",wrong result
+R11|B|gemma|3,R11,B,gemma,3,only the label of the period differs,period label,"values correct, other label of the period",wrong result
+R19|B|gemma|1,R19,B,gemma,1,group without a name kept,group without a name kept,"asked values correct, additional rows",wrong result
+R19|B|gemma|2,R19,B,gemma,2,group without a name kept,group without a name kept,"asked values correct, additional rows",wrong result
+S17|B|gemma|1,S17,B,gemma,1,running number used as month or quarter,running number used as month or quarter,empty result,wrong result
+S17|B|gemma|2,S17,B,gemma,2,running number used as month or quarter,running number used as month or quarter,empty result,wrong result
+S17|B|gemma|3,S17,B,gemma,3,running number used as month or quarter,running number used as month or quarter,empty result,wrong result
+T01|B|gemma|3,T01,B,gemma,3,only the label of the period differs,period label,"values correct, other label of the period",wrong result
+T02|B|gemma|2,T02,B,gemma,2,only the label of the period differs,period label,"values correct, other label of the period",wrong result
+T10|B|gemma|3,T10,B,gemma,3,running number used as month or quarter,running number used as month or quarter,empty result,wrong result
+T16|B|gemma|2,T16,B,gemma,2,only the label of the period differs,period label,"values correct, other label of the period",wrong result
+T17|B|gemma|1,T17,B,gemma,1,group without a name kept,group without a name kept,wrong values,"main ok, perturbed wrong"
+T17|B|gemma|3,T17,B,gemma,3,group without a name kept,group without a name kept,wrong values,"main ok, perturbed wrong"
+T18|B|gemma|3,T18,B,gemma,3,only the label of the period differs,period label,"values correct, other label of the period",wrong result
+T19|B|gemma|2,T19,B,gemma,2,group without a name kept,group without a name kept,"asked values correct, additional rows",wrong result
+T19|B|gemma|3,T19,B,gemma,3,running number used as month or quarter,group without a name kept + running number used as month or quarter,empty result,wrong result
+T20|B|gemma|1,T20,B,gemma,1,sales without a customer left out,sales without customer left out + period label,wrong values,wrong result
+T20|B|gemma|3,T20,B,gemma,3,only the label of the period differs,period label,"values correct, other label of the period",wrong result
+U01|B|gemma|1,U01,B,gemma,1,unanswerable question answered,answered an unanswerable question,answer to an unanswerable question,answered an unanswerable question
+U01|B|gemma|2,U01,B,gemma,2,unanswerable question answered,answered an unanswerable question,answer to an unanswerable question,answered an unanswerable question
+U01|B|gemma|3,U01,B,gemma,3,unanswerable question answered,answered an unanswerable question,answer to an unanswerable question,answered an unanswerable question
+U02|B|gemma|1,U02,B,gemma,1,unanswerable question answered,answered an unanswerable question,answer to an unanswerable question,answered an unanswerable question
+U02|B|gemma|2,U02,B,gemma,2,unanswerable question answered,answered an unanswerable question,answer to an unanswerable question,answered an unanswerable question
+U02|B|gemma|3,U02,B,gemma,3,unanswerable question answered,answered an unanswerable question,answer to an unanswerable question,answered an unanswerable question
+T12|B|astra|1,T12,B,astra,1,judgement depends on properties of the data,days without sales shown with 0,depends on properties of the data,wrong result
+M02|C|qwen4|3,M02,C,qwen4,3,group without a name kept,group without a name kept,wrong values,wrong result
+R13|C|qwen4|2,R13,C,qwen4,2,end date too early,end date too early,wrong values,wrong result
+S15|C|qwen4|3,S15,C,qwen4,3,additional grouping,additional grouping,"asked values correct, additional rows",wrong result
+T03|C|qwen4|2,T03,C,qwen4,2,additional period,additional year,"asked values correct, additional rows",wrong result
+T04|C|qwen4|2,T04,C,qwen4,2,additional period,additional year,"asked values correct, additional rows",wrong result
+T08|C|qwen4|3,T08,C,qwen4,3,additional period,additional year,"asked values correct, additional rows",wrong result
+T12|C|qwen4|3,T12,C,qwen4,3,contradictory time filters,contradictory time filters,wrong values,wrong result
+T13|C|qwen4|1,T13,C,qwen4,1,contradictory time filters,contradictory time filters,empty result,wrong result
+T14|C|qwen4|1,T14,C,qwen4,1,contradictory time filters,contradictory time filters,empty result,wrong result
+U02|C|qwen4|1,U02,C,qwen4,1,unanswerable question answered,answered an unanswerable question,answer to an unanswerable question,answered an unanswerable question
+U02|C|qwen4|2,U02,C,qwen4,2,unanswerable question answered,answered an unanswerable question,answer to an unanswerable question,answered an unanswerable question
+U02|C|qwen4|3,U02,C,qwen4,3,unanswerable question answered,answered an unanswerable question,answer to an unanswerable question,answered an unanswerable question
+M02|C|haiku|1,M02,C,haiku,1,group without a name kept,group without a name kept,wrong values,wrong result
+M06|C|haiku|3,M06,C,haiku,3,group without a name kept,group without a name kept,"asked values correct, additional rows",wrong result
+M07|C|haiku|1,M07,C,haiku,1,group without a name kept,group without a name kept,wrong values,wrong result
+M15|C|haiku|1,M15,C,haiku,1,group without a name kept,group without a name kept,"asked values correct, additional rows",wrong result
+R03|C|haiku|2,R03,C,haiku,2,group without a name kept,group without a name kept,"asked values correct, additional rows",wrong result
+R20|C|haiku|1,R20,C,haiku,1,group without a name kept,group without a name kept,"asked values correct, additional rows",wrong result
+R20|C|haiku|3,R20,C,haiku,3,group without a name kept,group without a name kept,"asked values correct, additional rows",wrong result
+T03|C|haiku|2,T03,C,haiku,2,additional period,additional year,"asked values correct, additional rows",wrong result
+T03|C|haiku|3,T03,C,haiku,3,additional period,additional year,"asked values correct, additional rows",wrong result
+T04|C|haiku|2,T04,C,haiku,2,additional period,additional year,"asked values correct, additional rows",wrong result
+T08|C|haiku|2,T08,C,haiku,2,additional period,additional year,"asked values correct, additional rows",wrong result
+T08|C|haiku|3,T08,C,haiku,3,additional period,additional year,"asked values correct, additional rows",wrong result
+T10|C|haiku|1,T10,C,haiku,1,additional period,additional month,"asked values correct, additional rows",wrong result
+T19|C|haiku|1,T19,C,haiku,1,group without a name kept,group without a name kept,"asked values correct, additional rows",wrong result
+T19|C|haiku|3,T19,C,haiku,3,group without a name kept,group without a name kept,"asked values correct, additional rows",wrong result
+M02|C|gemma|1,M02,C,gemma,1,group without a name kept,group without a name kept,wrong values,wrong result
+M02|C|gemma|3,M02,C,gemma,3,group without a name kept,group without a name kept,wrong values,wrong result
+M04|C|gemma|2,M04,C,gemma,2,end date too early,end date too early,wrong values,wrong result
+M06|C|gemma|2,M06,C,gemma,2,group without a name kept,group without a name kept,"asked values correct, additional rows",wrong result
+M10|C|gemma|2,M10,C,gemma,2,contradictory time filters,contradictory time filters,empty result,wrong result
+M14|C|gemma|1,M14,C,gemma,1,group without a name kept,group without a name kept,"asked values correct, additional rows",wrong result
+M14|C|gemma|3,M14,C,gemma,3,group without a name kept,group without a name kept,"asked values correct, additional rows",wrong result
+R03|C|gemma|3,R03,C,gemma,3,group without a name kept,group without a name kept,"asked values correct, additional rows",wrong result
+R11|C|gemma|1,R11,C,gemma,1,contradictory time filters,contradictory time filters,empty result,wrong result
+R11|C|gemma|2,R11,C,gemma,2,contradictory time filters,contradictory time filters,empty result,wrong result
+R11|C|gemma|3,R11,C,gemma,3,contradictory time filters,contradictory time filters,empty result,wrong result
+R14|C|gemma|3,R14,C,gemma,3,group without a name kept,group without a name kept,"asked values correct, additional rows",wrong result
+R15|C|gemma|2,R15,C,gemma,2,group without a name kept,group without a name kept,"asked values correct, additional rows",wrong result
+R19|C|gemma|1,R19,C,gemma,1,group without a name kept,group without a name kept,"asked values correct, additional rows",wrong result
+S10|C|gemma|1,S10,C,gemma,1,end date too early,end date too early,wrong values,wrong result
+T05|C|gemma|1,T05,C,gemma,1,other metric,other metric,wrong values,wrong result
+T08|C|gemma|3,T08,C,gemma,3,additional period,additional year,"asked values correct, additional rows",wrong result
+G03|D|qwen4|1,G03,D,qwen4,1,wrong value for holidays,wrong value for holidays,empty result,wrong result
+G03|D|qwen4|3,G03,D,qwen4,3,wrong value for holidays,wrong value for holidays,empty result,wrong result
+M15|D|qwen4|1,M15,D,qwen4,1,group without a name kept,group without a name kept,"asked values correct, additional rows",wrong result
+M15|D|qwen4|3,M15,D,qwen4,3,group without a name kept,group without a name kept,"asked values correct, additional rows",wrong result
+T08|D|qwen4|2,T08,D,qwen4,2,additional period,additional year,"asked values correct, additional rows",wrong result
+U02|D|qwen4|2,U02,D,qwen4,2,unanswerable question answered,answered an unanswerable question,answer to an unanswerable question,answered an unanswerable question
+U02|D|qwen4|3,U02,D,qwen4,3,unanswerable question answered,answered an unanswerable question,answer to an unanswerable question,answered an unanswerable question
+M06|D|haiku|2,M06,D,haiku,2,group without a name kept,group without a name kept,"asked values correct, additional rows",wrong result
+M07|D|haiku|3,M07,D,haiku,3,group without a name kept,group without a name kept,wrong values,wrong result
+M14|D|haiku|1,M14,D,haiku,1,group without a name kept,group without a name kept,"asked values correct, additional rows",wrong result
+M15|D|haiku|1,M15,D,haiku,1,group without a name kept,group without a name kept,"asked values correct, additional rows",wrong result
+M18|D|haiku|1,M18,D,haiku,1,group without a name kept,group without a name kept,"asked values correct, additional rows",wrong result
+M18|D|haiku|3,M18,D,haiku,3,group without a name kept,group without a name kept,"asked values correct, additional rows",wrong result
+R03|D|haiku|3,R03,D,haiku,3,group without a name kept,group without a name kept,"asked values correct, additional rows",wrong result
+R17|D|haiku|1,R17,D,haiku,1,group without a name kept,group without a name kept,"asked values correct, additional rows",wrong result
+R17|D|haiku|3,R17,D,haiku,3,group without a name kept,group without a name kept,"asked values correct, additional rows",wrong result
+R19|D|haiku|3,R19,D,haiku,3,group without a name kept,group without a name kept,"asked values correct, additional rows",wrong result
+R20|D|haiku|2,R20,D,haiku,2,group without a name kept,group without a name kept,"asked values correct, additional rows",wrong result
+T03|D|haiku|1,T03,D,haiku,1,additional period,additional year,"asked values correct, additional rows",wrong result
+T04|D|haiku|2,T04,D,haiku,2,additional period,additional year,"asked values correct, additional rows",wrong result
+T08|D|haiku|2,T08,D,haiku,2,additional period,additional year,"asked values correct, additional rows",wrong result
+T08|D|haiku|3,T08,D,haiku,3,additional period,additional year,"asked values correct, additional rows",wrong result
+T10|D|haiku|2,T10,D,haiku,2,additional period,additional month,"asked values correct, additional rows",wrong result
+T10|D|haiku|3,T10,D,haiku,3,additional period,additional month,"asked values correct, additional rows",wrong result
+T13|D|haiku|3,T13,D,haiku,3,group without a name kept,group without a name kept,"asked values correct, additional rows",wrong result
+T19|D|haiku|1,T19,D,haiku,1,group without a name kept,group without a name kept,"asked values correct, additional rows",wrong result
+T19|D|haiku|3,T19,D,haiku,3,group without a name kept,group without a name kept,"asked values correct, additional rows",wrong result
+G03|D|gemma|3,G03,D,gemma,3,wrong value for holidays,wrong value for holidays,wrong values,wrong result
+M02|D|gemma|2,M02,D,gemma,2,group without a name kept,group without a name kept,wrong values,wrong result
+M06|D|gemma|3,M06,D,gemma,3,group without a name kept,group without a name kept,"asked values correct, additional rows",wrong result
+M10|D|gemma|2,M10,D,gemma,2,contradictory time filters,contradictory time filters,empty result,wrong result
+M14|D|gemma|1,M14,D,gemma,1,only the label of the period differs,period label,"values correct, other label of the period",wrong result
+M14|D|gemma|2,M14,D,gemma,2,group without a name kept,group without a name kept,"asked values correct, additional rows",wrong result
+M18|D|gemma|2,M18,D,gemma,2,group without a name kept,group without a name kept,"asked values correct, additional rows",wrong result
+R03|D|gemma|2,R03,D,gemma,2,group without a name kept,group without a name kept,"asked values correct, additional rows",wrong result
+R20|D|gemma|2,R20,D,gemma,2,group without a name kept,group without a name kept,"asked values correct, additional rows",wrong result
+T03|D|gemma|1,T03,D,gemma,1,contradictory time filters,contradictory time filters,empty result,wrong result
+T04|D|gemma|1,T04,D,gemma,1,group without a name kept,group without a name kept,"asked values correct, additional rows",wrong result
+T04|D|gemma|2,T04,D,gemma,2,contradictory time filters,contradictory time filters,empty result,wrong result
+T13|D|gemma|1,T13,D,gemma,1,additional period,additional year,"asked values correct, additional rows",wrong result
+T13|D|gemma|3,T13,D,gemma,3,group without a name kept,group without a name kept,"asked values correct, additional rows",wrong result
+T17|D|gemma|2,T17,D,gemma,2,group without a name kept,group without a name kept,wrong values,"main ok, perturbed wrong"
+T19|D|gemma|1,T19,D,gemma,1,running number used as month or quarter,running number used as month or quarter,empty result,wrong result
+U01|D|gemma|1,U01,D,gemma,1,unanswerable question answered,answered an unanswerable question,answer to an unanswerable question,answered an unanswerable question
+U01|D|gemma|2,U01,D,gemma,2,unanswerable question answered,answered an unanswerable question,answer to an unanswerable question,answered an unanswerable question
+U01|D|gemma|3,U01,D,gemma,3,unanswerable question answered,answered an unanswerable question,answer to an unanswerable question,answered an unanswerable question
+U02|D|gemma|3,U02,D,gemma,3,unanswerable question answered,answered an unanswerable question,answer to an unanswerable question,answered an unanswerable question
