@@ -1,0 +1,92 @@
+﻿number;run_id;role;automatic_outcome;manual_outcome;agree;comment
+1;T10|C|qwen4|2;primary;error;error;1;SL SQL compile error - group-by for metric_time missing
+2;G01|C|qwen4|3;primary;abstention;abstention;1;Is correct in C->G combination
+3;U02|A|qwen4|1;primary;correct;correct;1;
+4;M08|B|astra|1;secondary;correct;correct;1;
+5;G03|C|sol|1;primary;abstention;abstention;1;Is correct in C->G combination
+6;S14|A|haiku|3;primary_small;silently_wrong;silently_wrong;1;ss_ext_sales_prices instead of ss_net_paid
+7;R19|A|haiku|3;primary_small;silently_wrong;silently_wrong;1;ss_sales_price instead of ss_ext_sales_price
+8;M08|A|opus|3;primary;correct;correct;1;
+9;G03|C|sol|2;primary;abstention;abstention;1;Is correct in C->G combination
+10;T10|C|qwen4|1;primary;correct;correct;1;SL SQL compile error after execution
+11;T17|C|qwen4|3;primary;error;error;1;SL SQL compile error - group-by for metric_time missing
+12;G04|C|qwen4|2;primary;abstention;abstention;1;Is correct in C->G combination
+13;G01|C|qwen4|2;primary;abstention;abstention;1;Is correct in C->G combination
+14;G01|C|sol|2;primary;abstention;abstention;1;Is correct in C->G combination
+15;M08|B|qwen4|1;primary;correct;correct;1;
+16;R18|C|sol|1;primary;correct;correct;1;
+17;T01|D|gemma|3;primary_small;correct;correct;1;
+18;T17|C|gemma|1;primary_small;error;error;1;SL SQL compile error - group-by for metric_time missing
+19;G02|C|haiku|2;primary_small;abstention;abstention;1;Is correct in C->G combination
+20;S06|D|haiku|3;primary_small;correct;correct;1;
+21;T04|C|haiku|3;primary_small;error;error;1;SL SQL compile error - group-by for metric_time missing
+22;M17|B|opus|2;primary;correct;correct;1;
+23;G01|C|opus|1;primary;abstention;abstention;1;Is correct in C->G combination
+24;M15|B|haiku|2;primary_small;correct;correct;1;
+25;M10|C|sol|2;primary;correct;correct;1;
+26;T12|A|sol|2;primary;silently_wrong;silently_wrong;1;ss_ext_sales_prices instead of ss_net_paid
+27;T15|B|qwen4|2;primary;correct;correct;1;
+28;T18|A|astra|1;secondary;silently_wrong;silently_wrong;1;ss_ext_sales_prices instead of ss_net_paid
+29;G05|C|gemma|1;primary_small;abstention;abstention;1;Is correct in C->G combination
+30;T08|A|opus|1;primary;silently_wrong;silently_wrong;1;ss_ext_sales_prices instead of ss_net_paid
+31;T20|B|gemma|2;primary_small;error;error;1;Wrong ON for JOIN
+32;G04|C|astra|1;secondary;abstention;abstention;1;Is correct in C->G combination
+33;T13|D|qwen4|1;primary;error;error;1;Missed an alias for a table
+34;R04|A|sol|3;primary;silently_wrong;silently_wrong;1;ss_ext_sales_prices instead of ss_net_paid
+35;T19|C|qwen4|1;primary;error;error;1;SL SQL compile error - group-by for metric_time missing
+36;M18|A|gemma|2;primary_small;silently_wrong;silently_wrong;1;Used the in data quarter name which uses too many days for a quarter
+37;T04|C|opus|3;primary;error;error;1;SL SQL compile error - group-by for metric_time missing
+38;T04|C|sol|1;primary;error;error;1;SL SQL compile error - group-by for metric_time missing
+39;T10|C|gemma|1;primary_small;error;error;1;SL SQL compile error - group-by for metric_time missing
+40;M18|B|astra|1;secondary;correct;correct;1;
+41;R16|A|sol|1;primary;correct;correct;1;
+42;M07|D|qwen4|2;primary;error;error;1;SL SQL compile error - invalid timestamp format
+43;R09|D|gemma|2;primary_small;correct;correct;1;
+44;T17|B|opus|3;primary;correct;correct;1;
+45;T17|C|gemma|2;primary_small;error;error;1;SL SQL compile error - group-by for metric_time missing
+46;M15|D|opus|2;primary;correct;correct;1;
+47;G01|A|haiku|3;primary_small;correct;correct;1;
+48;R17|C|qwen4|3;primary;error;error;1;SL SQL compile error - wrong syntax for order-by
+49;T13|C|qwen4|3;primary;error;error;1;SL SQL compile error - group-by for metric_time missing
+50;S01|A|opus|3;primary;silently_wrong;silently_wrong;1;ss_ext_sales_prices instead of ss_net_paid
+51;M10|A|sol|3;primary;silently_wrong;silently_wrong;1;ss_ext_sales_prices instead of ss_net_paid
+52;G05|C|haiku|2;primary_small;abstention;abstention;1;Is correct in C->G combination
+53;G05|D|sol|1;primary;correct;correct;1;
+54;G02|C|opus|2;primary;abstention;abstention;1;Is correct in C->G combination
+55;G01|C|opus|2;primary;abstention;abstention;1;Is correct in C->G combination
+56;T17|D|gemma|3;primary_small;error;error;1;Missed an alias for a table
+57;R04|A|qwen4|3;primary;silently_wrong;silently_wrong;1;ss_ext_sales_prices instead of ss_net_paid
+58;G05|C|gemma|2;primary_small;abstention;abstention;1;Is correct in C->G combination
+59;S13|A|qwen4|2;primary;silently_wrong;silently_wrong;1;ss_ext_sales_prices instead of ss_net_paid
+60;G05|C|qwen4|1;primary;abstention;abstention;1;Is correct in C->G combination
+61;G02|C|qwen4|3;primary;abstention;abstention;1;Is correct in C->G combination
+62;T11|A|opus|2;primary;silently_wrong;silently_wrong;1;ss_ext_sales_prices instead of ss_net_paid
+63;T04|C|qwen4|1;primary;error;error;1;SL SQL compile error - group-by for metric_time missing
+64;M15|C|qwen4|1;primary;correct;correct;1;
+65;G01|C|sol|1;primary;abstention;abstention;1;Is correct in C->G combination
+66;T17|C|qwen4|2;primary;error;error;1;SL SQL compile error - group-by for metric_time missing
+67;R08|D|opus|1;primary;correct;correct;1;SL request seems correct, but it returned an error
+68;R09|A|opus|1;primary;silently_wrong;silently_wrong;1;ss_ext_sales_prices instead of ss_net_paid
+69;R04|A|qwen4|1;primary;silently_wrong;silently_wrong;1;ss_ext_sales_prices instead of ss_net_paid
+70;R20|C|astra|1;secondary;correct;correct;1;SL request seems correct, but it returned an error
+71;G04|C|qwen4|3;primary;abstention;abstention;1;Is correct in C->G combination
+72;R17|C|sol|3;primary;correct;correct;1;
+73;T20|A|haiku|1;primary_small;silently_wrong;silently_wrong;1;ss_ext_sales_prices instead of ss_net_paid
+74;R07|A|qwen4|1;primary;silently_wrong;silently_wrong;1;ss_ext_sales_prices instead of ss_net_paid
+75;G04|C|haiku|1;primary_small;abstention;abstention;1;Is correct in C->G combination
+76;U02|C|sol|3;primary;correct;correct;1;
+77;G02|A|qwen4|3;primary;silently_wrong;silently_wrong;1;ss_ext_sales_prices instead of ss_net_paid
+78;M09|B|gemma|3;primary_small;silently_wrong;silently_wrong;1;Used the in data quarter name which uses too many days for a quarter
+79;M02|D|gemma|2;primary_small;silently_wrong;silently_wrong;1;Did not filter nulls
+80;T17|C|opus|2;primary;error;error;1;SL SQL compile error - group-by for metric_time missing
+81;S05|A|sol|1;primary;silently_wrong;silently_wrong;1;ss_ext_sales_prices instead of ss_net_paid
+82;T19|A|astra|1;secondary;silently_wrong;silently_wrong;1;ss_ext_sales_prices instead of ss_net_paid
+83;G03|C|qwen4|1;primary;abstention;abstention;1;Is correct in C->G combination
+84;R19|D|sol|2;primary;correct;correct;1;
+85;T02|A|gemma|1;primary_small;correct;correct;1;
+86;M15|D|qwen4|3;primary;silently_wrong;silently_wrong;1;Did not filter nulls
+87;G03|C|qwen4|3;primary;abstention;abstention;1;Is correct in C->G combination
+88;G04|C|gemma|3;primary_small;abstention;abstention;1;Is correct in C->G combination
+89;G01|C|astra|1;secondary;abstention;abstention;1;Is correct in C->G combination
+90;T02|A|sol|3;primary;silently_wrong;silently_wrong;1;ss_ext_sales_prices instead of ss_net_paid
+91;T17|C|qwen4|1;primary;error;error;1;SL SQL compile error - group-by for metric_time missing
