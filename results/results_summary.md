@@ -73,6 +73,7 @@ Differences in percentage points, Holm-adjusted p-values.
 | Prompts | identical to round 4 of the pilot in all 30 comparable cases; no run taken over from the pilot |
 | Stored answers of the providers (`check_cached_answers.py`) | no sign |
 | All answers evaluated again on artificial data with the confirmed properties of the real data (faulty quarter, day without sales) | 5,754 of 5,760 with the same outcome; the other 6 (M17, R06) lack a filter that made no difference on the real data |
+| Manual audit by the author (before the correction) | 88 of 91 judgements agree (96.7 %, 95 % interval 90.8 to 98.9 %). The three disagreements are the three runs with the logging fault (R08 in D with Opus, T10 in C with Qwen4, R20 in C with Astra); after the correction, 91 of 91 agree |
 | Number of tests per family | 12, 8, 6, 4, as planned |
 | p-values, Holm correction, differences, and intervals recalculated from the counts with separate code | 108 of 108 tests identical (main, strict, without the pilot questions) |
 | Descriptive tables in the three reports | identical |
