@@ -45,7 +45,7 @@ Differences in percentage points, Holm-adjusted p-values.
    - The router repairs part of it, because such a request gives no SQL. Correct runs on the growth questions in D: Qwen4 13, Haiku 10, Gemma 8 of 15.
 5. **H3, second part (complexity), described only.** The gain from A to C is largest for time comparisons (Opus, Sol) or ratios (Qwen4, Haiku, Gemma) and mostly smaller for single facts and groupings (for Gemma, only ratios stand out). But 28 of the 39 revenue questions are in these two classes, so complexity and the revenue definition cannot be separated.
 6. **The router passes on the weakness of B.** Gemma refused all unanswerable questions in C, but only 73 % in D, because D falls back to B. Basis: 15 runs per condition.
-7. **Gemma and the rule for periods (not planned).** In 17 runs Gemma gave the year as a number (2001) instead of the first day of the period (2001-01-01), although the prompts of A and B ask for it. The values were correct (checked on artificial data). If these runs counted as correct, Gemma's gains would no longer be significant: B against A +8.7 (p = 0.20), C against A +11.2 (p = 0.13). H6a would then be only partly supported for these two comparisons (Haiku). The planned result stays as it is; name this next to H6a.
+7. **Gemma and the rule for periods (not planned).** In 17 runs Gemma gave the year as a number (2001) instead of the first day of the period (2001-01-01), although the prompts of A and B ask for it. The values were correct (checked on artificial data with the properties of the real data). If these runs counted as correct, Gemma's gains would no longer be significant: B against A +8.7 (p = 0.20), C against A +11.2 (p = 0.13). H6a would then be only partly supported for these two comparisons (Haiku). The planned result stays as it is; name this next to H6a.
 
 ## 4 Sensitivity and exploratory analyses
 
@@ -56,7 +56,8 @@ Differences in percentage points, Holm-adjusted p-values.
 - **Small model with semantic layer against large model without it:** Haiku in C 90.0 % against Opus in A 55.0 %; Gemma in C 91.2 % against Qwen4 in A 38.8 %.
 - **Do small models gain more from C?** No: +29 points on average against +49 for the primary models.
 - **Causes of the silently wrong answers (not planned):** see `claude/silent-errors_section-4-3.md`. In A, 507 of 632 silently wrong runs (80 %) used another amount column than the one defined for revenue, price, or profit; in B, C, and D none did. In C, 25 of 44 gave the asked values correctly, but with additional rows.
-- **29 runs with a debatable judgement (not planned):** counted as correct, they change no verdict (same file, Section 4).
+- **Special cases (not planned; confirmed on 1 January 2027):** 16 runs were wrong only on the perturbed copy, because it spreads receipts over several stores (fault of the copy). 4 runs listed a day without sales with revenue 0 (debatable). Counted as correct, they change no verdict.
+- **Fault in the date table:** 1 April, 1 July, and 1 October 2002 are stored in the previous quarter. All 24 runs that used the stored quarter were wrong, all with self-written SQL. MetricFlow calculates the quarter from the date, so C is not affected.
 
 ## 5 Figures
 
@@ -71,7 +72,7 @@ Differences in percentage points, Holm-adjusted p-values.
 | Start and end of the calls (UTC) | 29 December 2026, 18:36, to 30 December 2026, 03:42 |
 | Prompts | identical to round 4 of the pilot in all 30 comparable cases; no run taken over from the pilot |
 | Stored answers of the providers (`check_cached_answers.py`) | no sign |
-| All answers evaluated again on two independent sets of artificial data | 5,726 of 5,760 with the same outcome; the other 34 explained in `claude/silent-errors_section-4-3.md`, Section 4, or harmless (M17, 5 runs) |
+| All answers evaluated again on artificial data with the confirmed properties of the real data (faulty quarter, day without sales) | 5,754 of 5,760 with the same outcome; the other 6 (M17, R06) lack a filter that made no difference on the real data |
 | Number of tests per family | 12, 8, 6, 4, as planned |
 | p-values, Holm correction, differences, and intervals recalculated from the counts with separate code | 108 of 108 tests identical (main, strict, without the pilot questions) |
 | Descriptive tables in the three reports | identical |
