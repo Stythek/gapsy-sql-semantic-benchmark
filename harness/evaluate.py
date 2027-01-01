@@ -20,6 +20,7 @@ import json
 
 from harness.compare import results_match
 from harness.db import QueryError, run_query
+from harness.metricflow import strip_logging_error
 from harness.run_experiment import ROOT, load_config, load_questions
 
 DATABASES = ("db_main", "db_perturbed")  # keys of the two instances in config paths
@@ -97,12 +98,14 @@ def classify(record, question, gold, config):
     if not record.get("sql"):
         return "error", record.get("compile_error") or "no SQL in answer"
     # 3 and 4: execute and compare, main instance first
+    # correction of 2027-01-01, see results/protocol_changes.md
+    sql = strip_logging_error(record["sql"])
     matches = []
     for database in DATABASES:
         try:
             _, rows = run_query(
                 ROOT / config["paths"][database],
-                record["sql"],
+                sql,
                 execution["timeout_s"],
                 execution["max_rows"],
             )
@@ -118,9 +121,9 @@ def classify(record, question, gold, config):
         )
     if all(matches):
         return "correct", None
-    return "silently_wrong", "main ok, perturbed wrong" if matches[
-        0
-    ] else "wrong result"
+    return "silently_wrong", (
+        "main ok, perturbed wrong" if matches[0] else "wrong result"
+    )
 
 
 def main():

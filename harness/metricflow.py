@@ -11,10 +11,29 @@ import subprocess
 
 # colour codes that the CLI prints; removed before the output is parsed
 ANSI = re.compile(r"\x1b\[[0-9;]*[A-Za-z]")
+# first line of the text that Python's logging module prints if it cannot write or rename a log file
+LOGGING_ERROR = "--- Logging error ---"
 
 
 class CompileError(Exception):
     """Raised when a request cannot be compiled (unknown metric or dimension, invalid filter, timeout)."""
+
+
+def strip_logging_error(sql):
+    """Cut off a logging error message that was saved behind compiled SQL.
+
+    Until 2027-01-01, compile_request read the normal and the error output of
+    MetricFlow together. If MetricFlow could not rename its log file (on Windows,
+    while a parallel run has it open), the error message ended up behind the
+    complete SQL. See results/protocol_changes.md.
+
+    Args:
+        sql (str): SQL of a run record.
+
+    Returns:
+        str: The SQL without the message; unchanged if there is none.
+    """
+    return sql.split(LOGGING_ERROR, 1)[0].strip() if LOGGING_ERROR in sql else sql
 
 
 def compile_request(request, dbt_dir, compile_db, timeout_s=120):
@@ -85,12 +104,13 @@ def compile_request(request, dbt_dir, compile_db, timeout_s=120):
         )
     except subprocess.TimeoutExpired as exc:
         raise CompileError("MetricFlow timeout") from exc
-    output = ANSI.sub("", process.stdout + process.stderr)
+    printed = ANSI.sub("", process.stdout)
+    output = printed + ANSI.sub("", process.stderr)  # both only for error messages
     # the SQL follows the line "SQL (remove --explain to see data ...)"
-    if process.returncode != 0 or "SQL (remove --explain" not in output:
+    if process.returncode != 0 or "SQL (remove --explain" not in printed:
         message = re.search(r"Message:\s*\n\s*(.+)", output)
         raise CompileError(
             message.group(1).strip() if message else output.strip()[-300:]
         )
-    sql = output.split("SQL (remove --explain", 1)[1].split("\n", 1)[1]
+    sql = printed.split("SQL (remove --explain", 1)[1].split("\n", 1)[1]
     return sql.strip()
