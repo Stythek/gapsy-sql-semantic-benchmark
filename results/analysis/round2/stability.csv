@@ -1,0 +1,16 @@
+role,model_alias,condition,share_identical_outcomes
+primary,opus,B,1.0
+primary,opus,C,1.0
+primary,opus,D,1.0
+primary,qwen4,B,0.9
+primary,qwen4,C,0.9
+primary,qwen4,D,0.9
+primary,sol,B,1.0
+primary,sol,C,1.0
+primary,sol,D,1.0
+primary_small,gemma,B,0.7
+primary_small,gemma,C,0.5
+primary_small,gemma,D,0.2
+primary_small,haiku,B,1.0
+primary_small,haiku,C,0.8
+primary_small,haiku,D,0.9

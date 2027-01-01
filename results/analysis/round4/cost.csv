@@ -1,0 +1,7 @@
+role,model_alias,runs,cost_usd,mean_cost_per_run
+primary,opus,120,1.7204,0.0143
+primary,qwen4,120,0.0258,0.0002
+primary,sol,120,0.5066,0.0042
+primary_small,gemma,120,0.0,0.0
+primary_small,haiku,120,0.0638,0.0005
+secondary,astra,40,0.663,0.0166

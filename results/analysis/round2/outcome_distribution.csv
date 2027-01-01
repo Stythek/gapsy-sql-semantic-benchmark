@@ -1,0 +1,16 @@
+role,model_alias,condition,abstention,correct,error,silently_wrong
+primary,opus,B,0.0,1.0,0.0,0.0
+primary,opus,C,0.1,0.9,0.0,0.0
+primary,opus,D,0.0,1.0,0.0,0.0
+primary,qwen4,B,0.0,0.833,0.0,0.167
+primary,qwen4,C,0.1,0.833,0.0,0.067
+primary,qwen4,D,0.0,0.967,0.0,0.033
+primary,sol,B,0.0,1.0,0.0,0.0
+primary,sol,C,0.1,0.9,0.0,0.0
+primary,sol,D,0.0,1.0,0.0,0.0
+primary_small,gemma,B,0.0,0.867,0.0,0.133
+primary_small,gemma,C,0.1,0.467,0.4,0.033
+primary_small,gemma,D,0.0,0.5,0.4,0.1
+primary_small,haiku,B,0.0,1.0,0.0,0.0
+primary_small,haiku,C,0.1,0.767,0.067,0.067
+primary_small,haiku,D,0.0,0.933,0.0,0.067

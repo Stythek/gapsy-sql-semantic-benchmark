@@ -1,0 +1,13 @@
+role,model_alias,in_sl,fallback_sql,semantic_layer
+primary,opus,in semantic layer,0,216
+primary,opus,not in semantic layer,30,0
+primary,qwen4,in semantic layer,7,209
+primary,qwen4,not in semantic layer,28,2
+primary,sol,in semantic layer,0,216
+primary,sol,not in semantic layer,30,0
+primary_small,gemma,in semantic layer,12,204
+primary_small,gemma,not in semantic layer,30,0
+primary_small,haiku,in semantic layer,8,208
+primary_small,haiku,not in semantic layer,30,0
+secondary,astra,in semantic layer,0,72
+secondary,astra,not in semantic layer,10,0

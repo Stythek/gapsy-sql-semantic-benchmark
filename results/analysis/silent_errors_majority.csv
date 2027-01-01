@@ -1,0 +1,13 @@
+role,model,repetitions,test,n_questions,a_both,b_only_first,c_only_second,d_neither,rate_first,rate_second,diff_pp,ci_low_pp,ci_high_pp,statistic,p_raw,p_holm,inference
+primary,opus,3,McNemar silently wrong C vs A,80,0,0,36,44,0.0,0.45,-45.0,-55.88049211064404,-33.615028648616246,0.0,2.9103830456733704e-11,1.4551915228366852e-10,confirmatory (H4)
+primary,opus,3,McNemar silently wrong C vs B,80,0,0,0,80,0.0,0.0,0.0,-4.581812953552713,4.581812953552713,0.0,1.0,1.0,confirmatory (H4)
+primary,qwen4,3,McNemar silently wrong C vs A,80,0,0,49,31,0.0,0.6125,-61.25000000000001,-71.17543487469493,-49.374207089344786,0.0,3.552713678800501e-15,2.1316282072803006e-14,confirmatory (H4)
+primary,qwen4,3,McNemar silently wrong C vs B,80,0,0,0,80,0.0,0.0,0.0,-4.581812953552713,4.581812953552713,0.0,1.0,1.0,confirmatory (H4)
+primary,sol,3,McNemar silently wrong C vs A,80,0,0,36,44,0.0,0.45,-45.0,-55.88049211064404,-33.615028648616246,0.0,2.9103830456733704e-11,1.4551915228366852e-10,confirmatory (H4)
+primary,sol,3,McNemar silently wrong C vs B,80,0,0,1,79,0.0,0.0125,-1.25,-6.746270077668667,3.4459403721981334,0.0,1.0,1.0,confirmatory (H4)
+primary_small,gemma,3,McNemar silently wrong C vs A,80,3,0,17,60,0.0375,0.25,-21.25,-31.362318960123226,-12.146441765828001,0.0,1.52587890625e-05,4.57763671875e-05,confirmatory (H6b)
+primary_small,gemma,3,McNemar silently wrong C vs B,80,2,1,8,69,0.0375,0.125,-8.75,-17.536030799059954,-1.0537397406885223,1.0,0.0390625,0.078125,confirmatory (H6b)
+primary_small,haiku,3,McNemar silently wrong C vs A,80,3,1,39,37,0.05,0.525,-47.5,-58.368167817283926,-34.814487742144884,1.0,7.457856554538012e-11,2.9831426218152046e-10,confirmatory (H6b)
+primary_small,haiku,3,McNemar silently wrong C vs B,80,1,3,2,74,0.05,0.0375,1.2500000000000004,-5.812670075267431,8.57453431874422,2.0,1.0,1.0,confirmatory (H6b)
+secondary,astra,1,McNemar silently wrong C vs A,80,0,0,24,56,0.0,0.3,-30.0,-40.76815392133974,-19.958341934346308,0.0,1.1920928955078125e-07,2.384185791015625e-07,exploratory
+secondary,astra,1,McNemar silently wrong C vs B,80,0,0,1,79,0.0,0.0125,-1.25,-6.746270077668667,3.4459403721981334,0.0,1.0,1.0,exploratory

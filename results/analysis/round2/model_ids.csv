@@ -1,0 +1,6 @@
+role,model_alias,returned_ids,runs_with_other_id,served_by
+primary,opus,claude-opus-5-6,0,
+primary,qwen4,qwen/qwen4-35b-a3b,0,Alibaba (90)
+primary,sol,gpt-6.2-sol,0,
+primary_small,gemma,gemma4:12b,0,
+primary_small,haiku,claude-haiku-5-5,0,

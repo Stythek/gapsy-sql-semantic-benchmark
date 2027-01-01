@@ -1,0 +1,7 @@
+role,model_alias,A,B,C,D
+primary,opus,0.556,1.0,0.944,1.0
+primary,qwen4,0.444,0.978,0.878,0.967
+primary,sol,0.567,0.989,0.933,1.0
+primary_small,gemma,0.744,0.867,0.811,0.922
+primary_small,haiku,0.467,0.944,0.856,0.933
+secondary,astra,0.711,0.989,0.944,1.0
