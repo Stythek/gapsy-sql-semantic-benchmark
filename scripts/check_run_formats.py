@@ -16,6 +16,7 @@ Reads results/runs_<model>.jsonl and prints one line per model and condition:
 The script only reads; it does not change any outcome. SQL compiled by
 MetricFlow is not checked for round().
 """
+
 import json
 import re
 import sys
@@ -27,7 +28,9 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from harness.run_experiment import load_config  # noqa: E402
 
-METRICFLOW_START = "2000-01-01"  # earliest start date MetricFlow 0.214 accepts (ALL_TIME_BEGIN)
+METRICFLOW_START = (
+    "2000-01-01"  # earliest start date MetricFlow 0.214 accepts (ALL_TIME_BEGIN)
+)
 ROUND_CALL = re.compile(r"\bround\s*\(", re.IGNORECASE)
 
 
@@ -58,8 +61,13 @@ def main():
         for record in last_successful_runs(path):
             group = (record["model_alias"], record["condition"])
             # after a fallback, D keeps the request of its first step under "first_attempt"
-            request = record.get("request") or (record.get("first_attempt") or {}).get("request")
-            model_wrote_sql = record["condition"] in ("A", "B") or record.get("route") == "fallback_sql"
+            request = record.get("request") or (record.get("first_attempt") or {}).get(
+                "request"
+            )
+            model_wrote_sql = (
+                record["condition"] in ("A", "B")
+                or record.get("route") == "fallback_sql"
+            )
             if request or record.get("sql"):
                 counts[group, "answered"] += 1
             if model_wrote_sql and ROUND_CALL.search(record.get("sql") or ""):
@@ -68,10 +76,14 @@ def main():
                 counts[group, "cut_start"] += 1
     if not counts:
         sys.exit("no run files found in results/")
-    print(f"{'model':<8} {'condition':<10} {'answered':>8} {'rounded':>8} {'cut_start':>10}")
+    print(
+        f"{'model':<8} {'condition':<10} {'answered':>8} {'rounded':>8} {'cut_start':>10}"
+    )
     for group in sorted({group for group, _ in counts}):
-        print(f"{group[0]:<8} {group[1]:<10} {counts[group, 'answered']:>8} {counts[group, 'rounded']:>8} "
-              f"{counts[group, 'cut_start']:>10}")
+        print(
+            f"{group[0]:<8} {group[1]:<10} {counts[group, 'answered']:>8} {counts[group, 'rounded']:>8} "
+            f"{counts[group, 'cut_start']:>10}"
+        )
 
 
 if __name__ == "__main__":

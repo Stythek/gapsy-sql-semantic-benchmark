@@ -21,6 +21,7 @@ prints one line per model:
   the first calls. Close to 1 means that they were generated; close to 0 would
   mean that they were stored.
 """
+
 import argparse
 import json
 import sys
@@ -33,7 +34,9 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from harness.run_experiment import load_config, run_file  # noqa: E402
 
 FAST_SECONDS = 0.5  # the fastest of 1,280 pilot runs took 1.04 s
-LOW_RATIO = 0.3     # identical answers this much faster than first calls would point to a cache
+LOW_RATIO = (
+    0.3  # identical answers this much faster than first calls would point to a cache
+)
 
 
 def summarise(records, since):
@@ -47,7 +50,12 @@ def summarise(records, since):
         dict: The columns described in the module docstring.
     """
     records = sorted(records, key=lambda record: record["timestamp"])
-    earlier_answers, first_times, identical_times, repeated = defaultdict(set), [], [], 0
+    earlier_answers, first_times, identical_times, repeated = (
+        defaultdict(set),
+        [],
+        [],
+        0,
+    )
     for record in records:
         if record.get("route") == "fallback_sql":
             continue  # time and tokens are sums of two calls
@@ -60,36 +68,67 @@ def summarise(records, since):
             if answer in answers_to_prompt:
                 identical_times.append(record["latency_s"])
         answers_to_prompt.add(answer)
-    ratio = round(median(identical_times) / median(first_times), 2) if identical_times and first_times else None
-    return {"runs": len(records), "before_start": sum(record["timestamp"] < since for record in records),
-            "no_tokens": sum(not record.get("output_tokens") for record in records),
-            "fastest_s": min(record["latency_s"] for record in records),
-            "repeated": repeated, "identical": len(identical_times), "time_ratio": ratio}
+    ratio = (
+        round(median(identical_times) / median(first_times), 2)
+        if identical_times and first_times
+        else None
+    )
+    return {
+        "runs": len(records),
+        "before_start": sum(record["timestamp"] < since for record in records),
+        "no_tokens": sum(not record.get("output_tokens") for record in records),
+        "fastest_s": min(record["latency_s"] for record in records),
+        "repeated": repeated,
+        "identical": len(identical_times),
+        "time_ratio": ratio,
+    }
 
 
 def main():
     """Command-line entry point: print one line per model and the conclusion."""
     parser = argparse.ArgumentParser()
-    parser.add_argument("--since", required=True, help="start of the main runs in UTC, for example 2026-12-30T08:00")
+    parser.add_argument(
+        "--since",
+        required=True,
+        help="start of the main runs in UTC, for example 2026-12-30T08:00",
+    )
     args = parser.parse_args()
     config = load_config()
-    columns = ["runs", "before_start", "no_tokens", "fastest_s", "repeated", "identical", "time_ratio"]
+    columns = [
+        "runs",
+        "before_start",
+        "no_tokens",
+        "fastest_s",
+        "repeated",
+        "identical",
+        "time_ratio",
+    ]
     print(f"{'model':8}" + "".join(f"{column:>14}" for column in columns))
     findings = []
     for alias, model in config["models"].items():
         path = run_file(config, alias)
         if model["provider"] == "mock" or not path.exists():
             continue
-        records = [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines() if line.strip()]
+        records = [
+            json.loads(line)
+            for line in path.read_text(encoding="utf-8").splitlines()
+            if line.strip()
+        ]
         records = [record for record in records if not record.get("api_error")]
         if not records:
             continue
         row = summarise(records, args.since)
         print(f"{alias:8}" + "".join(f"{str(row[column]):>14}" for column in columns))
-        if row["before_start"] or row["no_tokens"] or row["fastest_s"] < FAST_SECONDS \
-                or (row["time_ratio"] is not None and row["time_ratio"] < LOW_RATIO):
+        if (
+            row["before_start"]
+            or row["no_tokens"]
+            or row["fastest_s"] < FAST_SECONDS
+            or (row["time_ratio"] is not None and row["time_ratio"] < LOW_RATIO)
+        ):
             findings.append(alias)
-    print(f"look at: {', '.join(findings)}" if findings else "no sign of stored answers")
+    print(
+        f"look at: {', '.join(findings)}" if findings else "no sign of stored answers"
+    )
 
 
 if __name__ == "__main__":
