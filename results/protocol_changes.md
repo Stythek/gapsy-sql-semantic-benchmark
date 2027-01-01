@@ -32,3 +32,13 @@
 - **Audit agreement:** before 96.7 %, after 100%. The sample is the same.
 - **Results known at this time:** outcomes of the audited runs: yes; results of
   analyze.py: no.
+
+## 2027-01-01: Two planned scripts added after the freeze
+
+- **Change:** `analysis/splits.py` added. The freeze protocol names both,
+  but it was missing in the commit freeze-v1.
+- **Content:** unchanged since 2026-12-29, before the main runs.
+- **Effect:** none on runs, evaluation, and hypothesis tests. The splits are
+  descriptive.
+- **Results known at this time:** outcomes of the audited runs: yes; results of
+  analyze.py: no.
